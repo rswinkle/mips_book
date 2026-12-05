@@ -195,10 +195,14 @@ def build(args):
             draw.text((left, y), line, font=body, fill=INK)
             y += body.size * 1.45
         y += y_of(0.18)
-    y += y_of(0.15)
-    draw.text((left, y), "Companion code and errata", font=kicker_face, fill=MUTED)
-    y += kicker_face.size * 1.4
-    draw.text((left, y), args.site, font=font(SANS_BOLD, 12), fill=INK)
+    if args.kicker:
+        y += y_of(0.15)
+        draw.text((left, y), args.kicker, font=kicker_face, fill=MUTED)
+        y += kicker_face.size * 1.4
+    if args.site:
+        if not args.kicker:
+            y += y_of(0.15)
+        draw.text((left, y), args.site, font=font(SANS_BOLD, 12), fill=INK)
 
     # Kindle front, 1600x2560, same arrangement with extra vertical room.
     kindle = Image.new("RGB", (1600, 2560), "white")
@@ -231,6 +235,48 @@ def build(args):
     print(f"wrote {args.kindle}")
 
 
+def read_backcover(path):
+    """Read back-cover copy from an AsciiDoc file.
+
+    `:kicker:` and `:site:` attributes are optional. Every other block of
+    text, separated by a blank line, is one paragraph. The document title
+    and // comments are ignored.
+    """
+    kicker = ""
+    site = ""
+    paragraphs = []
+    buf = []
+
+    def flush():
+        if buf:
+            paragraphs.append(" ".join(buf))
+            buf.clear()
+
+    with open(path, encoding="utf-8") as fh:
+        for raw in fh:
+            line = raw.strip()
+            if not line:
+                flush()
+                continue
+            if line.startswith("=") or line.startswith("//"):
+                continue
+            if line.startswith(":") and ":" in line[1:]:
+                flush()
+                name, value = line[1:].split(":", 1)
+                name = name.strip()
+                value = value.strip()
+                if name == "kicker":
+                    kicker = value
+                elif name == "site":
+                    site = value
+                continue
+            buf.append(line)
+    flush()
+    if not paragraphs:
+        raise SystemExit(f"{path} has no back-cover paragraphs")
+    return paragraphs, kicker, site
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--pages", type=int, required=True)
@@ -238,12 +284,13 @@ def main():
     parser.add_argument("--line2", required=True)
     parser.add_argument("--spine", required=True)
     parser.add_argument("--author", default="Robert Winkler")
-    parser.add_argument("--site", required=True)
-    parser.add_argument("--paragraph", action="append", required=True)
+    parser.add_argument("--backcover", required=True)
     parser.add_argument("--cover", required=True)
     parser.add_argument("--kindle", required=True)
     parser.add_argument("--preview", required=True)
-    build(parser.parse_args())
+    args = parser.parse_args()
+    args.paragraph, args.kicker, args.site = read_backcover(args.backcover)
+    build(args)
 
 
 if __name__ == "__main__":

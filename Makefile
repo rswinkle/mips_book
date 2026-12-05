@@ -14,7 +14,7 @@ pdfbook: ${DOCS}
 
 # KDP paperback interior. Does not replace the A4 web PDF.
 # Trim is set in kdp-theme.yml. Rebuild the cover after the page count changes.
-kdp: ${DOCS} kdp-theme.yml
+kdp: ${DOCS} kdp-theme.yml backcover.adoc
 	mkdir -p kdp
 	asciidoctor-pdf -a is_pdf -a kdp -a media=prepress -a pygments-style=bw -a pdf-theme=kdp-theme.yml book.adoc -o kdp/interior.pdf
 	asciidoctor-epub3 book.adoc -o kdp/kindle.epub
@@ -22,9 +22,7 @@ kdp: ${DOCS} kdp-theme.yml
 	pages=$$(pdfinfo kdp/interior.pdf | awk '/^Pages:/ {print $$2}'); \
 	python3 kdp/make_cover.py --pages $$pages \
 		--line1 MIPS --line2 "Assembly Programming" --spine "MIPS Assembly Programming" \
-		--site mips.robertwinkler.com \
-		--paragraph "A hands-on introduction to MIPS assembly for programmers who already know a language like C." \
-		--paragraph "You will use the MARS simulator to work through data, system calls, branches, loops, functions and the calling convention, floating point, and the habits that keep assembly readable. Each chapter ends with exercises." \
+		--backcover backcover.adoc \
 		--cover kdp/cover.pdf --kindle kdp/kindle-cover.jpg --preview kdp/cover-preview.png
 
 htmlbook:

@@ -30,5 +30,7 @@ stats/*
 tags
 scratch/
 
+kdp/__pycache__/
+
 # at least until the book is in a more stable state
 build/*.html
