@@ -13,7 +13,7 @@ epub formats and they're also available on my website and Leanpub:
 * https://www.robertwinkler.com/projects/mips_book/mips_book.html[HTML]
 * https://www.robertwinkler.com/projects/mips_book/mips_book.pdf[PDF]
 * https://www.robertwinkler.com/projects/mips_book/mips_book.epub[EPUB]
-* https://leanpub.com/mipsassemblyprogrammming[Leanpub]
+* https://leanpub.com/mipsassemblyprogramming[Leanpub]
 
 == Code
 You can get all code seen or mentioned in the book in the
@@ -21,7 +21,7 @@ https://github.com/rswinkle/mips_book/tree/main/code[code] directory.
 
 == Exercise Solutions
 Support the book and buy the solutions to the chapter exercises
-from https://store.robertwinkler.com/[my store], https://leanpub.com/mipsassemblyprogrammming[Leanpub],
+from https://store.robertwinkler.com/[my store], https://leanpub.com/mipsassemblyprogramming[Leanpub],
 or https://rswinkle.itch.io/[itch.io].
 
 == Contact Me/Tutoring
