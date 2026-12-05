@@ -513,7 +513,7 @@ pre.pygments .tok-il { color: #666666 } /* Literal.Number.Integer.Long */
 <div class="details">
 <span id="author" class="author">Robert Winkler</span><br>
 <span id="email" class="email"><a href="mailto:books@robertwinkler.com">books@robertwinkler.com</a></span><br>
-<span id="revnumber">version 1.0.15,</span>
+<span id="revnumber">version 1.0.16,</span>
 <span id="revdate">2026-12-4</span>
 </div>
 <div id="toc" class="toc">
@@ -3372,7 +3372,7 @@ the 1D arrangement of memory and pointer iterators):</p>
 <span class="tok-w">	</span><span class="tok-k">sw</span><span class="tok-w">    </span><span class="tok-kt">$t3</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">0</span>(<span class="tok-kt">$t0</span>)<span class="tok-w">      </span><span class="tok-c"># array[i][j] = *p = i + j</span>
 
 <span class="tok-w">	</span><span class="tok-k">addi</span><span class="tok-w">  </span><span class="tok-kt">$t2</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$t2</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">1</span><span class="tok-w">         </span><span class="tok-c"># j++</span>
-<span class="tok-w">	</span><span class="tok-k">addi</span><span class="tok-w">  </span><span class="tok-kt">$t0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$t0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">4</span><span class="tok-w">         </span><span class="tok-c"># p++ (keep pointer in sync with i and j, aka p = &amp;array[i][j])</span>
+<span class="tok-w">	</span><span class="tok-k">addi</span><span class="tok-w">  </span><span class="tok-kt">$t0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$t0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">4</span><span class="tok-w">         </span><span class="tok-c"># p++ (keep p in sync with i and j, aka p = &amp;array[i][j])</span>
 <span class="tok-w">	</span><span class="tok-nv">blt</span><span class="tok-w">   </span><span class="tok-kt">$t2</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$a1</span><span class="tok-nb">,</span><span class="tok-w"> </span>loopcols<span class="tok-w">  </span><span class="tok-c"># while (j &lt; cols)</span>
 
 <span class="tok-w">	</span><span class="tok-k">addi</span><span class="tok-w">  </span><span class="tok-kt">$t1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$t1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">1</span><span class="tok-w">          </span><span class="tok-c"># i++</span>
@@ -4888,25 +4888,42 @@ change the number to positive and change all the <code>sw</code> to <code>lw</co
 </li>
 </ol>
 </div>
-<div class="literalblock">
+<div class="listingblock">
 <div class="content">
-<pre>func:
-	addi    $sp, $sp, -20
-	sw      $ra, 0($sp)
-	sw      $s0, 4($sp)
-	sw      $s1, 8($sp)
-	sw      $s2, 12($sp)
-	sw      $s3, 16($sp)
+<pre class="pygments highlight"><code data-lang="mips"><div class="lineno"><table class="linenotable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span></pre></div></td><td class="code"><div><pre><span></span><span class="tok-nf">func:</span>
+<span class="tok-w">	</span><span class="tok-k">addi</span><span class="tok-w">    </span><span class="tok-kt">$sp</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$sp</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">-20</span>
+<span class="tok-w">	</span><span class="tok-k">sw</span><span class="tok-w">      </span><span class="tok-kt">$ra</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">0</span>(<span class="tok-kt">$sp</span>)
+<span class="tok-w">	</span><span class="tok-k">sw</span><span class="tok-w">      </span><span class="tok-kt">$s0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">4</span>(<span class="tok-kt">$sp</span>)
+<span class="tok-w">	</span><span class="tok-k">sw</span><span class="tok-w">      </span><span class="tok-kt">$s1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">8</span>(<span class="tok-kt">$sp</span>)
+<span class="tok-w">	</span><span class="tok-k">sw</span><span class="tok-w">      </span><span class="tok-kt">$s2</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">12</span>(<span class="tok-kt">$sp</span>)
+<span class="tok-w">	</span><span class="tok-k">sw</span><span class="tok-w">      </span><span class="tok-kt">$s3</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">16</span>(<span class="tok-kt">$sp</span>)
 
-	# body of func here that calls another function or functions
-	# and needs to preserve 4 values across at least one of those calls
+<span class="tok-w">	</span><span class="tok-c"># body of func here that calls another function or functions</span>
+<span class="tok-w">	</span><span class="tok-c"># and needs to preserve 4 values across at least one of those calls</span>
 
-	lw      $ra, 0($sp)
-	lw      $s0, 4($sp)
-	lw      $s1, 8($sp)
-	lw      $s2, 12($sp)
-	lw      $s3, 16($sp)
-	addi    $sp, $sp, 20</pre>
+<span class="tok-w">	</span><span class="tok-k">lw</span><span class="tok-w">      </span><span class="tok-kt">$ra</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">0</span>(<span class="tok-kt">$sp</span>)
+<span class="tok-w">	</span><span class="tok-k">lw</span><span class="tok-w">      </span><span class="tok-kt">$s0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">4</span>(<span class="tok-kt">$sp</span>)
+<span class="tok-w">	</span><span class="tok-k">lw</span><span class="tok-w">      </span><span class="tok-kt">$s1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">8</span>(<span class="tok-kt">$sp</span>)
+<span class="tok-w">	</span><span class="tok-k">lw</span><span class="tok-w">      </span><span class="tok-kt">$s2</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">12</span>(<span class="tok-kt">$sp</span>)
+<span class="tok-w">	</span><span class="tok-k">lw</span><span class="tok-w">      </span><span class="tok-kt">$s3</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">16</span>(<span class="tok-kt">$sp</span>)
+<span class="tok-w">	</span><span class="tok-k">addi</span><span class="tok-w">    </span><span class="tok-kt">$sp</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$sp</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">20</span>
+</pre></div></td></tr></table></div></code></pre>
 </div>
 </div>
 </div>
@@ -6488,8 +6505,8 @@ University of Wisconsin Oshkosh</p>
 </div>
 <div id="footer">
 <div id="footer-text">
-Version 1.0.15<br>
-Last updated 2026-12-04 17:30:58 -0700
+Version 1.0.16<br>
+Last updated 2026-12-04 19:28:38 -0700
 </div>
 </div>
 </body>
