@@ -1,10 +1,12 @@
 :source-highlighter: pygments
 
-= MIPS Assembly Programmming
+= MIPS Assembly Programming
 Robert Winkler <books@robertwinkler.com>
-v1.0.14, 2026-09-29
+v1.0.15, 2026-12-4
+ifndef::kdp[]
 :front-cover-image: images/mips_book.png
 :title-page-background-image: image:images/mips_book.png[fit=none,pdfwidth=50%,position=top]
+endif::[]
 //:title-logo-image: image:images/mips_book.png[fit=none,pdfwidth=50%,position=top]
 :doctype: book
 :title-page:
