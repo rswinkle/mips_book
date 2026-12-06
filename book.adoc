@@ -52,3 +52,8 @@ include::refs.adoc[]
 
 include::supporters.adoc[]
 
+ifdef::with-solutions[]
+include::solutions_notice.adoc[]
+include::{solutionsdir}/solutions.adoc[]
+endif::[]
+

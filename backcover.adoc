@@ -2,7 +2,7 @@
 // This file is the paperback back cover. It is not part of the book body.
 // A blank line starts a new paragraph.
 // :kicker: is the small line above the URL. :site: is the URL.
-:kicker: Companion code and errata
+:kicker: Free ebook, companion code, and errata
 :site: mips.robertwinkler.com
 
 A hands-on introduction to MIPS assembly for programmers who already know a high-level language like C.
