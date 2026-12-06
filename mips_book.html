@@ -513,8 +513,8 @@ pre.pygments .tok-il { color: #666666 } /* Literal.Number.Integer.Long */
 <div class="details">
 <span id="author" class="author">Robert Winkler</span><br>
 <span id="email" class="email"><a href="mailto:books@robertwinkler.com">books@robertwinkler.com</a></span><br>
-<span id="revnumber">version 1.0.16,</span>
-<span id="revdate">2026-12-4</span>
+<span id="revnumber">version 1.0.18,</span>
+<span id="revdate">2026-12-6</span>
 </div>
 <div id="toc" class="toc">
 <div id="toctitle">Table of Contents</div>
@@ -1271,9 +1271,333 @@ of them initialized to a particular value, this isn&#8217;t a huge loss.</p>
 </div>
 </div>
 <div class="paragraph">
-<p>For more examples of array declarations, see
-<a href="https://raw.githubusercontent.com/rswinkle/mips_book/master/code/array_decls.s">array_decls.s</a>.
-You don&#8217;t have to understand the rest of the code, just that it prints out each of the arrays.</p>
+<p>Here is a full program demonstrating the different ways to declare arrays. You
+don&#8217;t have to undestand the rest of the code, just that it prints out each of
+the arrays.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="pygments highlight"><code data-lang="mips"><div class="lineno"><table class="linenotable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal">  1</span>
+<span class="normal">  2</span>
+<span class="normal">  3</span>
+<span class="normal">  4</span>
+<span class="normal">  5</span>
+<span class="normal">  6</span>
+<span class="normal">  7</span>
+<span class="normal">  8</span>
+<span class="normal">  9</span>
+<span class="normal"> 10</span>
+<span class="normal"> 11</span>
+<span class="normal"> 12</span>
+<span class="normal"> 13</span>
+<span class="normal"> 14</span>
+<span class="normal"> 15</span>
+<span class="normal"> 16</span>
+<span class="normal"> 17</span>
+<span class="normal"> 18</span>
+<span class="normal"> 19</span>
+<span class="normal"> 20</span>
+<span class="normal"> 21</span>
+<span class="normal"> 22</span>
+<span class="normal"> 23</span>
+<span class="normal"> 24</span>
+<span class="normal"> 25</span>
+<span class="normal"> 26</span>
+<span class="normal"> 27</span>
+<span class="normal"> 28</span>
+<span class="normal"> 29</span>
+<span class="normal"> 30</span>
+<span class="normal"> 31</span>
+<span class="normal"> 32</span>
+<span class="normal"> 33</span>
+<span class="normal"> 34</span>
+<span class="normal"> 35</span>
+<span class="normal"> 36</span>
+<span class="normal"> 37</span>
+<span class="normal"> 38</span>
+<span class="normal"> 39</span>
+<span class="normal"> 40</span>
+<span class="normal"> 41</span>
+<span class="normal"> 42</span>
+<span class="normal"> 43</span>
+<span class="normal"> 44</span>
+<span class="normal"> 45</span>
+<span class="normal"> 46</span>
+<span class="normal"> 47</span>
+<span class="normal"> 48</span>
+<span class="normal"> 49</span>
+<span class="normal"> 50</span>
+<span class="normal"> 51</span>
+<span class="normal"> 52</span>
+<span class="normal"> 53</span>
+<span class="normal"> 54</span>
+<span class="normal"> 55</span>
+<span class="normal"> 56</span>
+<span class="normal"> 57</span>
+<span class="normal"> 58</span>
+<span class="normal"> 59</span>
+<span class="normal"> 60</span>
+<span class="normal"> 61</span>
+<span class="normal"> 62</span>
+<span class="normal"> 63</span>
+<span class="normal"> 64</span>
+<span class="normal"> 65</span>
+<span class="normal"> 66</span>
+<span class="normal"> 67</span>
+<span class="normal"> 68</span>
+<span class="normal"> 69</span>
+<span class="normal"> 70</span>
+<span class="normal"> 71</span>
+<span class="normal"> 72</span>
+<span class="normal"> 73</span>
+<span class="normal"> 74</span>
+<span class="normal"> 75</span>
+<span class="normal"> 76</span>
+<span class="normal"> 77</span>
+<span class="normal"> 78</span>
+<span class="normal"> 79</span>
+<span class="normal"> 80</span>
+<span class="normal"> 81</span>
+<span class="normal"> 82</span>
+<span class="normal"> 83</span>
+<span class="normal"> 84</span>
+<span class="normal"> 85</span>
+<span class="normal"> 86</span>
+<span class="normal"> 87</span>
+<span class="normal"> 88</span>
+<span class="normal"> 89</span>
+<span class="normal"> 90</span>
+<span class="normal"> 91</span>
+<span class="normal"> 92</span>
+<span class="normal"> 93</span>
+<span class="normal"> 94</span>
+<span class="normal"> 95</span>
+<span class="normal"> 96</span>
+<span class="normal"> 97</span>
+<span class="normal"> 98</span>
+<span class="normal"> 99</span>
+<span class="normal">100</span>
+<span class="normal">101</span>
+<span class="normal">102</span>
+<span class="normal">103</span>
+<span class="normal">104</span>
+<span class="normal">105</span>
+<span class="normal">106</span>
+<span class="normal">107</span>
+<span class="normal">108</span>
+<span class="normal">109</span>
+<span class="normal">110</span>
+<span class="normal">111</span>
+<span class="normal">112</span>
+<span class="normal">113</span>
+<span class="normal">114</span>
+<span class="normal">115</span>
+<span class="normal">116</span>
+<span class="normal">117</span>
+<span class="normal">118</span>
+<span class="normal">119</span>
+<span class="normal">120</span>
+<span class="normal">121</span>
+<span class="normal">122</span>
+<span class="normal">123</span>
+<span class="normal">124</span>
+<span class="normal">125</span>
+<span class="normal">126</span>
+<span class="normal">127</span>
+<span class="normal">128</span>
+<span class="normal">129</span>
+<span class="normal">130</span>
+<span class="normal">131</span>
+<span class="normal">132</span>
+<span class="normal">133</span>
+<span class="normal">134</span>
+<span class="normal">135</span>
+<span class="normal">136</span>
+<span class="normal">137</span>
+<span class="normal">138</span>
+<span class="normal">139</span>
+<span class="normal">140</span>
+<span class="normal">141</span>
+<span class="normal">142</span>
+<span class="normal">143</span>
+<span class="normal">144</span>
+<span class="normal">145</span>
+<span class="normal">146</span>
+<span class="normal">147</span>
+<span class="normal">148</span>
+<span class="normal">149</span>
+<span class="normal">150</span>
+<span class="normal">151</span>
+<span class="normal">152</span>
+<span class="normal">153</span>
+<span class="normal">154</span>
+<span class="normal">155</span>
+<span class="normal">156</span>
+<span class="normal">157</span>
+<span class="normal">158</span></pre></div></td><td class="code"><div><pre><span></span><span class="tok-ni">.data</span>
+
+<span class="tok-nf">array1:</span><span class="tok-w"> </span><span class="tok-ni">.word</span><span class="tok-w"> </span><span class="tok-kc">0</span><span class="tok-w"> </span><span class="tok-nf">:</span><span class="tok-w"> </span><span class="tok-kc">10</span>
+<span class="tok-nf">array2:</span><span class="tok-w"> </span><span class="tok-ni">.word</span><span class="tok-w"> </span><span class="tok-kc">0</span><span class="tok-nb">,</span><span class="tok-kc">1</span><span class="tok-nb">,</span><span class="tok-kc">2</span><span class="tok-nb">,</span><span class="tok-kc">3</span><span class="tok-nb">,</span><span class="tok-kc">4</span><span class="tok-nb">,</span><span class="tok-kc">5</span><span class="tok-nb">,</span><span class="tok-kc">6</span><span class="tok-nb">,</span><span class="tok-kc">7</span><span class="tok-nb">,</span><span class="tok-kc">8</span><span class="tok-nb">,</span><span class="tok-kc">9</span>
+<span class="tok-nf">array3:</span><span class="tok-w"> </span><span class="tok-ni">.space</span><span class="tok-w"> </span><span class="tok-kc">40</span>
+<span class="tok-nf">array4:</span><span class="tok-w"> </span><span class="tok-ni">.word</span><span class="tok-w"> </span><span class="tok-kc">42</span><span class="tok-w"> </span><span class="tok-nf">:</span><span class="tok-w"> </span><span class="tok-kc">10</span>
+
+<span class="tok-nf">array5:</span><span class="tok-w"> </span><span class="tok-ni">.byte</span><span class="tok-w"> </span><span class="tok-kc">64</span><span class="tok-w"> </span><span class="tok-nf">:</span><span class="tok-w"> </span><span class="tok-kc">10</span>
+
+<span class="tok-c"># These two only work with MARS not spim</span>
+<span class="tok-nf">array6:</span><span class="tok-w"> </span><span class="tok-ni">.float</span><span class="tok-w"> </span><span class="tok-kc">1</span>.<span class="tok-kc">618</span><span class="tok-w"> </span><span class="tok-nf">:</span><span class="tok-w"> </span><span class="tok-kc">10</span>
+<span class="tok-nf">array7:</span><span class="tok-w"> </span><span class="tok-ni">.double</span><span class="tok-w"> </span><span class="tok-kc">3</span>.<span class="tok-kc">14159</span><span class="tok-w"> </span><span class="tok-nf">:</span><span class="tok-w"> </span><span class="tok-kc">10</span>
+
+<span class="tok-ni">.text</span>
+<span class="tok-nf">main:</span>
+<span class="tok-w">	</span><span class="tok-nv">la</span><span class="tok-w">     </span><span class="tok-kt">$a0</span><span class="tok-nb">,</span><span class="tok-w"> </span>array1
+<span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">     </span><span class="tok-kt">$a1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">10</span>
+<span class="tok-w">	</span><span class="tok-k">jal</span><span class="tok-w">    </span>print_int_array
+
+<span class="tok-w">	</span><span class="tok-nv">la</span><span class="tok-w">     </span><span class="tok-kt">$a0</span><span class="tok-nb">,</span><span class="tok-w"> </span>array2
+<span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">     </span><span class="tok-kt">$a1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">10</span>
+<span class="tok-w">	</span><span class="tok-k">jal</span><span class="tok-w">    </span>print_int_array
+
+<span class="tok-w">	</span><span class="tok-nv">la</span><span class="tok-w">     </span><span class="tok-kt">$a0</span><span class="tok-nb">,</span><span class="tok-w"> </span>array3
+<span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">     </span><span class="tok-kt">$a1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">10</span>
+<span class="tok-w">	</span><span class="tok-k">jal</span><span class="tok-w">    </span>print_int_array
+
+<span class="tok-w">	</span><span class="tok-nv">la</span><span class="tok-w">     </span><span class="tok-kt">$a0</span><span class="tok-nb">,</span><span class="tok-w"> </span>array4
+<span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">     </span><span class="tok-kt">$a1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">10</span>
+<span class="tok-w">	</span><span class="tok-k">jal</span><span class="tok-w">    </span>print_int_array
+
+<span class="tok-w">	</span><span class="tok-nv">la</span><span class="tok-w">     </span><span class="tok-kt">$a0</span><span class="tok-nb">,</span><span class="tok-w"> </span>array5
+<span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">     </span><span class="tok-kt">$a1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">10</span>
+<span class="tok-w">	</span><span class="tok-k">jal</span><span class="tok-w">    </span>print_char_array
+
+<span class="tok-w">	</span><span class="tok-nv">la</span><span class="tok-w">     </span><span class="tok-kt">$a0</span><span class="tok-nb">,</span><span class="tok-w"> </span>array6
+<span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">     </span><span class="tok-kt">$a1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">10</span>
+<span class="tok-w">	</span><span class="tok-k">jal</span><span class="tok-w">    </span>print_float_array
+
+<span class="tok-w">	</span><span class="tok-nv">la</span><span class="tok-w">     </span><span class="tok-kt">$a0</span><span class="tok-nb">,</span><span class="tok-w"> </span>array7
+<span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">     </span><span class="tok-kt">$a1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">10</span>
+<span class="tok-w">	</span><span class="tok-k">jal</span><span class="tok-w">    </span>print_double_array
+
+<span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">   </span><span class="tok-kt">$v0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">10</span><span class="tok-w">     </span><span class="tok-c"># exit syscall</span>
+<span class="tok-w">	</span><span class="tok-k">syscall</span>
+
+
+<span class="tok-c"># void print_int_array(int* a, int size)</span>
+<span class="tok-nf">print_int_array:</span>
+<span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">    </span><span class="tok-kt">$t0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">0</span>
+<span class="tok-w">	</span><span class="tok-nv">bge</span><span class="tok-w">   </span><span class="tok-kt">$t0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$a1</span><span class="tok-nb">,</span><span class="tok-w"> </span>exit_pia
+
+<span class="tok-w">	</span><span class="tok-nv">move</span><span class="tok-w">  </span><span class="tok-kt">$t1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$a0</span><span class="tok-w">  </span><span class="tok-c"># move since we need a0 for syscalls</span>
+
+<span class="tok-nf">pia_loop:</span>
+<span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">    </span><span class="tok-kt">$v0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">1</span>
+<span class="tok-w">	</span><span class="tok-k">lw</span><span class="tok-w">    </span><span class="tok-kt">$a0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">0</span>(<span class="tok-kt">$t1</span>)
+<span class="tok-w">	</span><span class="tok-k">syscall</span>
+
+<span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">    </span><span class="tok-kt">$v0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">11</span>
+<span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">    </span><span class="tok-kt">$a0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">32</span><span class="tok-w">  </span><span class="tok-c"># &#39; &#39;</span>
+<span class="tok-w">	</span><span class="tok-k">syscall</span>
+
+<span class="tok-w">	</span><span class="tok-k">addi</span><span class="tok-w">  </span><span class="tok-kt">$t0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$t0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">1</span><span class="tok-w">  </span><span class="tok-c"># i++</span>
+<span class="tok-w">	</span><span class="tok-k">addi</span><span class="tok-w">  </span><span class="tok-kt">$t1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$t1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">4</span><span class="tok-w">  </span><span class="tok-c"># t1 = &amp;a[i]</span>
+<span class="tok-w">	</span><span class="tok-nv">blt</span><span class="tok-w">   </span><span class="tok-kt">$t0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$a1</span><span class="tok-nb">,</span><span class="tok-w"> </span>pia_loop
+
+<span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">    </span><span class="tok-kt">$v0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">11</span>
+<span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">    </span><span class="tok-kt">$a0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">10</span><span class="tok-w">  </span><span class="tok-c"># &#39;\n&#39;</span>
+<span class="tok-w">	</span><span class="tok-k">syscall</span>
+
+<span class="tok-nf">exit_pia:</span>
+<span class="tok-w">	</span><span class="tok-k">jr</span><span class="tok-w">    </span><span class="tok-kt">$ra</span>
+
+
+
+<span class="tok-c"># void print_char_array(char* a, int size)</span>
+<span class="tok-nf">print_char_array:</span>
+<span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">    </span><span class="tok-kt">$t0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">0</span>
+<span class="tok-w">	</span><span class="tok-nv">bge</span><span class="tok-w">   </span><span class="tok-kt">$t0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$a1</span><span class="tok-nb">,</span><span class="tok-w"> </span>exit_pca
+
+<span class="tok-w">	</span><span class="tok-nv">move</span><span class="tok-w">  </span><span class="tok-kt">$t1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$a0</span><span class="tok-w">  </span><span class="tok-c"># move since we need a0 for syscalls</span>
+
+<span class="tok-nf">pca_loop:</span>
+<span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">    </span><span class="tok-kt">$v0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">11</span>
+<span class="tok-w">	</span><span class="tok-k">lb</span><span class="tok-w">    </span><span class="tok-kt">$a0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">0</span>(<span class="tok-kt">$t1</span>)
+<span class="tok-w">	</span><span class="tok-k">syscall</span>
+
+<span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">    </span><span class="tok-kt">$v0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">11</span>
+<span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">    </span><span class="tok-kt">$a0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">32</span><span class="tok-w">  </span><span class="tok-c"># &#39; &#39;</span>
+<span class="tok-w">	</span><span class="tok-k">syscall</span>
+
+<span class="tok-w">	</span><span class="tok-k">addi</span><span class="tok-w">  </span><span class="tok-kt">$t0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$t0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">1</span><span class="tok-w">  </span><span class="tok-c"># i++</span>
+<span class="tok-w">	</span><span class="tok-k">addi</span><span class="tok-w">  </span><span class="tok-kt">$t1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$t1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">1</span><span class="tok-w">  </span><span class="tok-c"># t1 = &amp;a[i]</span>
+<span class="tok-w">	</span><span class="tok-nv">blt</span><span class="tok-w">   </span><span class="tok-kt">$t0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$a1</span><span class="tok-nb">,</span><span class="tok-w"> </span>pca_loop
+
+<span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">    </span><span class="tok-kt">$v0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">11</span>
+<span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">    </span><span class="tok-kt">$a0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">10</span><span class="tok-w">  </span><span class="tok-c"># &#39;\n&#39;</span>
+<span class="tok-w">	</span><span class="tok-k">syscall</span>
+
+<span class="tok-nf">exit_pca:</span>
+<span class="tok-w">	</span><span class="tok-k">jr</span><span class="tok-w">    </span><span class="tok-kt">$ra</span>
+
+<span class="tok-c"># void print_float_array(float* a, int size)</span>
+<span class="tok-nf">print_float_array:</span>
+<span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">    </span><span class="tok-kt">$t0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">0</span>
+<span class="tok-w">	</span><span class="tok-nv">bge</span><span class="tok-w">   </span><span class="tok-kt">$t0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$a1</span><span class="tok-nb">,</span><span class="tok-w"> </span>exit_pfa
+
+<span class="tok-w">	</span><span class="tok-nv">move</span><span class="tok-w">  </span><span class="tok-kt">$t1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$a0</span><span class="tok-w">  </span><span class="tok-c"># move since we need a0 for syscalls</span>
+
+<span class="tok-nf">pfa_loop:</span>
+<span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">    </span><span class="tok-kt">$v0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">2</span>
+<span class="tok-w">	</span><span class="tok-k">lwc1</span><span class="tok-w">  </span><span class="tok-kt">$f12</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">0</span>(<span class="tok-kt">$t1</span>)
+<span class="tok-w">	</span><span class="tok-k">syscall</span>
+
+<span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">    </span><span class="tok-kt">$v0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">11</span>
+<span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">    </span><span class="tok-kt">$a0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">32</span><span class="tok-w">  </span><span class="tok-c"># &#39; &#39;</span>
+<span class="tok-w">	</span><span class="tok-k">syscall</span>
+
+<span class="tok-w">	</span><span class="tok-k">addi</span><span class="tok-w">  </span><span class="tok-kt">$t0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$t0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">1</span><span class="tok-w">  </span><span class="tok-c"># i++</span>
+<span class="tok-w">	</span><span class="tok-k">addi</span><span class="tok-w">  </span><span class="tok-kt">$t1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$t1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">4</span><span class="tok-w">  </span><span class="tok-c"># t1 = &amp;a[i]</span>
+<span class="tok-w">	</span><span class="tok-nv">blt</span><span class="tok-w">   </span><span class="tok-kt">$t0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$a1</span><span class="tok-nb">,</span><span class="tok-w"> </span>pfa_loop
+
+<span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">    </span><span class="tok-kt">$v0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">11</span>
+<span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">    </span><span class="tok-kt">$a0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">10</span><span class="tok-w">  </span><span class="tok-c"># &#39;\n&#39;</span>
+<span class="tok-w">	</span><span class="tok-k">syscall</span>
+
+<span class="tok-nf">exit_pfa:</span>
+<span class="tok-w">	</span><span class="tok-k">jr</span><span class="tok-w">    </span><span class="tok-kt">$ra</span>
+
+
+
+<span class="tok-c"># void print_double_array(double* a, int size)</span>
+<span class="tok-nf">print_double_array:</span>
+<span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">    </span><span class="tok-kt">$t0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">0</span>
+<span class="tok-w">	</span><span class="tok-nv">bge</span><span class="tok-w">   </span><span class="tok-kt">$t0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$a1</span><span class="tok-nb">,</span><span class="tok-w"> </span>exit_pda
+
+<span class="tok-w">	</span><span class="tok-nv">move</span><span class="tok-w">  </span><span class="tok-kt">$t1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$a0</span><span class="tok-w">  </span><span class="tok-c"># move since we need a0 for syscalls</span>
+
+<span class="tok-nf">pda_loop:</span>
+<span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">    </span><span class="tok-kt">$v0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">3</span>
+<span class="tok-w">	</span><span class="tok-k">ldc1</span><span class="tok-w">  </span><span class="tok-kt">$f12</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">0</span>(<span class="tok-kt">$t1</span>)
+<span class="tok-w">	</span><span class="tok-k">syscall</span>
+
+<span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">    </span><span class="tok-kt">$v0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">11</span>
+<span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">    </span><span class="tok-kt">$a0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">32</span><span class="tok-w">  </span><span class="tok-c"># &#39; &#39;</span>
+<span class="tok-w">	</span><span class="tok-k">syscall</span>
+
+<span class="tok-w">	</span><span class="tok-k">addi</span><span class="tok-w">  </span><span class="tok-kt">$t0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$t0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">1</span><span class="tok-w">  </span><span class="tok-c"># i++</span>
+<span class="tok-w">	</span><span class="tok-k">addi</span><span class="tok-w">  </span><span class="tok-kt">$t1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$t1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">8</span><span class="tok-w">  </span><span class="tok-c"># t1 = &amp;a[i]</span>
+<span class="tok-w">	</span><span class="tok-nv">blt</span><span class="tok-w">   </span><span class="tok-kt">$t0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$a1</span><span class="tok-nb">,</span><span class="tok-w"> </span>pda_loop
+
+<span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">    </span><span class="tok-kt">$v0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">11</span>
+<span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">    </span><span class="tok-kt">$a0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">10</span><span class="tok-w">  </span><span class="tok-c"># &#39;\n&#39;</span>
+<span class="tok-w">	</span><span class="tok-k">syscall</span>
+
+<span class="tok-nf">exit_pda:</span>
+<span class="tok-w">	</span><span class="tok-k">jr</span><span class="tok-w">    </span><span class="tok-kt">$ra</span>
+</pre></div></td></tr></table></div></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Again, note that if you&#8217;re using SPIM, you&#8217;ll have to comment out the two float arrays
+for it to run.</p>
 </div>
 </div>
 <div class="sect2">
@@ -1642,10 +1966,7 @@ read string syscall (8).</p>
 <span class="normal">59</span>
 <span class="normal">60</span>
 <span class="normal">61</span>
-<span class="normal">62</span>
-<span class="normal">63</span>
-<span class="normal">64</span>
-<span class="normal">65</span></pre></div></td><td class="code"><div><pre><span></span><span class="tok-ni">.data</span>
+<span class="normal">62</span></pre></div></td><td class="code"><div><pre><span></span><span class="tok-ni">.data</span>
 
 <span class="tok-nf">name:</span><span class="tok-w">     </span><span class="tok-ni">.space</span><span class="tok-w"> </span><span class="tok-kc">50</span>
 
@@ -1655,60 +1976,57 @@ read string syscall (8).</p>
 <span class="tok-nf">ask_height:</span><span class="tok-w">  </span><span class="tok-ni">.asciiz</span><span class="tok-w"> </span><span class="tok-s">&quot;Enter your height in inches: &quot;</span>
 <span class="tok-nf">ageplusheight:</span><span class="tok-w"> </span><span class="tok-ni">.asciiz</span><span class="tok-w"> </span><span class="tok-s">&quot;Your age + height = &quot;</span>
 
-
 <span class="tok-ni">.text</span>
 <span class="tok-nf">main:</span>
-<span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">   </span><span class="tok-kt">$v0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">4</span><span class="tok-w">      </span><span class="tok-c"># print string system call</span>
-<span class="tok-w">	</span><span class="tok-nv">la</span><span class="tok-w">   </span><span class="tok-kt">$a0</span><span class="tok-nb">,</span><span class="tok-w"> </span>nameprompt<span class="tok-w">  </span><span class="tok-c"># load address of string to print into a0</span>
+<span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">      </span><span class="tok-kt">$v0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">4</span><span class="tok-w">          </span><span class="tok-c"># print string system call</span>
+<span class="tok-w">	</span><span class="tok-nv">la</span><span class="tok-w">      </span><span class="tok-kt">$a0</span><span class="tok-nb">,</span><span class="tok-w"> </span>nameprompt<span class="tok-w"> </span><span class="tok-c"># load address of string to print into a0</span>
 <span class="tok-w">	</span><span class="tok-k">syscall</span>
 
-<span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">   </span><span class="tok-kt">$v0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">8</span><span class="tok-w">      </span><span class="tok-c"># read string</span>
-<span class="tok-w">	</span><span class="tok-nv">la</span><span class="tok-w">   </span><span class="tok-kt">$a0</span><span class="tok-nb">,</span><span class="tok-w"> </span>name
-<span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">   </span><span class="tok-kt">$a1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">50</span>
+<span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">      </span><span class="tok-kt">$v0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">8</span><span class="tok-w">          </span><span class="tok-c"># read string</span>
+<span class="tok-w">	</span><span class="tok-nv">la</span><span class="tok-w">      </span><span class="tok-kt">$a0</span><span class="tok-nb">,</span><span class="tok-w"> </span>name
+<span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">      </span><span class="tok-kt">$a1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">50</span>
 <span class="tok-w">	</span><span class="tok-k">syscall</span>
 
-<span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">   </span><span class="tok-kt">$v0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">4</span>
-<span class="tok-w">	</span><span class="tok-nv">la</span><span class="tok-w">   </span><span class="tok-kt">$a0</span><span class="tok-nb">,</span><span class="tok-w"> </span>hello_space
+<span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">      </span><span class="tok-kt">$v0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">4</span>
+<span class="tok-w">	</span><span class="tok-nv">la</span><span class="tok-w">      </span><span class="tok-kt">$a0</span><span class="tok-nb">,</span><span class="tok-w"> </span>hello_space
 <span class="tok-w">	</span><span class="tok-k">syscall</span>
 
-<span class="tok-w">	</span><span class="tok-nv">la</span><span class="tok-w">   </span><span class="tok-kt">$a0</span><span class="tok-nb">,</span><span class="tok-w"> </span>name<span class="tok-w">  </span><span class="tok-c"># note 4 is still in $v0</span>
+<span class="tok-w">	</span><span class="tok-nv">la</span><span class="tok-w">      </span><span class="tok-kt">$a0</span><span class="tok-nb">,</span><span class="tok-w"> </span>name<span class="tok-w">  </span><span class="tok-c"># note 4 is still in $v0</span>
 <span class="tok-w">	</span><span class="tok-k">syscall</span>
 
-<span class="tok-w">	</span><span class="tok-c"># don&#39;t print a newline here because</span>
-<span class="tok-w">	</span><span class="tok-c"># one will be part of name</span>
+<span class="tok-w">	</span><span class="tok-c"># don&#39;t print a newline here because one will be part of name</span>
+<span class="tok-w">	</span><span class="tok-c"># unless they typed more than 48 characters before hitting enter</span>
 
-<span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">   </span><span class="tok-kt">$v0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">4</span>
-<span class="tok-w">	</span><span class="tok-nv">la</span><span class="tok-w">   </span><span class="tok-kt">$a0</span><span class="tok-nb">,</span><span class="tok-w"> </span>how_old
+<span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">      </span><span class="tok-kt">$v0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">4</span>
+<span class="tok-w">	</span><span class="tok-nv">la</span><span class="tok-w">      </span><span class="tok-kt">$a0</span><span class="tok-nb">,</span><span class="tok-w"> </span>how_old
 <span class="tok-w">	</span><span class="tok-k">syscall</span>
 
-<span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">   </span><span class="tok-kt">$v0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">5</span><span class="tok-w">   </span><span class="tok-c"># read integer</span>
+<span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">      </span><span class="tok-kt">$v0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">5</span><span class="tok-w">    </span><span class="tok-c"># read integer</span>
 <span class="tok-w">	</span><span class="tok-k">syscall</span>
-<span class="tok-w">	</span><span class="tok-nv">move</span><span class="tok-w"> </span><span class="tok-kt">$t0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$v0</span><span class="tok-w">  </span><span class="tok-c"># save age in t0</span>
+<span class="tok-w">	</span><span class="tok-nv">move</span><span class="tok-w">    </span><span class="tok-kt">$t0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$v0</span><span class="tok-w">  </span><span class="tok-c"># save age in t0</span>
 
-<span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">   </span><span class="tok-kt">$v0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">4</span>
-<span class="tok-w">	</span><span class="tok-nv">la</span><span class="tok-w">   </span><span class="tok-kt">$a0</span><span class="tok-nb">,</span><span class="tok-w"> </span>ask_height
-<span class="tok-w">	</span><span class="tok-k">syscall</span>
-
-<span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">   </span><span class="tok-kt">$v0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">5</span><span class="tok-w">   </span><span class="tok-c"># read integer</span>
-<span class="tok-w">	</span><span class="tok-k">syscall</span>
-<span class="tok-w">	</span><span class="tok-k">add</span><span class="tok-w">  </span><span class="tok-kt">$t0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$t0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$v0</span><span class="tok-w"> </span><span class="tok-c"># t0 += height</span>
-
-
-<span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">   </span><span class="tok-kt">$v0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">4</span>
-<span class="tok-w">	</span><span class="tok-nv">la</span><span class="tok-w">   </span><span class="tok-kt">$a0</span><span class="tok-nb">,</span><span class="tok-w"> </span>ageplusheight
+<span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">      </span><span class="tok-kt">$v0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">4</span>
+<span class="tok-w">	</span><span class="tok-nv">la</span><span class="tok-w">      </span><span class="tok-kt">$a0</span><span class="tok-nb">,</span><span class="tok-w"> </span>ask_height
 <span class="tok-w">	</span><span class="tok-k">syscall</span>
 
-<span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">   </span><span class="tok-kt">$v0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">1</span><span class="tok-w">  </span><span class="tok-c"># print int</span>
-<span class="tok-w">	</span><span class="tok-nv">move</span><span class="tok-w"> </span><span class="tok-kt">$a0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$t0</span><span class="tok-w">  </span><span class="tok-c"># a0 = age + height</span>
+<span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">      </span><span class="tok-kt">$v0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">5</span><span class="tok-w">   </span><span class="tok-c"># read integer</span>
+<span class="tok-w">	</span><span class="tok-k">syscall</span>
+<span class="tok-w">	</span><span class="tok-k">add</span><span class="tok-w">     </span><span class="tok-kt">$t0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$t0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$v0</span><span class="tok-w"> </span><span class="tok-c"># t0 += height</span>
+
+<span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">      </span><span class="tok-kt">$v0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">4</span>
+<span class="tok-w">	</span><span class="tok-nv">la</span><span class="tok-w">      </span><span class="tok-kt">$a0</span><span class="tok-nb">,</span><span class="tok-w"> </span>ageplusheight
 <span class="tok-w">	</span><span class="tok-k">syscall</span>
 
+<span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">      </span><span class="tok-kt">$v0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">1</span><span class="tok-w">    </span><span class="tok-c"># print int</span>
+<span class="tok-w">	</span><span class="tok-nv">move</span><span class="tok-w">    </span><span class="tok-kt">$a0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$t0</span><span class="tok-w">  </span><span class="tok-c"># a0 = age + height</span>
+<span class="tok-w">	</span><span class="tok-k">syscall</span>
+<span class="tok-w">	</span>
 <span class="tok-w">	</span><span class="tok-c"># print newline</span>
-<span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">   </span><span class="tok-kt">$v0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">11</span><span class="tok-w">   </span><span class="tok-c"># print char</span>
-<span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">   </span><span class="tok-kt">$a0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">10</span><span class="tok-w">   </span><span class="tok-c"># ascii value of &#39;\n&#39;</span>
+<span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">      </span><span class="tok-kt">$v0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">11</span><span class="tok-w">   </span><span class="tok-c"># print char</span>
+<span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">      </span><span class="tok-kt">$a0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">10</span><span class="tok-w">   </span><span class="tok-c"># ascii value of &#39;\n&#39;</span>
 <span class="tok-w">	</span><span class="tok-k">syscall</span>
 
-
-<span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">   </span><span class="tok-kt">$v0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">10</span><span class="tok-w">     </span><span class="tok-c"># exit syscall</span>
+<span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">      </span><span class="tok-kt">$v0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">10</span><span class="tok-w">   </span><span class="tok-c"># exit syscall</span>
 <span class="tok-w">	</span><span class="tok-k">syscall</span>
 </pre></div></td></tr></table></div></code></pre>
 </div>
@@ -3830,49 +4148,7 @@ it&#8217;s actually used/needed as a frame pointer.</p>
 </div>
 <div class="listingblock">
 <div class="content">
-<pre class="pygments highlight"><code data-lang="mips"><div class="lineno"><table class="linenotable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal"> 1</span>
-<span class="normal"> 2</span>
-<span class="normal"> 3</span>
-<span class="normal"> 4</span>
-<span class="normal"> 5</span>
-<span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span>
-<span class="normal">11</span>
-<span class="normal">12</span>
-<span class="normal">13</span>
-<span class="normal">14</span>
-<span class="normal">15</span>
-<span class="normal">16</span>
-<span class="normal">17</span>
-<span class="normal">18</span>
-<span class="normal">19</span>
-<span class="normal">20</span>
-<span class="normal">21</span>
-<span class="normal">22</span></pre></div></td><td class="code"><div><pre><span></span><span class="tok-ni">.data</span>
-<span class="tok-nf">hello_space:</span><span class="tok-w">  </span><span class="tok-ni">.asciiz</span><span class="tok-w"> </span><span class="tok-s">&quot;Hello &quot;</span>
-<span class="tok-nf">exclaim_nl:</span><span class="tok-w">   </span><span class="tok-ni">.asciiz</span><span class="tok-w"> </span><span class="tok-s">&quot;!</span><span class="tok-se">\n</span><span class="tok-s">&quot;</span>
-
-<span class="tok-ni">.text</span>
-<span class="tok-c"># int hello_name_number(char* name, int number)</span>
-<span class="tok-nf">hello_name_number:</span>
-<span class="tok-w">	</span><span class="tok-nv">move</span><span class="tok-w">    </span><span class="tok-kt">$t0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$a0</span><span class="tok-w">   </span><span class="tok-c"># save name in t0 since we need a0 for the syscall</span>
-
-<span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">      </span><span class="tok-kt">$v0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">4</span><span class="tok-w">        </span><span class="tok-c"># print string</span>
-<span class="tok-w">	</span><span class="tok-nv">la</span><span class="tok-w">      </span><span class="tok-kt">$a0</span><span class="tok-nb">,</span><span class="tok-w"> </span>hello_space
-<span class="tok-w">	</span><span class="tok-k">syscall</span>
-
-<span class="tok-w">	</span><span class="tok-nv">move</span><span class="tok-w">      </span><span class="tok-kt">$a0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$t0</span><span class="tok-w">    </span><span class="tok-c"># print name (v0 is still 4)</span>
-<span class="tok-w">	</span><span class="tok-k">syscall</span>
-
-<span class="tok-w">	</span><span class="tok-nv">la</span><span class="tok-w">        </span><span class="tok-kt">$a0</span><span class="tok-nb">,</span><span class="tok-w"> </span>exclaim_nl<span class="tok-w">  </span><span class="tok-c"># print &quot;!\n&quot;</span>
-<span class="tok-w">	</span><span class="tok-k">syscall</span>
-
-
-<span class="tok-w">	</span><span class="tok-k">addi</span><span class="tok-w">    </span><span class="tok-kt">$v0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$a1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">10</span><span class="tok-w">  </span><span class="tok-c"># return number + 10</span>
-<span class="tok-w">	</span><span class="tok-k">jr</span><span class="tok-w">      </span><span class="tok-kt">$ra</span>
+<pre class="pygments highlight"><code data-lang="mips"><div class="lineno"><table class="linenotable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><span class="tok-c">#include::code/calling.s[tag=hello_name_number]</span>
 </pre></div></td></tr></table></div></code></pre>
 </div>
 </div>
@@ -4026,81 +4302,7 @@ across a function call.</p>
 </div>
 <div class="listingblock">
 <div class="content">
-<pre class="pygments highlight"><code data-lang="mips"><div class="lineno"><table class="linenotable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal"> 1</span>
-<span class="normal"> 2</span>
-<span class="normal"> 3</span>
-<span class="normal"> 4</span>
-<span class="normal"> 5</span>
-<span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span>
-<span class="normal">11</span>
-<span class="normal">12</span>
-<span class="normal">13</span>
-<span class="normal">14</span>
-<span class="normal">15</span>
-<span class="normal">16</span>
-<span class="normal">17</span>
-<span class="normal">18</span>
-<span class="normal">19</span>
-<span class="normal">20</span>
-<span class="normal">21</span>
-<span class="normal">22</span>
-<span class="normal">23</span>
-<span class="normal">24</span>
-<span class="normal">25</span>
-<span class="normal">26</span>
-<span class="normal">27</span>
-<span class="normal">28</span>
-<span class="normal">29</span>
-<span class="normal">30</span>
-<span class="normal">31</span>
-<span class="normal">32</span>
-<span class="normal">33</span>
-<span class="normal">34</span>
-<span class="normal">35</span>
-<span class="normal">36</span>
-<span class="normal">37</span>
-<span class="normal">38</span></pre></div></td><td class="code"><div><pre><span></span><span class="tok-c">#void print_letters(char letter, int count)</span>
-<span class="tok-nf">print_letters:</span>
-<span class="tok-w">	</span><span class="tok-nv">ble</span><span class="tok-w">     </span><span class="tok-kt">$a1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$0</span><span class="tok-nb">,</span><span class="tok-w"> </span>exit_pl<span class="tok-w">   </span><span class="tok-c"># if (count &lt;= 0) goto exit_pl</span>
-<span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">      </span><span class="tok-kt">$v0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">11</span><span class="tok-w">            </span><span class="tok-c"># print character</span>
-<span class="tok-nf">pl_loop:</span>
-<span class="tok-w">	</span><span class="tok-k">syscall</span>
-<span class="tok-w">	</span><span class="tok-k">addi</span><span class="tok-w">    </span><span class="tok-kt">$a1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$a1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">-1</span><span class="tok-w">       </span><span class="tok-c"># count--</span>
-<span class="tok-w">	</span><span class="tok-nv">bgt</span><span class="tok-w">     </span><span class="tok-kt">$a1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$0</span><span class="tok-nb">,</span><span class="tok-w"> </span>pl_loop<span class="tok-w">   </span><span class="tok-c"># while (count &gt; 0)</span>
-
-<span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">      </span><span class="tok-kt">$a0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">10</span><span class="tok-w">            </span><span class="tok-c"># &#39;\n&#39;</span>
-<span class="tok-w">	</span><span class="tok-k">syscall</span>
-
-<span class="tok-nf">exit_pl:</span>
-<span class="tok-w">	</span><span class="tok-k">jr</span><span class="tok-w">      </span><span class="tok-kt">$ra</span>
-
-
-<span class="tok-c">#int save_vals()</span>
-<span class="tok-nf">save_vals:</span>
-<span class="tok-w">	</span><span class="tok-k">addi</span><span class="tok-w">    </span><span class="tok-kt">$sp</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$sp</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">-12</span>
-<span class="tok-w">	</span><span class="tok-k">sw</span><span class="tok-w">      </span><span class="tok-kt">$ra</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">0</span>(<span class="tok-kt">$sp</span>)
-<span class="tok-w">	</span><span class="tok-k">sw</span><span class="tok-w">      </span><span class="tok-kt">$s0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">4</span>(<span class="tok-kt">$sp</span>)
-<span class="tok-w">	</span><span class="tok-k">sw</span><span class="tok-w">      </span><span class="tok-kt">$s1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">8</span>(<span class="tok-kt">$sp</span>)
-
-<span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">      </span><span class="tok-kt">$s0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">0</span><span class="tok-w">  </span><span class="tok-c"># i = 0</span>
-<span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">      </span><span class="tok-kt">$s1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">10</span>
-<span class="tok-nf">sv_loop:</span>
-<span class="tok-w">	</span><span class="tok-k">addi</span><span class="tok-w">    </span><span class="tok-kt">$a0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$s0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">65</span><span class="tok-w">   </span><span class="tok-c"># i + &#39;A&#39;</span>
-<span class="tok-w">	</span><span class="tok-k">addi</span><span class="tok-w">    </span><span class="tok-kt">$a1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$s0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">1</span><span class="tok-w">    </span><span class="tok-c"># i + 1</span>
-<span class="tok-w">	</span><span class="tok-k">jal</span><span class="tok-w">     </span>print_letters
-
-<span class="tok-w">	</span><span class="tok-k">addi</span><span class="tok-w">    </span><span class="tok-kt">$s0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$s0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">1</span><span class="tok-w">        </span><span class="tok-c"># i++</span>
-<span class="tok-w">	</span><span class="tok-nv">blt</span><span class="tok-w">     </span><span class="tok-kt">$s0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$s1</span><span class="tok-nb">,</span><span class="tok-w"> </span>sv_loop<span class="tok-w">  </span><span class="tok-c"># while (i &lt; 10)</span>
-
-<span class="tok-w">	</span><span class="tok-k">lw</span><span class="tok-w">      </span><span class="tok-kt">$ra</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">0</span>(<span class="tok-kt">$sp</span>)
-<span class="tok-w">	</span><span class="tok-k">lw</span><span class="tok-w">      </span><span class="tok-kt">$s0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">4</span>(<span class="tok-kt">$sp</span>)
-<span class="tok-w">	</span><span class="tok-k">lw</span><span class="tok-w">      </span><span class="tok-kt">$s1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">8</span>(<span class="tok-kt">$sp</span>)
-<span class="tok-w">	</span><span class="tok-k">addi</span><span class="tok-w">    </span><span class="tok-kt">$sp</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$sp</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">12</span>
-<span class="tok-w">	</span><span class="tok-k">jr</span><span class="tok-w">      </span><span class="tok-kt">$ra</span>
+<pre class="pygments highlight"><code data-lang="mips"><div class="lineno"><table class="linenotable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><span class="tok-c">#include::code/calling.s[tag=print_letters_save_vals]</span>
 </pre></div></td></tr></table></div></code></pre>
 </div>
 </div>
@@ -4150,57 +4352,7 @@ this would require using two s regs, but does it?  Let&#8217;s see&#8230;&#8203;
 </div>
 <div class="listingblock">
 <div class="content">
-<pre class="pygments highlight"><code data-lang="mips"><div class="lineno"><table class="linenotable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal"> 1</span>
-<span class="normal"> 2</span>
-<span class="normal"> 3</span>
-<span class="normal"> 4</span>
-<span class="normal"> 5</span>
-<span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span>
-<span class="normal">11</span>
-<span class="normal">12</span>
-<span class="normal">13</span>
-<span class="normal">14</span>
-<span class="normal">15</span>
-<span class="normal">16</span>
-<span class="normal">17</span>
-<span class="normal">18</span>
-<span class="normal">19</span>
-<span class="normal">20</span>
-<span class="normal">21</span>
-<span class="normal">22</span>
-<span class="normal">23</span>
-<span class="normal">24</span>
-<span class="normal">25</span>
-<span class="normal">26</span></pre></div></td><td class="code"><div><pre><span></span><span class="tok-c">#int fib(int n)</span>
-<span class="tok-nf">fib:</span>
-<span class="tok-w">	</span><span class="tok-k">addi</span><span class="tok-w">    </span><span class="tok-kt">$sp</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$sp</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">-8</span>
-<span class="tok-w">	</span><span class="tok-k">sw</span><span class="tok-w">      </span><span class="tok-kt">$ra</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">0</span>(<span class="tok-kt">$sp</span>)
-<span class="tok-w">	</span><span class="tok-k">sw</span><span class="tok-w">      </span><span class="tok-kt">$s0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">4</span>(<span class="tok-kt">$sp</span>)
-
-<span class="tok-w">	</span><span class="tok-nv">move</span><span class="tok-w">    </span><span class="tok-kt">$v0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$a0</span><span class="tok-w">        </span><span class="tok-c"># prepare to return n</span>
-<span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">      </span><span class="tok-kt">$t0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">1</span>
-<span class="tok-w">	</span><span class="tok-nv">ble</span><span class="tok-w">     </span><span class="tok-kt">$a0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$t0</span><span class="tok-nb">,</span><span class="tok-w"> </span>exit_fib<span class="tok-w">  </span><span class="tok-c"># if (n &lt;= 1) goto exit_fib (ie return n)</span>
-
-<span class="tok-w">	</span><span class="tok-nv">move</span><span class="tok-w">    </span><span class="tok-kt">$s0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$a0</span><span class="tok-w">        </span><span class="tok-c"># save n</span>
-
-<span class="tok-w">	</span><span class="tok-k">addi</span><span class="tok-w">    </span><span class="tok-kt">$a0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$a0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">-2</span><span class="tok-w">    </span><span class="tok-c"># a0 = n - 2</span>
-<span class="tok-w">	</span><span class="tok-k">jal</span><span class="tok-w">     </span>fib<span class="tok-w">             </span><span class="tok-c"># fib(n-2)</span>
-
-<span class="tok-w">	</span><span class="tok-k">addi</span><span class="tok-w">    </span><span class="tok-kt">$a0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$s0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">-1</span><span class="tok-w">    </span><span class="tok-c"># a0 = n - 1, prep arg first so we can use s0 to save v0</span>
-<span class="tok-w">	</span><span class="tok-nv">move</span><span class="tok-w">    </span><span class="tok-kt">$s0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$v0</span><span class="tok-w">        </span><span class="tok-c"># save return of fib(n-2) in s0</span>
-<span class="tok-w">	</span><span class="tok-k">jal</span><span class="tok-w">     </span>fib<span class="tok-w">             </span><span class="tok-c"># fib(n-1)</span>
-
-<span class="tok-w">	</span><span class="tok-k">add</span><span class="tok-w">     </span><span class="tok-kt">$v0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$v0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$s0</span><span class="tok-w">   </span><span class="tok-c">#  v0 = fib(n-1) + fib(n-2)</span>
-
-<span class="tok-nf">exit_fib:</span>
-<span class="tok-w">	</span><span class="tok-k">lw</span><span class="tok-w">      </span><span class="tok-kt">$ra</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">0</span>(<span class="tok-kt">$sp</span>)
-<span class="tok-w">	</span><span class="tok-k">lw</span><span class="tok-w">      </span><span class="tok-kt">$s0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">4</span>(<span class="tok-kt">$sp</span>)
-<span class="tok-w">	</span><span class="tok-k">addi</span><span class="tok-w">    </span><span class="tok-kt">$sp</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$sp</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">8</span>
-<span class="tok-w">	</span><span class="tok-k">jr</span><span class="tok-w">      </span><span class="tok-kt">$ra</span>
+<pre class="pygments highlight"><code data-lang="mips"><div class="lineno"><table class="linenotable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><span class="tok-c">#include::code/calling.s[tag=fib]</span>
 </pre></div></td></tr></table></div></code></pre>
 </div>
 </div>
@@ -4711,8 +4863,7 @@ or not from the table above.</p>
 <span class="normal">18</span>
 <span class="normal">19</span>
 <span class="normal">20</span>
-<span class="normal">21</span>
-<span class="normal">22</span></pre></div></td><td class="code"><div><pre><span></span><span class="tok-ni">.data</span>
+<span class="normal">21</span></pre></div></td><td class="code"><div><pre><span></span><span class="tok-ni">.data</span>
 
 <span class="tok-c"># 5/9 = 0.5 with 5 repeating</span>
 <span class="tok-nf">fahrenheit2celsius:</span><span class="tok-w"> </span><span class="tok-ni">.float</span><span class="tok-w"> </span><span class="tok-kc">0</span>.<span class="tok-kc">5555555</span>
@@ -4727,7 +4878,6 @@ or not from the table above.</p>
 <span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">      </span><span class="tok-kt">$t0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">32</span>
 <span class="tok-w">	</span><span class="tok-k">mtc1</span><span class="tok-w">    </span><span class="tok-kt">$t0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$f1</span><span class="tok-w">       </span><span class="tok-c"># move int 32 to f1</span>
 <span class="tok-w">	</span><span class="tok-k">cvt.s.w</span><span class="tok-w"> </span><span class="tok-kt">$f1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$f1</span><span class="tok-w">      </span><span class="tok-c"># convert to 32.0</span>
-
 
 <span class="tok-w">	</span><span class="tok-k">sub.s</span><span class="tok-w">   </span><span class="tok-kt">$f12</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$f12</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$f1</span><span class="tok-w">  </span><span class="tok-c"># f12 = degrees - 32</span>
 
@@ -5032,23 +5182,33 @@ readability in some cases (though I feel it can also make it worse or be a wash)
 <span class="normal"> 9</span>
 <span class="normal">10</span>
 <span class="normal">11</span>
-<span class="normal">12</span></pre></div></td><td class="code"><div><pre><span></span>.macro<span class="tok-w"> </span>macroname
+<span class="normal">12</span>
+<span class="normal">13</span></pre></div></td><td class="code"><div><pre><span></span>.macro<span class="tok-w"> </span>macroname()
 <span class="tok-w">	</span>instr1<span class="tok-w">  </span>a<span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-nv">b</span><span class="tok-nb">,</span><span class="tok-w"> </span>c
 <span class="tok-w">	</span>instr2<span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-nv">b</span><span class="tok-nb">,</span><span class="tok-w"> </span>d
 <span class="tok-c"># etc.</span>
 .end_macro
 
 <span class="tok-c"># or with parameters</span>
-.macro<span class="tok-w"> </span>macroname(%arg1)
+.macro<span class="tok-w"> </span>macroname(%arg1<span class="tok-nb">,</span><span class="tok-w"> </span>%arg2)
 <span class="tok-w">	</span>instr1<span class="tok-w">    </span>a<span class="tok-nb">,</span><span class="tok-w"> </span>%arg1
-<span class="tok-w">	</span>instr2<span class="tok-w">    </span>c<span class="tok-nb">,</span><span class="tok-w"> </span>d<span class="tok-nb">,</span><span class="tok-w"> </span>e
+<span class="tok-w">	</span>instr2<span class="tok-w">    </span><span class="tok-nv">b</span><span class="tok-nb">,</span><span class="tok-w"> </span>%arg2
+<span class="tok-w">	</span>instr3<span class="tok-w">    </span>c<span class="tok-nb">,</span><span class="tok-w"> </span>d<span class="tok-nb">,</span><span class="tok-w"> </span>e
 <span class="tok-c"># etc.</span>
 .end_macro
 </pre></div></td></tr></table></div></code></pre>
 </div>
 </div>
 <div class="paragraph">
-<p>Some common examples are using them to print strings:</p>
+<p>Note that the parenthesis are optional on both the definitions and the call, as are
+the commas between parameters. However it is much more readable to always use them
+both to match traditional function call syntax, and to differentiate between a macro
+call with no parameters, and a simple constant like we just covered in the previous
+section.</p>
+</div>
+<div class="paragraph">
+<p>Here is a full example program which uses them to print strings in two different
+ways, print an integer, and exit.</p>
 </div>
 <div class="listingblock">
 <div class="content">
@@ -5077,7 +5237,34 @@ readability in some cases (though I feel it can also make it worse or be a wash)
 <span class="normal">23</span>
 <span class="normal">24</span>
 <span class="normal">25</span>
-<span class="normal">26</span></pre></div></td><td class="code"><div><pre><span></span>.macro<span class="tok-w"> </span>print_str_label(%x)
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span>
+<span class="normal">31</span>
+<span class="normal">32</span>
+<span class="normal">33</span>
+<span class="normal">34</span>
+<span class="normal">35</span>
+<span class="normal">36</span>
+<span class="normal">37</span>
+<span class="normal">38</span>
+<span class="normal">39</span>
+<span class="normal">40</span></pre></div></td><td class="code"><div><pre><span></span><span class="tok-ni">.data</span>
+
+.macro<span class="tok-w"> </span>sys_exit()
+<span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">   </span><span class="tok-kt">$v0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">10</span>
+<span class="tok-w">	</span><span class="tok-k">syscall</span>
+.end_macro
+
+.macro<span class="tok-w"> </span>print_int_reg(%x)
+<span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">    </span><span class="tok-kt">$v0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">1</span>
+<span class="tok-w">	</span><span class="tok-nv">move</span><span class="tok-w">  </span><span class="tok-kt">$a0</span><span class="tok-nb">,</span><span class="tok-w"> </span>%x
+<span class="tok-w">	</span><span class="tok-k">syscall</span>
+.end_macro
+
+.macro<span class="tok-w"> </span>print_str_label(%x)
 <span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">     </span><span class="tok-kt">$v0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">4</span>
 <span class="tok-w">	</span><span class="tok-nv">la</span><span class="tok-w">     </span><span class="tok-kt">$a0</span><span class="tok-nb">,</span><span class="tok-w"> </span>%x
 <span class="tok-w">	</span><span class="tok-k">syscall</span>
@@ -5092,27 +5279,31 @@ readability in some cases (though I feel it can also make it worse or be a wash)
 <span class="tok-w">	</span><span class="tok-k">syscall</span>
 .end_macro
 
-<span class="tok-ni">.data</span>
-
 <span class="tok-nf">str1:</span><span class="tok-w">   </span><span class="tok-ni">.asciiz</span><span class="tok-w"> </span><span class="tok-s">&quot;Hello 1</span><span class="tok-se">\n</span><span class="tok-s">&quot;</span>
 
 <span class="tok-ni">.text</span>
-<span class="tok-c"># in use:</span>
+<span class="tok-nf">main:</span>
 <span class="tok-w">	</span>print_str_label(str1)
 
-<span class="tok-w">	</span>print_str(<span class="tok-s">&quot;Hello World</span><span class="tok-se">\n</span><span class="tok-s">&quot;</span>)
+<span class="tok-w">	</span>print_str(<span class="tok-s">&quot;Hello World!</span><span class="tok-se">\n</span><span class="tok-s">&quot;</span>)
 
-<span class="tok-w">	</span>...
+<span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">   </span><span class="tok-kt">$t0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">42</span>
+<span class="tok-w">	</span>print_int_reg(<span class="tok-kt">$t0</span>)
+
+<span class="tok-w">	</span>sys_exit()
 </pre></div></td></tr></table></div></code></pre>
 </div>
 </div>
 <div class="paragraph">
-<p>You can see an example program in
-<a href="https://raw.githubusercontent.com/rswinkle/mips_book/master/code/macros.s">macros.s</a>.</p>
+<p>You can see more complex examples, including using macros inside macros, in
+the <a href="https://dpetersanderson.github.io/Help/MacrosHelp.html">official documentation</a>.</p>
 </div>
 <div class="paragraph">
 <p>Unfortunately, as far as I can tell, SPIM does not support function style macros
-despite what MARS&#8217;s documentation implies about using a $ instead of a % for arguments.</p>
+despite what MARS&#8217;s documentation implies about using a $ instead of a % for arguments
+and I could could find nothing about the supposed "SPIM preprocessor APP." So if
+you want to use $ instead of % for parameters you can, but it still won&#8217;t work with
+SPIM.</p>
 </div>
 </div>
 <div class="sect2">
@@ -5223,19 +5414,13 @@ to use to jump to.</p>
 <span class="normal">44</span>
 <span class="normal">45</span>
 <span class="normal">46</span>
-<span class="normal">47</span>
-<span class="normal">48</span>
-<span class="normal">49</span>
-<span class="normal">50</span>
-<span class="normal">51</span></pre></div></td><td class="code"><div><pre><span></span><span class="tok-cp">#include</span><span class="tok-w"> </span><span class="tok-cpf">&lt;stdio.h&gt;</span>
-
+<span class="normal">47</span></pre></div></td><td class="code"><div><pre><span></span><span class="tok-cp">#include</span><span class="tok-w"> </span><span class="tok-cpf">&lt;stdio.h&gt;</span>
 
 <span class="tok-c1">// This compiles with gcc, uses non-standard extension</span>
 <span class="tok-c1">// https://gcc.gnu.org/onlinedocs/gcc/Labels-as-Values.html </span>
 
 <span class="tok-kt">int</span><span class="tok-w"> </span><span class="tok-nf">main</span><span class="tok-p">()</span>
 <span class="tok-p">{</span>
-
 <span class="tok-w">	</span><span class="tok-c1">// jump table</span>
 <span class="tok-w">	</span><span class="tok-kt">void</span><span class="tok-o">*</span><span class="tok-w"> </span><span class="tok-n">switch_table</span><span class="tok-p">[]</span><span class="tok-w"> </span><span class="tok-o">=</span>
 <span class="tok-w">	</span><span class="tok-p">{</span><span class="tok-w"> </span><span class="tok-o">&amp;&amp;</span><span class="tok-n">a_label</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-o">&amp;&amp;</span><span class="tok-n">b_label</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-o">&amp;&amp;</span><span class="tok-n">c_label</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-o">&amp;&amp;</span><span class="tok-n">d_label</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-o">&amp;&amp;</span><span class="tok-n">default_label</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-o">&amp;&amp;</span><span class="tok-n">f_label</span><span class="tok-w"> </span><span class="tok-p">};</span>
@@ -5272,9 +5457,7 @@ to use to jump to.</p>
 <span class="tok-nl">default_label</span><span class="tok-p">:</span>
 <span class="tok-w">	</span><span class="tok-n">puts</span><span class="tok-p">(</span><span class="tok-s">&quot;You entered an invalid grade!&quot;</span><span class="tok-p">);</span>
 
-
 <span class="tok-nl">end_switch</span><span class="tok-p">:</span>
-
 
 <span class="tok-w">	</span><span class="tok-k">return</span><span class="tok-w"> </span><span class="tok-mi">0</span><span class="tok-p">;</span>
 <span class="tok-p">}</span>
@@ -5361,10 +5544,7 @@ error from an invalid access outside of the array&#8217;s bounds.</p>
 <span class="normal">61</span>
 <span class="normal">62</span>
 <span class="normal">63</span>
-<span class="normal">64</span>
-<span class="normal">65</span>
-<span class="normal">66</span>
-<span class="normal">67</span></pre></div></td><td class="code"><div><pre><span></span><span class="tok-ni">.data</span>
+<span class="normal">64</span></pre></div></td><td class="code"><div><pre><span></span><span class="tok-ni">.data</span>
 
 <span class="tok-nf">a_str:</span><span class="tok-w">  </span><span class="tok-ni">.asciiz</span><span class="tok-w"> </span><span class="tok-s">&quot;Excellent job!</span><span class="tok-se">\n</span><span class="tok-s">&quot;</span>
 <span class="tok-nf">b_str:</span><span class="tok-w">  </span><span class="tok-ni">.asciiz</span><span class="tok-w"> </span><span class="tok-s">&quot;Good job!</span><span class="tok-se">\n</span><span class="tok-s">&quot;</span>
@@ -5379,9 +5559,7 @@ error from an invalid access outside of the array&#8217;s bounds.</p>
 <span class="tok-nf">switch_labels:</span><span class="tok-w"> </span><span class="tok-ni">.word</span><span class="tok-w"> </span>a_label<span class="tok-nb">,</span><span class="tok-w"> </span>b_label<span class="tok-nb">,</span><span class="tok-w"> </span>c_label<span class="tok-nb">,</span><span class="tok-w"> </span>d_label<span class="tok-nb">,</span><span class="tok-w"> </span>default_label<span class="tok-nb">,</span><span class="tok-w"> </span>f_label
 
 <span class="tok-ni">.text</span>
-
 <span class="tok-nf">main:</span>
-
 <span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">      </span><span class="tok-kt">$v0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">4</span>
 <span class="tok-w">	</span><span class="tok-nv">la</span><span class="tok-w">      </span><span class="tok-kt">$a0</span><span class="tok-nb">,</span><span class="tok-w"> </span>enter_grade
 <span class="tok-w">	</span><span class="tok-k">syscall</span>
@@ -5423,7 +5601,6 @@ error from an invalid access outside of the array&#8217;s bounds.</p>
 
 <span class="tok-nf">default_label:</span>
 <span class="tok-w">	</span><span class="tok-nv">la</span><span class="tok-w">      </span><span class="tok-kt">$a0</span><span class="tok-nb">,</span><span class="tok-w"> </span>invalid_str
-
 
 <span class="tok-nf">end_switch:</span>
 <span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">      </span><span class="tok-kt">$v0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">4</span>
@@ -5999,7 +6176,7 @@ arg_loop_test:
 </div>
 </div>
 <div class="paragraph">
-<p>So we need to change the <code>move</code>s,<code>li</code>'s, <code>la</code>'s,  and the <code>j</code>.
+<p>So we need to change the <code>move</code>s, <code>li</code>'s, <code>la</code>'s,  and the <code>j</code>.
 after any branches or loads.</p>
 </div>
 <div class="listingblock">
@@ -6057,10 +6234,8 @@ after any branches or loads.</p>
 <span class="normal">51</span>
 <span class="normal">52</span>
 <span class="normal">53</span>
-<span class="normal">54</span>
-<span class="normal">55</span>
-<span class="normal">56</span></pre></div></td><td class="code"><div><pre><span></span># in bare mode the .data section starts at 0x10000000
-# without -bare, spim puts it at 0x10010000, so your lui will change
+<span class="normal">54</span></pre></div></td><td class="code"><div><pre><span></span># In bare mode the .data section starts at 0x10000000
+# Without -bare, spim puts it at 0x10010000, so your lui will change
 # but if you weren&#39;t doing bare you&#39;d probably just be using la
 
 # MARS .data always starts at 0x10010000, whether pseudoinstructions
@@ -6074,8 +6249,6 @@ arguments:  .asciiz &quot; command line arguments:\n&quot;
 # run with spim -bare -file args_bare.s
 
 .text
-
-.globl main
 main:
 	or      $t0, $0, $a0  # save argc
 
@@ -6505,8 +6678,8 @@ University of Wisconsin Oshkosh</p>
 </div>
 <div id="footer">
 <div id="footer-text">
-Version 1.0.16<br>
-Last updated 2026-12-04 19:28:38 -0700
+Version 1.0.18<br>
+Last updated 2026-12-06 12:39:50 -0700
 </div>
 </div>
 </body>

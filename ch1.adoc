@@ -148,7 +148,7 @@ e:        .byte 'a', 'b', 'c'
 
 Here is a full program demonstrating the different ways to declare arrays. You
 don't have to undestand the rest of the code, just that it prints out each of
-the arays.
+the arrays.
 
 [source,mips,linenums]
 ----

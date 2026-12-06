@@ -7,9 +7,11 @@ array4: .word 42 : 10
 
 array5: .byte 64 : 10
 
+array6: .float 1.618, 1.618, 1.618, 1.618, 1.618, 1.618, 1.618, 1.618, 1.618, 1.618
+array7: .double 3.14159, 3.14159, 3.14159, 3.14159, 3.14159, 3.14159, 3.14159, 3.14159, 3.14159, 3.14159
 # These two only work with MARS not spim
-array6: .float 1.618 : 10
-array7: .double 3.14159 : 10
+#array6: .float 1.618 : 10
+#array7: .double 3.14159 : 10
 
 .text
 main:

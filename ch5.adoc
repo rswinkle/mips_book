@@ -188,28 +188,7 @@ According to the convention that becomes:
 
 [source,mips,linenums]
 ----
-.data
-hello_space:  .asciiz "Hello "
-exclaim_nl:   .asciiz "!\n"
-
-.text
-# int hello_name_number(char* name, int number)
-hello_name_number:
-	move    $t0, $a0   # save name in t0 since we need a0 for the syscall
-
-	li      $v0, 4        # print string
-	la      $a0, hello_space
-	syscall
-
-	move      $a0, $t0    # print name (v0 is still 4)
-	syscall
-
-	la        $a0, exclaim_nl  # print "!\n"
-	syscall
-
-
-	addi    $v0, $a1, 10  # return number + 10
-	jr      $ra
+#include::code/calling.s[tag=hello_name_number]
 ----
 
 Some things to note, syscalls are not function calls so we can "save" `$a0` in
@@ -312,44 +291,7 @@ That becomes this in mips:
 
 [source,mips,linenums]
 ----
-#void print_letters(char letter, int count)
-print_letters:
-	ble     $a1, $0, exit_pl   # if (count <= 0) goto exit_pl
-	li      $v0, 11            # print character
-pl_loop:
-	syscall
-	addi    $a1, $a1, -1       # count--
-	bgt     $a1, $0, pl_loop   # while (count > 0)
-
-	li      $a0, 10            # '\n'
-	syscall
-	
-exit_pl:
-	jr      $ra
-
-
-#int save_vals()
-save_vals:
-	addi    $sp, $sp, -12
-	sw      $ra, 0($sp)
-	sw      $s0, 4($sp)
-	sw      $s1, 8($sp)
-
-	li      $s0, 0  # i = 0
-	li      $s1, 10
-sv_loop:
-	addi    $a0, $s0, 65   # i + 'A'
-	addi    $a1, $s0, 1    # i + 1
-	jal     print_letters
-
-	addi    $s0, $s0, 1        # i++
-	blt     $s0, $s1, sv_loop  # while (i < 10)
-
-	lw      $ra, 0($sp)
-	lw      $s0, 4($sp)
-	lw      $s1, 8($sp)
-	addi    $sp, $sp, 12
-	jr      $ra
+#include::code/calling.s[tag=print_letters_save_vals]
 ----
 
 Notice that for print_letters, we not only convert the loop to a `do-while`, but
@@ -387,32 +329,7 @@ this would require using two s regs, but does it?  Let's see...
 
 [source,mips,linenums]
 ----
-#int fib(int n)
-fib:
-	addi    $sp, $sp, -8
-	sw      $ra, 0($sp)
-	sw      $s0, 4($sp)
-
-	move    $v0, $a0        # prepare to return n
-	li      $t0, 1
-	ble     $a0, $t0, exit_fib  # if (n <= 1) goto exit_fib (ie return n)
-
-	move    $s0, $a0        # save n
-
-	addi    $a0, $a0, -2    # a0 = n - 2
-	jal     fib             # fib(n-2)
-
-	addi    $a0, $s0, -1    # a0 = n - 1, prep arg first so we can use s0 to save v0
-	move    $s0, $v0        # save return of fib(n-2) in s0
-	jal     fib             # fib(n-1)
-
-	add     $v0, $v0, $s0   #  v0 = fib(n-1) + fib(n-2)
-
-exit_fib:
-	lw      $ra, 0($sp)
-	lw      $s0, 4($sp)
-	addi    $sp, $sp, 8
-	jr      $ra
+#include::code/calling.s[tag=fib]
 ----
 
 Notice how we don't have to save `n` any sooner than necessary, ie right before

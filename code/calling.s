@@ -83,6 +83,7 @@ hello_world:
 
 	jr  $ra
 
+# tag::hello_name_number[]
 .data
 hello_space:  .asciiz "Hello "
 exclaim_nl:   .asciiz "!\n"
@@ -102,12 +103,12 @@ hello_name_number:
 	la        $a0, exclaim_nl
 	syscall
 
-
 	addi    $v0, $a1, 10  # return number+10
 	jr      $ra
+# end::hello_name_number[]
 
 
-
+# tag::print_letters_save_vals[]
 #void print_letters(char letter, int count)
 print_letters:
 	ble     $a1, $0, exit_pl   # if (count <= 0) goto exit_pl
@@ -146,9 +147,10 @@ sv_loop:
 	lw      $s1, 8($sp)
 	addi    $sp, $sp, 12
 	jr      $ra
+# end::print_letters_save_vals[]
 
 
-
+# tag::fib[]
 #int fib(int n)
 fib:
 	addi    $sp, $sp, -8
@@ -175,6 +177,7 @@ exit_fib:
 	lw      $s0, 4($sp)
 	addi    $sp, $sp, 8
 	jr      $ra
+# end::fib[]
 
 # identical to fib() except a tiny bit more efficient by saving 6 instructions
 # any time n is <= 1
