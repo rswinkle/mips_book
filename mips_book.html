@@ -1434,7 +1434,9 @@ the arrays.</p>
 <span class="normal">155</span>
 <span class="normal">156</span>
 <span class="normal">157</span>
-<span class="normal">158</span></pre></div></td><td class="code"><div><pre><span></span><span class="tok-ni">.data</span>
+<span class="normal">158</span>
+<span class="normal">159</span>
+<span class="normal">160</span></pre></div></td><td class="code"><div><pre><span></span><span class="tok-ni">.data</span>
 
 <span class="tok-nf">array1:</span><span class="tok-w"> </span><span class="tok-ni">.word</span><span class="tok-w"> </span><span class="tok-kc">0</span><span class="tok-w"> </span><span class="tok-nf">:</span><span class="tok-w"> </span><span class="tok-kc">10</span>
 <span class="tok-nf">array2:</span><span class="tok-w"> </span><span class="tok-ni">.word</span><span class="tok-w"> </span><span class="tok-kc">0</span><span class="tok-nb">,</span><span class="tok-kc">1</span><span class="tok-nb">,</span><span class="tok-kc">2</span><span class="tok-nb">,</span><span class="tok-kc">3</span><span class="tok-nb">,</span><span class="tok-kc">4</span><span class="tok-nb">,</span><span class="tok-kc">5</span><span class="tok-nb">,</span><span class="tok-kc">6</span><span class="tok-nb">,</span><span class="tok-kc">7</span><span class="tok-nb">,</span><span class="tok-kc">8</span><span class="tok-nb">,</span><span class="tok-kc">9</span>
@@ -1443,9 +1445,11 @@ the arrays.</p>
 
 <span class="tok-nf">array5:</span><span class="tok-w"> </span><span class="tok-ni">.byte</span><span class="tok-w"> </span><span class="tok-kc">64</span><span class="tok-w"> </span><span class="tok-nf">:</span><span class="tok-w"> </span><span class="tok-kc">10</span>
 
+<span class="tok-nf">array6:</span><span class="tok-w"> </span><span class="tok-ni">.float</span><span class="tok-w"> </span><span class="tok-kc">1</span>.<span class="tok-kc">618</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">1</span>.<span class="tok-kc">618</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">1</span>.<span class="tok-kc">618</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">1</span>.<span class="tok-kc">618</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">1</span>.<span class="tok-kc">618</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">1</span>.<span class="tok-kc">618</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">1</span>.<span class="tok-kc">618</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">1</span>.<span class="tok-kc">618</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">1</span>.<span class="tok-kc">618</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">1</span>.<span class="tok-kc">618</span>
+<span class="tok-nf">array7:</span><span class="tok-w"> </span><span class="tok-ni">.double</span><span class="tok-w"> </span><span class="tok-kc">3</span>.<span class="tok-kc">14159</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">3</span>.<span class="tok-kc">14159</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">3</span>.<span class="tok-kc">14159</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">3</span>.<span class="tok-kc">14159</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">3</span>.<span class="tok-kc">14159</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">3</span>.<span class="tok-kc">14159</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">3</span>.<span class="tok-kc">14159</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">3</span>.<span class="tok-kc">14159</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">3</span>.<span class="tok-kc">14159</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">3</span>.<span class="tok-kc">14159</span>
 <span class="tok-c"># These two only work with MARS not spim</span>
-<span class="tok-nf">array6:</span><span class="tok-w"> </span><span class="tok-ni">.float</span><span class="tok-w"> </span><span class="tok-kc">1</span>.<span class="tok-kc">618</span><span class="tok-w"> </span><span class="tok-nf">:</span><span class="tok-w"> </span><span class="tok-kc">10</span>
-<span class="tok-nf">array7:</span><span class="tok-w"> </span><span class="tok-ni">.double</span><span class="tok-w"> </span><span class="tok-kc">3</span>.<span class="tok-kc">14159</span><span class="tok-w"> </span><span class="tok-nf">:</span><span class="tok-w"> </span><span class="tok-kc">10</span>
+<span class="tok-c">#array6: .float 1.618 : 10</span>
+<span class="tok-c">#array7: .double 3.14159 : 10</span>
 
 <span class="tok-ni">.text</span>
 <span class="tok-nf">main:</span>
@@ -1596,8 +1600,22 @@ the arrays.</p>
 </div>
 </div>
 <div class="paragraph">
-<p>Again, note that if you&#8217;re using SPIM, you&#8217;ll have to comment out the two float arrays
-for it to run.</p>
+<p>One other thing to note, not only does MARS allow the uniform array declaration for floats
+and doubles, but it also prints them much nicer, using the minimal number of decimal
+places that matches the original value, ie the actual literal you wrote. SPIM always
+prints out 8 decimal places for float and 18 for double, which is excessive and ugly.
+Compare the output of MARS vs SPIM when printing the float and double arrays:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="pygments highlight"><code data-lang="console"><span></span><span class="tok-go">1.618 1.618 1.618 1.618 1.618 1.618 1.618 1.618 1.618 1.618</span>
+<span class="tok-go">3.14159 3.14159 3.14159 3.14159 3.14159 3.14159 3.14159 3.14159 3.14159 3.14159</span>
+
+<span class="tok-go">vs</span>
+
+<span class="tok-go">1.61800003 1.61800003 1.61800003 1.61800003 1.61800003 1.61800003 1.61800003 1.61800003 1.61800003 1.61800003</span>
+<span class="tok-go">3.14158999999999988 3.14158999999999988 3.14158999999999988 3.14158999999999988 3.14158999999999988 3.14158999999999988 3.14158999999999988 3.14158999999999988 3.14158999999999988 3.14158999999999988</span></code></pre>
+</div>
 </div>
 </div>
 <div class="sect2">
@@ -4782,7 +4800,7 @@ the first method.</p>
 <div class="title">Note</div>
 </td>
 <td class="content">
-There is a 3rd way that is even easier, but it&#8217;s only supported in SPIM.  The
+There is a 3rd way that is easier, but it&#8217;s only supported in SPIM.  The
 pseudoinstructions <code>li.s</code> and <code>li.d</code> work exactly like <code>li</code> except to load float
 and double literals into float/double registers.
 </td>

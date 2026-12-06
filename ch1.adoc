@@ -155,5 +155,20 @@ the arrays.
 include::code/array_decls.s[]
 ----
 
-Again, note that if you're using SPIM, you'll have to comment out the two float arrays
-for it to run.
+One other thing to note, not only does MARS allow the uniform array declaration for floats
+and doubles, but it also prints them much nicer, using the minimal number of decimal
+places that matches the original value, ie the actual literal you wrote. SPIM always
+prints out 8 decimal places for float and 18 for double, which is excessive and ugly.
+Compare the output of MARS vs SPIM when printing the float and double arrays:
+
+[source,console]
+----
+1.618 1.618 1.618 1.618 1.618 1.618 1.618 1.618 1.618 1.618 
+3.14159 3.14159 3.14159 3.14159 3.14159 3.14159 3.14159 3.14159 3.14159 3.14159 
+
+vs
+
+1.61800003 1.61800003 1.61800003 1.61800003 1.61800003 1.61800003 1.61800003 1.61800003 1.61800003 1.61800003 
+3.14158999999999988 3.14158999999999988 3.14158999999999988 3.14158999999999988 3.14158999999999988 3.14158999999999988 3.14158999999999988 3.14158999999999988 3.14158999999999988 3.14158999999999988 
+----
+

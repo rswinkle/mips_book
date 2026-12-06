@@ -177,7 +177,7 @@ As you can see, other than 0 which is a special case, it requires at least 3
 instructions, more than the 2 (or 1 if you load directly from the address) of
 the first method.
 
-NOTE: There is a 3rd way that is even easier, but it's only supported in SPIM.  The
+NOTE: There is a 3rd way that is easier, but it's only supported in SPIM.  The
 pseudoinstructions `li.s` and `li.d` work exactly like `li` except to load float
 and double literals into float/double registers.
 
