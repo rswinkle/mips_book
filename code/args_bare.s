@@ -1,5 +1,5 @@
-# in bare mode the .data section starts at 0x10000000
-# without -bare, spim puts it at 0x10010000, so your lui will change
+# In bare mode the .data section starts at 0x10000000
+# Without -bare, spim puts it at 0x10010000, so your lui will change
 # but if you weren't doing bare you'd probably just be using la
 
 # MARS .data always starts at 0x10010000, whether pseudoinstructions
@@ -13,8 +13,6 @@ arguments:  .asciiz " command line arguments:\n"
 # run with spim -bare -file args_bare.s
 
 .text
-
-.globl main
 main:
 	or      $t0, $0, $a0  # save argc
 

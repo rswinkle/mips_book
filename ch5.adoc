@@ -59,7 +59,6 @@ hello_world:
 	syscall
 
 	jr  $ra
-
 ----
 
 What `jal` actually does, is save the address of the next instruction to `$ra`

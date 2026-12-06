@@ -111,40 +111,14 @@ SPIM:
 
 [source,mips,linenums]
 ----
-sys_print_str = 4
-sys_exit = 10
-
-.data
-hello:   .asciiz "Hello World!\n"
-
-.text
-main:
-	li      $v0, sys_print_str
-	la      $a0, hello  # load address of string to print into a0
-	syscall
-
-	li      $v0, sys_exit
-	syscall
+include::code/constants_spim.s[]
 ----
 
 MARS:
 
 [source,mips,linenums]
 ----
-.eqv sys_print_str 4
-.eqv sys_exit 10
-
-.data
-hello:   .asciiz "Hello World!\n"
-
-.text
-main:
-	li      $v0, sys_print_str
-	la      $a0, hello  # load address of string to print into a0
-	syscall
-
-	li      $v0, sys_exit
-	syscall
+include::code/constants_mars.s[]
 ----
 
 === Macros
@@ -156,57 +130,44 @@ The syntax looks like this:
 
 [source,mips,linenums]
 ----
-.macro macroname
+.macro macroname()
 	instr1  a, b, c
 	instr2, b, d
 # etc.
 .end_macro
 
 # or with parameters
-.macro macroname(%arg1)
+.macro macroname(%arg1, %arg2)
 	instr1    a, %arg1
-	instr2    c, d, e
+	instr2    b, %arg2
+	instr3    c, d, e
 # etc.
 .end_macro
 ----
 
-Some common examples are using them to print strings:
+Note that the parenthesis are optional on both the definitions and the call, as are
+the commas between parameters. However it is much more readable to always use them
+both to match traditional function call syntax, and to differentiate between a macro
+call with no parameters, and a simple constant like we just covered in the previous
+section.
+
+Here is a full example program which uses them to print strings in two different
+ways, print an integer, and exit.
+
 
 [source,mips,linenums]
 ----
-.macro print_str_label(%x)
-	li     $v0, 4
-	la     $a0, %x
-	syscall
-.end_macro
-
-.macro print_str(%str)
-.data
-str: .asciiz %str
-.text
-	li     $v0, 4
-	la     $a0, str
-	syscall
-.end_macro
-
-.data
-
-str1:   .asciiz "Hello 1\n"
-
-.text
-# in use:
-	print_str_label(str1)
-
-	print_str("Hello World\n")
-
-	...
+include::code/macros.s[]
 ----
 
-You can see an example program in
-https://raw.githubusercontent.com/rswinkle/mips_book/master/code/macros.s[macros.s].
+You can see more complex examples, including using macros inside macros, in
+the https://dpetersanderson.github.io/Help/MacrosHelp.html[official documentation].
 
 Unfortunately, as far as I can tell, SPIM does not support function style macros
-despite what MARS's documentation implies about using a $ instead of a % for arguments.
+despite what MARS's documentation implies about using a $ instead of a % for arguments
+and I could could find nothing about the supposed "SPIM preprocessor APP." So if
+you want to use $ instead of % for parameters you can, but it still won't work with
+SPIM.
 
 === Switch-Case Statements
 
@@ -491,7 +452,7 @@ here for convenience) to bare mode:
 include::code/args.s[]
 ----
 
-So we need to change the ``move``s,``li``'s, ``la``'s,  and the `j`.
+So we need to change the ``move``s, ``li``'s, ``la``'s,  and the `j`.
 after any branches or loads.
 
 [source,riscv,linenums]

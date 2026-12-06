@@ -1,4 +1,3 @@
-
 .data
 
 in2cm: .float 2.54
@@ -18,7 +17,6 @@ at_least72: .asciiz "You are at least 6 ft tall\n"
 shorter_than72: .asciiz "You are less than 6 ft tall\n"
 
 .text
-
 main:
 	li      $v0, 4
 	la      $a0, prompt_height
@@ -39,7 +37,6 @@ main:
 
 print_ht_str:
 	syscall           # print taller/shorter str
-
 
 	mov.s   $f12, $f0   # put read float in f12 for arg
 	jal     convert_in2cm
@@ -77,10 +74,6 @@ print_ht_str:
 	li      $v0, 11  # print char
 	li      $a0, 10   # '\n'
 	syscall
-	
-
-
-
 
 	li      $v0, 10
 	syscall
@@ -102,13 +95,12 @@ convert_F2C:
 	lwc1    $f0, 0($t0)    # get conversion factor
 
 	# C = (F - 32) * 5/9
-	li      $t0, 32        
+	li      $t0, 32
 	mtc1    $t0, $f1       # move int 32 to f1
 	cvt.s.w $f1, $f1      # convert to 32.0
-
 
 	sub.s   $f12, $f12, $f1  # f12 = degrees - 32
 
 	mul.s   $f0, $f0, $f12  # f0 = 0.555555 * f12
 
-	jr     $ra
+	jr      $ra

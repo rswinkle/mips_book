@@ -1,5 +1,3 @@
-
-
 .data
 
 array1: .word 0 : 10
@@ -14,7 +12,6 @@ array6: .float 1.618 : 10
 array7: .double 3.14159 : 10
 
 .text
-
 main:
 	la     $a0, array1
 	li     $a1, 10

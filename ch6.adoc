@@ -234,7 +234,6 @@ convert_F2C:
 	mtc1    $t0, $f1       # move int 32 to f1
 	cvt.s.w $f1, $f1      # convert to 32.0
 
-
 	sub.s   $f12, $f12, $f1  # f12 = degrees - 32
 
 	mul.s   $f0, $f0, $f12  # f0 = 0.555555 * f12

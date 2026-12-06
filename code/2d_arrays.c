@@ -2,8 +2,6 @@
 #include <string.h>
 #include <stdlib.h>
 
-
-
 int main()
 {
 #define ROWS 2
@@ -19,7 +17,6 @@ int main()
 		putchar('\n');
 	}
 
-
 	puts("Now let's prove that it's packed, row-major in memory by just looping through the memory directly\n");
 
 	int* p = &array[0][0];
@@ -33,7 +30,6 @@ int main()
 		printf("memcmp(array, array1d, %d*sizeof(int)) == 0\narray and array1d are identical\n", ROWS*COLS);
 	}
 	
-	
 	// Now let's look at the common but stupid way to allocate a 2D array
 	int** my2darray = malloc(ROWS * sizeof(int*));
 	for (int i=0; i<ROWS; i++) {
@@ -45,7 +41,6 @@ int main()
 
 	// do stuff with it here
 	printf("my2darray[1][3] = %d\n", my2darray[1][3]);
-	
 
 	for (int i=0; i<ROWS; i++) {
 		free(my2darray[i]);
@@ -72,8 +67,6 @@ int main()
 	//
 	// If you've ever dealt with images in code you know they're almost always dealt
 	// with as a single allocation like above, a pseudo 2D array of pixels
-
-
 
 	return 0;
 }

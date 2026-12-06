@@ -146,8 +146,14 @@ d:        .word 42 : 5
 e:        .byte 'a', 'b', 'c'
 ----
 
-For more examples of array declarations, see 
-https://raw.githubusercontent.com/rswinkle/mips_book/master/code/array_decls.s[array_decls.s].
-You don't have to understand the rest of the code, just that it prints out each of the arrays.
+Here is a full program demonstrating the different ways to declare arrays. You
+don't have to undestand the rest of the code, just that it prints out each of
+the arays.
 
+[source,mips,linenums]
+----
+include::code/array_decls.s[]
+----
 
+Again, note that if you're using SPIM, you'll have to comment out the two float arrays
+for it to run.

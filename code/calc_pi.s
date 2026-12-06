@@ -1,9 +1,7 @@
-
 .data
 
 pi_float:  .float 3.14159265358979323846264338327950288 
 pi_double: .double 3.14159265358979323846264338327950288
-
 
 .text
 main:
@@ -153,7 +151,6 @@ gregory_leibniz_loop_d:
 no_negate_d:
 	add.d   $f0, $f0, $f6       # sum += term  (sum approaches pi)
 	
-
 	addi    $t0, $t0, 1     # negate++
 	add.d   $f4, $f4, $f8   # denominator += 2
 	blt     $t0, $a0, gregory_leibniz_loop_d  # while (negate aka i < iterations)

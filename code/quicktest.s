@@ -4,7 +4,6 @@ test: .asciiz "hello 1\n"
 
 test2: .asciiz "hello 2\n"
 
-
 .text
 main:
 	li    $t0, 1
@@ -15,7 +14,6 @@ main:
 	syscall
 
 	j     exit_prog
-
 
 label1:
 	li    $v0, 4

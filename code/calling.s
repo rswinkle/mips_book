@@ -75,7 +75,6 @@ fib2_loop:
 
 
 
-
 # void hello_world()
 hello_world:
 	li   $v0, 4      # print string system call
@@ -91,13 +90,13 @@ exclaim_nl:   .asciiz "!\n"
 .text
 #int hello_name_number(char* name, int number)
 hello_name_number:
-	move    $t0, $a0   # save name in t0 since we need a0 for the syscall
+	move    $t0, $a0          # save name in t0 since we need a0 for the syscall
 
-	li      $v0, 4        # print string
+	li      $v0, 4            # print string
 	la      $a0, hello_space
 	syscall
 
-	move      $a0, $t0    # print name (v0 is still 4)
+	move      $a0, $t0        # print name (v0 is still 4)
 	syscall
 
 	la        $a0, exclaim_nl
@@ -150,7 +149,6 @@ sv_loop:
 
 
 
-
 #int fib(int n)
 fib:
 	addi    $sp, $sp, -8
@@ -189,7 +187,6 @@ fib2:
 	addi    $sp, $sp, -8
 	sw      $ra, 0($sp)
 	sw      $s0, 4($sp)
-
 
 	move    $s0, $a0        # save n
 

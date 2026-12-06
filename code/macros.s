@@ -1,9 +1,8 @@
-
 .data
 
-.macro sys_exit
-li   $v0, 10
-syscall
+.macro sys_exit()
+	li   $v0, 10
+	syscall
 .end_macro
 
 .macro print_int_reg(%x)
@@ -27,16 +26,10 @@ str: .asciiz %str
 	syscall
 .end_macro
 
-
-
 str1:   .asciiz "Hello 1\n"
 
-
-
 .text
-
 main:
-
 	print_str_label(str1)
 
 	print_str("Hello World!\n")
@@ -44,9 +37,4 @@ main:
 	li   $t0, 42
 	print_int_reg($t0)
 
-
-
-
-	#sys_exit
-	li   $v0, 10
-	syscall
+	sys_exit()

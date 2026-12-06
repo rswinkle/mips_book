@@ -1,12 +1,10 @@
 #include <stdio.h>
 
-
 // This compiles with gcc, uses non-standard extension
 // https://gcc.gnu.org/onlinedocs/gcc/Labels-as-Values.html 
 
 int main()
 {
-
 	// jump table
 	void* switch_table[] =
 	{ &&a_label, &&b_label, &&c_label, &&d_label, &&default_label, &&f_label };
@@ -43,9 +41,7 @@ f_label:
 default_label:
 	puts("You entered an invalid grade!");
 
-
 end_switch:
-
 
 	return 0;
 }

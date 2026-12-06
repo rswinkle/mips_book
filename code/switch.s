@@ -13,9 +13,7 @@ enter_grade:  .asciiz "Enter your grade (capital): "
 switch_labels: .word a_label, b_label, c_label, d_label, default_label, f_label
 
 .text
-
 main:
-
 	li      $v0, 4
 	la      $a0, enter_grade
 	syscall
@@ -57,7 +55,6 @@ f_label:
 
 default_label:
 	la      $a0, invalid_str
-
 
 end_switch:
 	li      $v0, 4
