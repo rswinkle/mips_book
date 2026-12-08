@@ -1,5 +1,4 @@
 .data
-
 name:     .space 50
 
 nameprompt:  .asciiz "What's your name? "
@@ -33,15 +32,15 @@ main:
 	la      $a0, how_old
 	syscall
 
-	li      $v0, 5    # read integer
+	li      $v0, 5        # read integer
 	syscall
-	move    $t0, $v0  # save age in t0
+	move    $t0, $v0      # save age in t0
 
 	li      $v0, 4
 	la      $a0, ask_height
 	syscall
 
-	li      $v0, 5   # read integer
+	li      $v0, 5        # read integer
 	syscall
 	add     $t0, $t0, $v0 # t0 += height
 

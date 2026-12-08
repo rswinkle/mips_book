@@ -83,7 +83,7 @@ print_ht_str:
 # float convert_in2cm(float inches)
 convert_in2cm:
 	la      $t0, in2cm
-	lwc1    $f0, 0($t0)    # get conversion factor
+	lwc1    $f0, 0($t0)     # get conversion factor
 
 	mul.s   $f0, $f0, $f12  # f0 = 2.54 * inches
 
@@ -92,15 +92,15 @@ convert_in2cm:
 # float convert_F2C(float degrees_f)
 convert_F2C:
 	la      $t0, fahrenheit2celsius
-	lwc1    $f0, 0($t0)    # get conversion factor
+	lwc1    $f0, 0($t0)      # get conversion factor
 
 	# C = (F - 32) * 5/9
 	li      $t0, 32
-	mtc1    $t0, $f1       # move int 32 to f1
-	cvt.s.w $f1, $f1      # convert to 32.0
+	mtc1    $t0, $f1         # move int 32 to f1
+	cvt.s.w $f1, $f1         # convert to 32.0
 
 	sub.s   $f12, $f12, $f1  # f12 = degrees - 32
 
-	mul.s   $f0, $f0, $f12  # f0 = 0.555555 * f12
+	mul.s   $f0, $f0, $f12   # f0 = 0.555555 * f12
 
 	jr      $ra

@@ -513,8 +513,8 @@ pre.pygments .tok-il { color: #666666 } /* Literal.Number.Integer.Long */
 <div class="details">
 <span id="author" class="author">Robert Winkler</span><br>
 <span id="email" class="email"><a href="mailto:books@robertwinkler.com">books@robertwinkler.com</a></span><br>
-<span id="revnumber">version 1.0.18,</span>
-<span id="revdate">2026-12-6</span>
+<span id="revnumber">version 1.0.19,</span>
+<span id="revdate">2026-12-8</span>
 </div>
 <div id="toc" class="toc">
 <div id="toctitle">Table of Contents</div>
@@ -1983,9 +1983,7 @@ read string syscall (8).</p>
 <span class="normal">58</span>
 <span class="normal">59</span>
 <span class="normal">60</span>
-<span class="normal">61</span>
-<span class="normal">62</span></pre></div></td><td class="code"><div><pre><span></span><span class="tok-ni">.data</span>
-
+<span class="normal">61</span></pre></div></td><td class="code"><div><pre><span></span><span class="tok-ni">.data</span>
 <span class="tok-nf">name:</span><span class="tok-w">     </span><span class="tok-ni">.space</span><span class="tok-w"> </span><span class="tok-kc">50</span>
 
 <span class="tok-nf">nameprompt:</span><span class="tok-w">  </span><span class="tok-ni">.asciiz</span><span class="tok-w"> </span><span class="tok-s">&quot;What&#39;s your name? &quot;</span>
@@ -2019,15 +2017,15 @@ read string syscall (8).</p>
 <span class="tok-w">	</span><span class="tok-nv">la</span><span class="tok-w">      </span><span class="tok-kt">$a0</span><span class="tok-nb">,</span><span class="tok-w"> </span>how_old
 <span class="tok-w">	</span><span class="tok-k">syscall</span>
 
-<span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">      </span><span class="tok-kt">$v0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">5</span><span class="tok-w">    </span><span class="tok-c"># read integer</span>
+<span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">      </span><span class="tok-kt">$v0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">5</span><span class="tok-w">        </span><span class="tok-c"># read integer</span>
 <span class="tok-w">	</span><span class="tok-k">syscall</span>
-<span class="tok-w">	</span><span class="tok-nv">move</span><span class="tok-w">    </span><span class="tok-kt">$t0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$v0</span><span class="tok-w">  </span><span class="tok-c"># save age in t0</span>
+<span class="tok-w">	</span><span class="tok-nv">move</span><span class="tok-w">    </span><span class="tok-kt">$t0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$v0</span><span class="tok-w">      </span><span class="tok-c"># save age in t0</span>
 
 <span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">      </span><span class="tok-kt">$v0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">4</span>
 <span class="tok-w">	</span><span class="tok-nv">la</span><span class="tok-w">      </span><span class="tok-kt">$a0</span><span class="tok-nb">,</span><span class="tok-w"> </span>ask_height
 <span class="tok-w">	</span><span class="tok-k">syscall</span>
 
-<span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">      </span><span class="tok-kt">$v0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">5</span><span class="tok-w">   </span><span class="tok-c"># read integer</span>
+<span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">      </span><span class="tok-kt">$v0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">5</span><span class="tok-w">        </span><span class="tok-c"># read integer</span>
 <span class="tok-w">	</span><span class="tok-k">syscall</span>
 <span class="tok-w">	</span><span class="tok-k">add</span><span class="tok-w">     </span><span class="tok-kt">$t0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$t0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$v0</span><span class="tok-w"> </span><span class="tok-c"># t0 += height</span>
 
@@ -3971,13 +3969,20 @@ the same results with the following:</p>
 </div>
 <div class="listingblock">
 <div class="content">
-<pre>	jal    func
+<pre class="pygments highlight"><code data-lang="mips"><div class="lineno"><table class="linenotable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span></pre></div></td><td class="code"><div><pre><span></span><span class="tok-w">	</span><span class="tok-k">jal</span><span class="tok-w">    </span>func
 
-	# is equivalent to
+<span class="tok-w">	</span><span class="tok-c"># is equivalent to</span>
 
-	la     $ra, next_instr
-	j      func
-next_instr:</pre>
+<span class="tok-w">	</span><span class="tok-nv">la</span><span class="tok-w">     </span><span class="tok-kt">$ra</span><span class="tok-nb">,</span><span class="tok-w"> </span>next_instr
+<span class="tok-w">	</span><span class="tok-k">j</span><span class="tok-w">      </span>func
+<span class="tok-nf">next_instr:</span>
+</pre></div></td></tr></table></div></code></pre>
 </div>
 </div>
 <div class="paragraph">
@@ -4890,16 +4895,16 @@ or not from the table above.</p>
 <span class="tok-c"># float convert_F2C(float degrees_f)</span>
 <span class="tok-nf">convert_F2C:</span>
 <span class="tok-w">	</span><span class="tok-nv">la</span><span class="tok-w">      </span><span class="tok-kt">$t0</span><span class="tok-nb">,</span><span class="tok-w"> </span>fahrenheit2celsius
-<span class="tok-w">	</span><span class="tok-k">lwc1</span><span class="tok-w">    </span><span class="tok-kt">$f0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">0</span>(<span class="tok-kt">$t0</span>)<span class="tok-w">    </span><span class="tok-c"># get conversion factor</span>
+<span class="tok-w">	</span><span class="tok-k">lwc1</span><span class="tok-w">    </span><span class="tok-kt">$f0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">0</span>(<span class="tok-kt">$t0</span>)<span class="tok-w">      </span><span class="tok-c"># get conversion factor</span>
 
 <span class="tok-w">	</span><span class="tok-c"># C = (F - 32) * 5/9</span>
 <span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">      </span><span class="tok-kt">$t0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">32</span>
-<span class="tok-w">	</span><span class="tok-k">mtc1</span><span class="tok-w">    </span><span class="tok-kt">$t0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$f1</span><span class="tok-w">       </span><span class="tok-c"># move int 32 to f1</span>
-<span class="tok-w">	</span><span class="tok-k">cvt.s.w</span><span class="tok-w"> </span><span class="tok-kt">$f1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$f1</span><span class="tok-w">      </span><span class="tok-c"># convert to 32.0</span>
+<span class="tok-w">	</span><span class="tok-k">mtc1</span><span class="tok-w">    </span><span class="tok-kt">$t0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$f1</span><span class="tok-w">         </span><span class="tok-c"># move int 32 to f1</span>
+<span class="tok-w">	</span><span class="tok-k">cvt.s.w</span><span class="tok-w"> </span><span class="tok-kt">$f1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$f1</span><span class="tok-w">         </span><span class="tok-c"># convert to 32.0</span>
 
 <span class="tok-w">	</span><span class="tok-k">sub.s</span><span class="tok-w">   </span><span class="tok-kt">$f12</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$f12</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$f1</span><span class="tok-w">  </span><span class="tok-c"># f12 = degrees - 32</span>
 
-<span class="tok-w">	</span><span class="tok-k">mul.s</span><span class="tok-w">   </span><span class="tok-kt">$f0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$f0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$f12</span><span class="tok-w">  </span><span class="tok-c"># f0 = 0.555555 * f12</span>
+<span class="tok-w">	</span><span class="tok-k">mul.s</span><span class="tok-w">   </span><span class="tok-kt">$f0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$f0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$f12</span><span class="tok-w">   </span><span class="tok-c"># f0 = 0.555555 * f12</span>
 
 <span class="tok-w">	</span><span class="tok-k">jr</span><span class="tok-w">     </span><span class="tok-kt">$ra</span>
 </pre></div></td></tr></table></div></code></pre>
@@ -5105,12 +5110,10 @@ aren&#8217;t "constant variables" that take up space in memory, it&#8217;s as if
 search+replace was done on them right before assembling the program.</p>
 </div>
 <div class="paragraph">
-<p>Let&#8217;s look at our Hello World program using constants for SPIM and MARS</p>
-</div>
-<div class="paragraph">
-<p>SPIM:</p>
+<p>Let&#8217;s look at our Hello World program using constants for SPIM and MARS:</p>
 </div>
 <div class="listingblock">
+<div class="title">SPIM Constants</div>
 <div class="content">
 <pre class="pygments highlight"><code data-lang="mips"><div class="lineno"><table class="linenotable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal"> 1</span>
 <span class="normal"> 2</span>
@@ -5142,10 +5145,8 @@ sys_exit<span class="tok-w"> </span><span class="tok-nb">=</span><span class="to
 </pre></div></td></tr></table></div></code></pre>
 </div>
 </div>
-<div class="paragraph">
-<p>MARS:</p>
-</div>
 <div class="listingblock">
+<div class="title">MARS Constants</div>
 <div class="content">
 <pre class="pygments highlight"><code data-lang="mips"><div class="lineno"><table class="linenotable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal"> 1</span>
 <span class="normal"> 2</span>
@@ -5218,11 +5219,11 @@ readability in some cases (though I feel it can also make it worse or be a wash)
 </div>
 </div>
 <div class="paragraph">
-<p>Note that the parenthesis are optional on both the definitions and the call, as are
+<p>Note that the parenthesis are optional on both the definitions and the calls, as are
 the commas between parameters. However it is much more readable to always use them
-both to match traditional function call syntax, and to differentiate between a macro
-call with no parameters, and a simple constant like we just covered in the previous
-section.</p>
+both to match traditional function definition and call syntax, and to differentiate
+between a macro call with no parameters, and a simple constant like we just covered
+in the previous section.</p>
 </div>
 <div class="paragraph">
 <p>Here is a full example program which uses them to print strings in two different
@@ -6696,8 +6697,8 @@ University of Wisconsin Oshkosh</p>
 </div>
 <div id="footer">
 <div id="footer-text">
-Version 1.0.18<br>
-Last updated 2026-12-06 12:39:50 -0700
+Version 1.0.19<br>
+Last updated 2026-12-08 15:36:29 -0700
 </div>
 </div>
 </body>

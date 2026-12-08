@@ -105,17 +105,15 @@ of defining constants similar to how C defines macro constants; ie they
 aren't "constant variables" that take up space in memory, it's as if a
 search+replace was done on them right before assembling the program.
 
-Let's look at our Hello World program using constants for SPIM and MARS
+Let's look at our Hello World program using constants for SPIM and MARS:
 
-SPIM:
-
+.SPIM Constants
 [source,mips,linenums]
 ----
 include::code/constants_spim.s[]
 ----
 
-MARS:
-
+.MARS Constants
 [source,mips,linenums]
 ----
 include::code/constants_mars.s[]
@@ -145,11 +143,11 @@ The syntax looks like this:
 .end_macro
 ----
 
-Note that the parenthesis are optional on both the definitions and the call, as are
+Note that the parenthesis are optional on both the definitions and the calls, as are
 the commas between parameters. However it is much more readable to always use them
-both to match traditional function call syntax, and to differentiate between a macro
-call with no parameters, and a simple constant like we just covered in the previous
-section.
+both to match traditional function definition and call syntax, and to differentiate
+between a macro call with no parameters, and a simple constant like we just covered
+in the previous section.
 
 Here is a full example program which uses them to print strings in two different
 ways, print an integer, and exit.

@@ -194,7 +194,7 @@ fib2:
 	move    $s0, $a0        # save n
 
 	addi    $a0, $a0, -2
-	jal     fib2             # fib2(n-2)
+	jal     fib2            # fib2(n-2)
 
 	addi    $a0, $s0, -1    # prep arg first so we can use s0 to save v0
 	move    $s0, $v0        # save return of fib(n-2) in s0

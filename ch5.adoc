@@ -65,6 +65,7 @@ What `jal` actually does, is save the address of the next instruction to `$ra`
 and then do an unconditional jump to the function label.  So you could achieve
 the same results with the following:
 
+[source,mips,linenums]
 ----
 	jal    func
 
