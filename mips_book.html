@@ -1433,16 +1433,12 @@ the arrays.</p>
 <span class="normal">154</span>
 <span class="normal">155</span>
 <span class="normal">156</span>
-<span class="normal">157</span>
-<span class="normal">158</span>
-<span class="normal">159</span>
-<span class="normal">160</span></pre></div></td><td class="code"><div><pre><span></span><span class="tok-ni">.data</span>
+<span class="normal">157</span></pre></div></td><td class="code"><div><pre><span></span><span class="tok-ni">.data</span>
 
 <span class="tok-nf">array1:</span><span class="tok-w"> </span><span class="tok-ni">.word</span><span class="tok-w"> </span><span class="tok-kc">0</span><span class="tok-w"> </span><span class="tok-nf">:</span><span class="tok-w"> </span><span class="tok-kc">10</span>
 <span class="tok-nf">array2:</span><span class="tok-w"> </span><span class="tok-ni">.word</span><span class="tok-w"> </span><span class="tok-kc">0</span><span class="tok-nb">,</span><span class="tok-kc">1</span><span class="tok-nb">,</span><span class="tok-kc">2</span><span class="tok-nb">,</span><span class="tok-kc">3</span><span class="tok-nb">,</span><span class="tok-kc">4</span><span class="tok-nb">,</span><span class="tok-kc">5</span><span class="tok-nb">,</span><span class="tok-kc">6</span><span class="tok-nb">,</span><span class="tok-kc">7</span><span class="tok-nb">,</span><span class="tok-kc">8</span><span class="tok-nb">,</span><span class="tok-kc">9</span>
 <span class="tok-nf">array3:</span><span class="tok-w"> </span><span class="tok-ni">.space</span><span class="tok-w"> </span><span class="tok-kc">40</span>
 <span class="tok-nf">array4:</span><span class="tok-w"> </span><span class="tok-ni">.word</span><span class="tok-w"> </span><span class="tok-kc">42</span><span class="tok-w"> </span><span class="tok-nf">:</span><span class="tok-w"> </span><span class="tok-kc">10</span>
-
 <span class="tok-nf">array5:</span><span class="tok-w"> </span><span class="tok-ni">.byte</span><span class="tok-w"> </span><span class="tok-kc">64</span><span class="tok-w"> </span><span class="tok-nf">:</span><span class="tok-w"> </span><span class="tok-kc">10</span>
 
 <span class="tok-nf">array6:</span><span class="tok-w"> </span><span class="tok-ni">.float</span><span class="tok-w"> </span><span class="tok-kc">1</span>.<span class="tok-kc">618</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">1</span>.<span class="tok-kc">618</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">1</span>.<span class="tok-kc">618</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">1</span>.<span class="tok-kc">618</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">1</span>.<span class="tok-kc">618</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">1</span>.<span class="tok-kc">618</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">1</span>.<span class="tok-kc">618</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">1</span>.<span class="tok-kc">618</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">1</span>.<span class="tok-kc">618</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">1</span>.<span class="tok-kc">618</span>
@@ -1513,7 +1509,6 @@ the arrays.</p>
 <span class="tok-w">	</span><span class="tok-k">jr</span><span class="tok-w">    </span><span class="tok-kt">$ra</span>
 
 
-
 <span class="tok-c"># void print_char_array(char* a, int size)</span>
 <span class="tok-nf">print_char_array:</span>
 <span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">    </span><span class="tok-kt">$t0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">0</span>
@@ -1567,7 +1562,6 @@ the arrays.</p>
 
 <span class="tok-nf">exit_pfa:</span>
 <span class="tok-w">	</span><span class="tok-k">jr</span><span class="tok-w">    </span><span class="tok-kt">$ra</span>
-
 
 
 <span class="tok-c"># void print_double_array(double* a, int size)</span>
@@ -4436,11 +4430,11 @@ across a function call.</p>
 <span class="tok-w">	</span><span class="tok-k">sw</span><span class="tok-w">      </span><span class="tok-kt">$s0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">4</span>(<span class="tok-kt">$sp</span>)
 <span class="tok-w">	</span><span class="tok-k">sw</span><span class="tok-w">      </span><span class="tok-kt">$s1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">8</span>(<span class="tok-kt">$sp</span>)
 
-<span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">      </span><span class="tok-kt">$s0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">0</span><span class="tok-w">  </span><span class="tok-c"># i = 0</span>
+<span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">      </span><span class="tok-kt">$s0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">0</span><span class="tok-w">             </span><span class="tok-c"># i = 0</span>
 <span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">      </span><span class="tok-kt">$s1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">10</span>
 <span class="tok-nf">sv_loop:</span>
-<span class="tok-w">	</span><span class="tok-k">addi</span><span class="tok-w">    </span><span class="tok-kt">$a0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$s0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">65</span><span class="tok-w">   </span><span class="tok-c"># i + &#39;A&#39;</span>
-<span class="tok-w">	</span><span class="tok-k">addi</span><span class="tok-w">    </span><span class="tok-kt">$a1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$s0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">1</span><span class="tok-w">    </span><span class="tok-c"># i + 1</span>
+<span class="tok-w">	</span><span class="tok-k">addi</span><span class="tok-w">    </span><span class="tok-kt">$a0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$s0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">65</span><span class="tok-w">       </span><span class="tok-c"># i + &#39;A&#39;</span>
+<span class="tok-w">	</span><span class="tok-k">addi</span><span class="tok-w">    </span><span class="tok-kt">$a1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$s0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">1</span><span class="tok-w">        </span><span class="tok-c"># i + 1</span>
 <span class="tok-w">	</span><span class="tok-k">jal</span><span class="tok-w">     </span>print_letters
 
 <span class="tok-w">	</span><span class="tok-k">addi</span><span class="tok-w">    </span><span class="tok-kt">$s0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$s0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">1</span><span class="tok-w">        </span><span class="tok-c"># i++</span>
@@ -4531,20 +4525,20 @@ this would require using two s regs, but does it?  Let&#8217;s see&#8230;&#8203;
 <span class="tok-w">	</span><span class="tok-k">sw</span><span class="tok-w">      </span><span class="tok-kt">$ra</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">0</span>(<span class="tok-kt">$sp</span>)
 <span class="tok-w">	</span><span class="tok-k">sw</span><span class="tok-w">      </span><span class="tok-kt">$s0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">4</span>(<span class="tok-kt">$sp</span>)
 
-<span class="tok-w">	</span><span class="tok-nv">move</span><span class="tok-w">    </span><span class="tok-kt">$v0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$a0</span><span class="tok-w">        </span><span class="tok-c"># prepare to return n</span>
+<span class="tok-w">	</span><span class="tok-nv">move</span><span class="tok-w">    </span><span class="tok-kt">$v0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$a0</span><span class="tok-w">            </span><span class="tok-c"># prepare to return n</span>
 <span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">      </span><span class="tok-kt">$t0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">1</span>
 <span class="tok-w">	</span><span class="tok-nv">ble</span><span class="tok-w">     </span><span class="tok-kt">$a0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$t0</span><span class="tok-nb">,</span><span class="tok-w"> </span>exit_fib<span class="tok-w">  </span><span class="tok-c"># if (n &lt;= 1) goto exit_fib (ie return n)</span>
 
-<span class="tok-w">	</span><span class="tok-nv">move</span><span class="tok-w">    </span><span class="tok-kt">$s0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$a0</span><span class="tok-w">        </span><span class="tok-c"># save n</span>
+<span class="tok-w">	</span><span class="tok-nv">move</span><span class="tok-w">    </span><span class="tok-kt">$s0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$a0</span><span class="tok-w">            </span><span class="tok-c"># save n</span>
 
 <span class="tok-w">	</span><span class="tok-k">addi</span><span class="tok-w">    </span><span class="tok-kt">$a0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$a0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">-2</span>
-<span class="tok-w">	</span><span class="tok-k">jal</span><span class="tok-w">     </span>fib<span class="tok-w">             </span><span class="tok-c"># fib(n-2)</span>
+<span class="tok-w">	</span><span class="tok-k">jal</span><span class="tok-w">     </span>fib<span class="tok-w">                 </span><span class="tok-c"># fib(n-2)</span>
 
-<span class="tok-w">	</span><span class="tok-k">addi</span><span class="tok-w">    </span><span class="tok-kt">$a0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$s0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">-1</span><span class="tok-w">    </span><span class="tok-c"># prep arg first so we can use s0 to save v0</span>
-<span class="tok-w">	</span><span class="tok-nv">move</span><span class="tok-w">    </span><span class="tok-kt">$s0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$v0</span><span class="tok-w">        </span><span class="tok-c"># save return of fib(n-2) in s0</span>
-<span class="tok-w">	</span><span class="tok-k">jal</span><span class="tok-w">     </span>fib<span class="tok-w">             </span><span class="tok-c"># fib(n-1)</span>
+<span class="tok-w">	</span><span class="tok-k">addi</span><span class="tok-w">    </span><span class="tok-kt">$a0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$s0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">-1</span><span class="tok-w">        </span><span class="tok-c"># prep arg first so we can use s0 to save v0</span>
+<span class="tok-w">	</span><span class="tok-nv">move</span><span class="tok-w">    </span><span class="tok-kt">$s0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$v0</span><span class="tok-w">            </span><span class="tok-c"># save return of fib(n-2) in s0</span>
+<span class="tok-w">	</span><span class="tok-k">jal</span><span class="tok-w">     </span>fib<span class="tok-w">                 </span><span class="tok-c"># fib(n-1)</span>
 
-<span class="tok-w">	</span><span class="tok-k">add</span><span class="tok-w">     </span><span class="tok-kt">$v0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$v0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$s0</span><span class="tok-w">   </span><span class="tok-c">#  v0 = fib(n-1) + fib(n-2)</span>
+<span class="tok-w">	</span><span class="tok-k">add</span><span class="tok-w">     </span><span class="tok-kt">$v0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$v0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$s0</span><span class="tok-w">       </span><span class="tok-c">#  v0 = fib(n-1) + fib(n-2)</span>
 
 <span class="tok-nf">exit_fib:</span>
 <span class="tok-w">	</span><span class="tok-k">lw</span><span class="tok-w">      </span><span class="tok-kt">$ra</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">0</span>(<span class="tok-kt">$sp</span>)
@@ -5758,18 +5752,18 @@ error from an invalid access outside of the array&#8217;s bounds.</p>
 <span class="tok-w">	</span><span class="tok-nv">la</span><span class="tok-w">      </span><span class="tok-kt">$a0</span><span class="tok-nb">,</span><span class="tok-w"> </span>enter_grade
 <span class="tok-w">	</span><span class="tok-k">syscall</span>
 
-<span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">      </span><span class="tok-kt">$v0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">12</span><span class="tok-w">    </span><span class="tok-c"># read char</span>
+<span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">      </span><span class="tok-kt">$v0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">12</span><span class="tok-w">                  </span><span class="tok-c"># read char</span>
 <span class="tok-w">	</span><span class="tok-k">syscall</span>
 
-<span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">      </span><span class="tok-kt">$t2</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">5</span><span class="tok-w">    </span><span class="tok-c"># f is at index 5</span>
+<span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">      </span><span class="tok-kt">$t2</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">5</span><span class="tok-w">                   </span><span class="tok-c"># f is at index 5</span>
 
 <span class="tok-w">	</span><span class="tok-nv">la</span><span class="tok-w">      </span><span class="tok-kt">$t0</span><span class="tok-nb">,</span><span class="tok-w"> </span>switch_labels
-<span class="tok-w">	</span><span class="tok-k">addi</span><span class="tok-w">    </span><span class="tok-kt">$t1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$v0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">-65</span><span class="tok-w">   </span><span class="tok-c"># t1 = grade - &#39;A&#39;</span>
+<span class="tok-w">	</span><span class="tok-k">addi</span><span class="tok-w">    </span><span class="tok-kt">$t1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$v0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">-65</span><span class="tok-w">            </span><span class="tok-c"># t1 = grade - &#39;A&#39;</span>
 <span class="tok-w">	</span><span class="tok-nv">blt</span><span class="tok-w">     </span><span class="tok-kt">$t1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$0</span><span class="tok-nb">,</span><span class="tok-w"> </span>default_label<span class="tok-w">   </span><span class="tok-c"># if (grade-&#39;A&#39; &lt; 0) goto default</span>
 <span class="tok-w">	</span><span class="tok-nv">bgt</span><span class="tok-w">     </span><span class="tok-kt">$t1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$t2</span><span class="tok-nb">,</span><span class="tok-w"> </span>default_label<span class="tok-w">  </span><span class="tok-c"># if (grade-&#39;A&#39; &gt; 5) goto default</span>
 
 <span class="tok-w">	</span><span class="tok-k">sll</span><span class="tok-w">     </span><span class="tok-kt">$t1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$t1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">2</span><span class="tok-w">     </span><span class="tok-c"># offset *= 4 (sizeof(word))</span>
-<span class="tok-w">	</span><span class="tok-k">add</span><span class="tok-w">     </span><span class="tok-kt">$t0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$t0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$t1</span><span class="tok-w">   </span><span class="tok-c"># t0 = switch_labels + byte_offset = &amp;switch_labels[grade-&#39;A&#39;]</span>
+<span class="tok-w">	</span><span class="tok-k">add</span><span class="tok-w">     </span><span class="tok-kt">$t0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$t0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$t1</span><span class="tok-w">   </span><span class="tok-c"># t0 = switch_labels + offset = &amp;switch_labels[grade-&#39;A&#39;]</span>
 <span class="tok-w">	</span><span class="tok-k">lw</span><span class="tok-w">      </span><span class="tok-kt">$t0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">0</span>(<span class="tok-kt">$t0</span>)<span class="tok-w">     </span><span class="tok-c"># load address from jump table</span>
 <span class="tok-w">	</span><span class="tok-k">jr</span><span class="tok-w">      </span><span class="tok-kt">$t0</span><span class="tok-w">             </span><span class="tok-c"># jump to address</span>
 
@@ -5933,21 +5927,21 @@ is in <code>$a1</code> when main starts.  So the same program in MIPS looks like
 
 <span class="tok-ni">.text</span>
 <span class="tok-nf">main:</span>
-<span class="tok-w">	</span><span class="tok-nv">move</span><span class="tok-w">    </span><span class="tok-kt">$t0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$a0</span><span class="tok-w">  </span><span class="tok-c"># save argc</span>
+<span class="tok-w">	</span><span class="tok-nv">move</span><span class="tok-w">    </span><span class="tok-kt">$t0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$a0</span><span class="tok-w">            </span><span class="tok-c"># save argc</span>
 
 <span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">      </span><span class="tok-kt">$v0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">4</span>
 <span class="tok-w">	</span><span class="tok-nv">la</span><span class="tok-w">      </span><span class="tok-kt">$a0</span><span class="tok-nb">,</span><span class="tok-w"> </span>there_are
 <span class="tok-w">	</span><span class="tok-k">syscall</span>
 
 <span class="tok-w">	</span><span class="tok-nv">move</span><span class="tok-w">    </span><span class="tok-kt">$a0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$t0</span>
-<span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">      </span><span class="tok-kt">$v0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">1</span><span class="tok-w">   </span><span class="tok-c"># print int</span>
+<span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">      </span><span class="tok-kt">$v0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">1</span><span class="tok-w">              </span><span class="tok-c"># print int</span>
 <span class="tok-w">	</span><span class="tok-k">syscall</span>
 
 <span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">      </span><span class="tok-kt">$v0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">4</span>
 <span class="tok-w">	</span><span class="tok-nv">la</span><span class="tok-w">      </span><span class="tok-kt">$a0</span><span class="tok-nb">,</span><span class="tok-w"> </span>arguments
 <span class="tok-w">	</span><span class="tok-k">syscall</span>
 
-<span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">      </span><span class="tok-kt">$t1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">0</span><span class="tok-w">   </span><span class="tok-c"># i = 0</span>
+<span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">      </span><span class="tok-kt">$t1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">0</span><span class="tok-w">              </span><span class="tok-c"># i = 0</span>
 <span class="tok-w">	</span><span class="tok-k">j</span><span class="tok-w">       </span>arg_loop_test
 
 <span class="tok-nf">arg_loop:</span>
@@ -5956,11 +5950,11 @@ is in <code>$a1</code> when main starts.  So the same program in MIPS looks like
 <span class="tok-w">	</span><span class="tok-k">syscall</span>
 
 <span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">      </span><span class="tok-kt">$v0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">11</span>
-<span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">      </span><span class="tok-kt">$a0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">10</span><span class="tok-w">    </span><span class="tok-c"># &#39;\n&#39;</span>
+<span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">      </span><span class="tok-kt">$a0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">10</span><span class="tok-w">             </span><span class="tok-c"># &#39;\n&#39;</span>
 <span class="tok-w">	</span><span class="tok-k">syscall</span>
 
-<span class="tok-w">	</span><span class="tok-k">addi</span><span class="tok-w">    </span><span class="tok-kt">$t1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$t1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">1</span><span class="tok-w">   </span><span class="tok-c"># i++</span>
-<span class="tok-w">	</span><span class="tok-k">addi</span><span class="tok-w">    </span><span class="tok-kt">$a1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$a1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">4</span><span class="tok-w">    </span><span class="tok-c"># argv++ ie a1 = &amp;argv[i]</span>
+<span class="tok-w">	</span><span class="tok-k">addi</span><span class="tok-w">    </span><span class="tok-kt">$t1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$t1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">1</span><span class="tok-w">         </span><span class="tok-c"># i++</span>
+<span class="tok-w">	</span><span class="tok-k">addi</span><span class="tok-w">    </span><span class="tok-kt">$a1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$a1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">4</span><span class="tok-w">         </span><span class="tok-c"># argv++ ie a1 = &amp;argv[i]</span>
 <span class="tok-nf">arg_loop_test:</span>
 <span class="tok-w">	</span><span class="tok-nv">blt</span><span class="tok-w">     </span><span class="tok-kt">$t1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$t0</span><span class="tok-nb">,</span><span class="tok-w"> </span>arg_loop<span class="tok-w">  </span><span class="tok-c"># while (i &lt; argc)</span>
 
@@ -6287,7 +6281,7 @@ here for convenience) to bare mode:</p>
 </div>
 <div class="listingblock">
 <div class="content">
-<pre class="pygments highlight"><code data-lang="riscv"><div class="lineno"><table class="linenotable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal"> 1</span>
+<pre class="pygments highlight"><code data-lang="mips"><div class="lineno"><table class="linenotable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal"> 1</span>
 <span class="normal"> 2</span>
 <span class="normal"> 3</span>
 <span class="normal"> 4</span>
@@ -6326,46 +6320,46 @@ here for convenience) to bare mode:</p>
 <span class="normal">37</span>
 <span class="normal">38</span>
 <span class="normal">39</span>
-<span class="normal">40</span></pre></div></td><td class="code"><div><pre><span></span>.data
+<span class="normal">40</span></pre></div></td><td class="code"><div><pre><span></span><span class="tok-ni">.data</span>
 
-there_are:  .asciiz &quot;There are &quot;
-arguments:  .asciiz &quot; command line arguments:\n&quot;
+<span class="tok-nf">there_are:</span><span class="tok-w">  </span><span class="tok-ni">.asciiz</span><span class="tok-w"> </span><span class="tok-s">&quot;There are &quot;</span>
+<span class="tok-nf">arguments:</span><span class="tok-w">  </span><span class="tok-ni">.asciiz</span><span class="tok-w"> </span><span class="tok-s">&quot; command line arguments:</span><span class="tok-se">\n</span><span class="tok-s">&quot;</span>
 
-.text
-main:
-	move    $t0, $a0  # save argc
+<span class="tok-ni">.text</span>
+<span class="tok-nf">main:</span>
+<span class="tok-w">	</span><span class="tok-nv">move</span><span class="tok-w">    </span><span class="tok-kt">$t0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$a0</span><span class="tok-w">            </span><span class="tok-c"># save argc</span>
 
-	li      $v0, 4
-	la      $a0, there_are
-	syscall
+<span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">      </span><span class="tok-kt">$v0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">4</span>
+<span class="tok-w">	</span><span class="tok-nv">la</span><span class="tok-w">      </span><span class="tok-kt">$a0</span><span class="tok-nb">,</span><span class="tok-w"> </span>there_are
+<span class="tok-w">	</span><span class="tok-k">syscall</span>
 
-	move    $a0, $t0
-	li      $v0, 1   # print int
-	syscall
+<span class="tok-w">	</span><span class="tok-nv">move</span><span class="tok-w">    </span><span class="tok-kt">$a0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$t0</span>
+<span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">      </span><span class="tok-kt">$v0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">1</span><span class="tok-w">              </span><span class="tok-c"># print int</span>
+<span class="tok-w">	</span><span class="tok-k">syscall</span>
 
-	li      $v0, 4
-	la      $a0, arguments
-	syscall
+<span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">      </span><span class="tok-kt">$v0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">4</span>
+<span class="tok-w">	</span><span class="tok-nv">la</span><span class="tok-w">      </span><span class="tok-kt">$a0</span><span class="tok-nb">,</span><span class="tok-w"> </span>arguments
+<span class="tok-w">	</span><span class="tok-k">syscall</span>
 
-	li      $t1, 0   # i = 0
-	j       arg_loop_test
+<span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">      </span><span class="tok-kt">$t1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">0</span><span class="tok-w">              </span><span class="tok-c"># i = 0</span>
+<span class="tok-w">	</span><span class="tok-k">j</span><span class="tok-w">       </span>arg_loop_test
 
-arg_loop:
-	li      $v0, 4
-	lw      $a0, 0($a1)
-	syscall
+<span class="tok-nf">arg_loop:</span>
+<span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">      </span><span class="tok-kt">$v0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">4</span>
+<span class="tok-w">	</span><span class="tok-k">lw</span><span class="tok-w">      </span><span class="tok-kt">$a0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">0</span>(<span class="tok-kt">$a1</span>)
+<span class="tok-w">	</span><span class="tok-k">syscall</span>
 
-	li      $v0, 11
-	li      $a0, 10    # &#39;\n&#39;
-	syscall
+<span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">      </span><span class="tok-kt">$v0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">11</span>
+<span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">      </span><span class="tok-kt">$a0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">10</span><span class="tok-w">             </span><span class="tok-c"># &#39;\n&#39;</span>
+<span class="tok-w">	</span><span class="tok-k">syscall</span>
 
-	addi    $t1, $t1, 1   # i++
-	addi    $a1, $a1, 4    # argv++ ie a1 = &amp;argv[i]
-arg_loop_test:
-	blt     $t1, $t0, arg_loop  # while (i &lt; argc)
+<span class="tok-w">	</span><span class="tok-k">addi</span><span class="tok-w">    </span><span class="tok-kt">$t1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$t1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">1</span><span class="tok-w">         </span><span class="tok-c"># i++</span>
+<span class="tok-w">	</span><span class="tok-k">addi</span><span class="tok-w">    </span><span class="tok-kt">$a1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$a1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">4</span><span class="tok-w">         </span><span class="tok-c"># argv++ ie a1 = &amp;argv[i]</span>
+<span class="tok-nf">arg_loop_test:</span>
+<span class="tok-w">	</span><span class="tok-nv">blt</span><span class="tok-w">     </span><span class="tok-kt">$t1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$t0</span><span class="tok-nb">,</span><span class="tok-w"> </span>arg_loop<span class="tok-w">  </span><span class="tok-c"># while (i &lt; argc)</span>
 
-	li      $v0, 10
-	syscall
+<span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">      </span><span class="tok-kt">$v0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">10</span>
+<span class="tok-w">	</span><span class="tok-k">syscall</span>
 </pre></div></td></tr></table></div></code></pre>
 </div>
 </div>
@@ -6375,7 +6369,7 @@ after any branches or loads.</p>
 </div>
 <div class="listingblock">
 <div class="content">
-<pre class="pygments highlight"><code data-lang="riscv"><div class="lineno"><table class="linenotable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal"> 1</span>
+<pre class="pygments highlight"><code data-lang="mips"><div class="lineno"><table class="linenotable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal"> 1</span>
 <span class="normal"> 2</span>
 <span class="normal"> 3</span>
 <span class="normal"> 4</span>
@@ -6428,60 +6422,60 @@ after any branches or loads.</p>
 <span class="normal">51</span>
 <span class="normal">52</span>
 <span class="normal">53</span>
-<span class="normal">54</span></pre></div></td><td class="code"><div><pre><span></span># In bare mode the .data section starts at 0x10000000
-# Without -bare, spim puts it at 0x10010000, so your lui will change
-# but if you weren&#39;t doing bare you&#39;d probably just be using la
+<span class="normal">54</span></pre></div></td><td class="code"><div><pre><span></span><span class="tok-c"># In bare mode the .data section starts at 0x10000000</span>
+<span class="tok-c"># Without -bare, spim puts it at 0x10010000, so your lui will change</span>
+<span class="tok-c"># but if you weren&#39;t doing bare you&#39;d probably just be using la</span>
 
-# MARS .data always starts at 0x10010000, whether pseudoinstructions
-# or delayed branching are on or not.
+<span class="tok-c"># MARS .data always starts at 0x10010000, whether pseudoinstructions</span>
+<span class="tok-c"># or delayed branching are on or not.</span>
 
-.data
+<span class="tok-ni">.data</span>
 
-there_are:  .asciiz &quot;There are &quot;
-arguments:  .asciiz &quot; command line arguments:\n&quot;
+<span class="tok-nf">there_are:</span><span class="tok-w">  </span><span class="tok-ni">.asciiz</span><span class="tok-w"> </span><span class="tok-s">&quot;There are &quot;</span>
+<span class="tok-nf">arguments:</span><span class="tok-w">  </span><span class="tok-ni">.asciiz</span><span class="tok-w"> </span><span class="tok-s">&quot; command line arguments:</span><span class="tok-se">\n</span><span class="tok-s">&quot;</span>
 
-# run with spim -bare -file args_bare.s
+<span class="tok-c"># run with spim -bare -file args_bare.s</span>
 
-.text
-main:
-	or      $t0, $0, $a0  # save argc
+<span class="tok-ni">.text</span>
+<span class="tok-nf">main:</span>
+<span class="tok-w">	</span><span class="tok-k">or</span><span class="tok-w">      </span><span class="tok-kt">$t0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$a0</span><span class="tok-w">   </span><span class="tok-c"># save argc</span>
 
-	ori     $v0, $0, 4
-	lui     $a0, 0x1000    # there_are is at beginning of data so just lui, lower is 0
-	syscall
+<span class="tok-w">	</span><span class="tok-k">ori</span><span class="tok-w">     </span><span class="tok-kt">$v0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">4</span>
+<span class="tok-w">	</span><span class="tok-k">lui</span><span class="tok-w">     </span><span class="tok-kt">$a0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">0</span>x1000<span class="tok-w">    </span><span class="tok-c"># there_are is at beginning of data so just lui, lower is 0</span>
+<span class="tok-w">	</span><span class="tok-k">syscall</span>
 
-	or      $a0, $0, $t0
-	ori     $v0, $0, 1   # print int
-	syscall
+<span class="tok-w">	</span><span class="tok-k">or</span><span class="tok-w">      </span><span class="tok-kt">$a0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$t0</span>
+<span class="tok-w">	</span><span class="tok-k">ori</span><span class="tok-w">     </span><span class="tok-kt">$v0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">1</span><span class="tok-w">     </span><span class="tok-c"># print int</span>
+<span class="tok-w">	</span><span class="tok-k">syscall</span>
 
-	ori     $v0, $0, 4
-	lui     $a0, 0x1000
-	ori     $a0, $a0, 11   # 11 is length in bytes of &quot;There are &quot; 10 chars + &#39;\0&#39;
-	#la      $a0, arguments
-	syscall
+<span class="tok-w">	</span><span class="tok-k">ori</span><span class="tok-w">     </span><span class="tok-kt">$v0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">4</span>
+<span class="tok-w">	</span><span class="tok-k">lui</span><span class="tok-w">     </span><span class="tok-kt">$a0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">0</span>x1000
+<span class="tok-w">	</span><span class="tok-k">ori</span><span class="tok-w">     </span><span class="tok-kt">$a0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$a0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">11</span><span class="tok-w">   </span><span class="tok-c"># 11 is length in bytes of &quot;There are &quot; 10 chars + &#39;\0&#39;</span>
+<span class="tok-w">	</span><span class="tok-c">#la      $a0, arguments</span>
+<span class="tok-w">	</span><span class="tok-k">syscall</span>
 
-	ori     $t1, $0, 0   # i = 0
-	j       arg_loop_test
-	or      $0, $0, $0
+<span class="tok-w">	</span><span class="tok-k">ori</span><span class="tok-w">     </span><span class="tok-kt">$t1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">0</span><span class="tok-w">     </span><span class="tok-c"># i = 0</span>
+<span class="tok-w">	</span><span class="tok-k">j</span><span class="tok-w">       </span>arg_loop_test
+<span class="tok-w">	</span><span class="tok-k">or</span><span class="tok-w">      </span><span class="tok-kt">$0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$0</span>
 
-arg_loop:
-	ori     $v0, $0, 4     # print string for argv[i]
-	lw      $a0, 0($a1)
-	or      $0, $0, $0     # nop
-	syscall
+<span class="tok-nf">arg_loop:</span>
+<span class="tok-w">	</span><span class="tok-k">ori</span><span class="tok-w">     </span><span class="tok-kt">$v0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">4</span><span class="tok-w">          </span><span class="tok-c"># print string for argv[i]</span>
+<span class="tok-w">	</span><span class="tok-k">lw</span><span class="tok-w">      </span><span class="tok-kt">$a0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">0</span>(<span class="tok-kt">$a1</span>)
+<span class="tok-w">	</span><span class="tok-k">or</span><span class="tok-w">      </span><span class="tok-kt">$0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$0</span><span class="tok-w">          </span><span class="tok-c"># nop</span>
+<span class="tok-w">	</span><span class="tok-k">syscall</span>
 
-	ori     $v0, $0, 11
-	ori     $a0, $0, 10    # &#39;\n&#39;
-	syscall
+<span class="tok-w">	</span><span class="tok-k">ori</span><span class="tok-w">     </span><span class="tok-kt">$v0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">11</span>
+<span class="tok-w">	</span><span class="tok-k">ori</span><span class="tok-w">     </span><span class="tok-kt">$a0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">10</span><span class="tok-w">         </span><span class="tok-c"># &#39;\n&#39;</span>
+<span class="tok-w">	</span><span class="tok-k">syscall</span>
 
-	addi    $t1, $t1, 1    # i++
-	addi    $a1, $a1, 4    # argv++ ie a1 = &amp;argv[i]
-arg_loop_test:
-	bne     $t1, $t0, arg_loop  # while (i != argc)
-	or      $0, $0, $0
+<span class="tok-w">	</span><span class="tok-k">addi</span><span class="tok-w">    </span><span class="tok-kt">$t1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$t1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">1</span><span class="tok-w">         </span><span class="tok-c"># i++</span>
+<span class="tok-w">	</span><span class="tok-k">addi</span><span class="tok-w">    </span><span class="tok-kt">$a1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$a1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">4</span><span class="tok-w">         </span><span class="tok-c"># argv++ ie a1 = &amp;argv[i]</span>
+<span class="tok-nf">arg_loop_test:</span>
+<span class="tok-w">	</span><span class="tok-k">bne</span><span class="tok-w">     </span><span class="tok-kt">$t1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$t0</span><span class="tok-nb">,</span><span class="tok-w"> </span>arg_loop<span class="tok-w">  </span><span class="tok-c"># while (i != argc)</span>
+<span class="tok-w">	</span><span class="tok-k">or</span><span class="tok-w">      </span><span class="tok-kt">$0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$0</span>
 
-	ori     $v0, $0, 10
-	syscall
+<span class="tok-w">	</span><span class="tok-k">ori</span><span class="tok-w">     </span><span class="tok-kt">$v0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">10</span>
+<span class="tok-w">	</span><span class="tok-k">syscall</span>
 </pre></div></td></tr></table></div></code></pre>
 </div>
 </div>

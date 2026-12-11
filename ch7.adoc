@@ -445,7 +445,7 @@ if you're allowed to just use `la` which is true the vast majority of the time.
 Let's look at a small example.  We'll convert the args.s from above (reproduced
 here for convenience) to bare mode:
 
-[source,riscv,linenums]
+[source,mips,linenums]
 ----
 include::code/args.s[]
 ----
@@ -453,7 +453,7 @@ include::code/args.s[]
 So we need to change the ``move``s, ``li``'s, ``la``'s,  and the `j`.
 after any branches or loads.
 
-[source,riscv,linenums]
+[source,mips,linenums]
 ----
 include::code/args_bare.s[]
 ----
