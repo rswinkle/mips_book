@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Build a KDP paperback wrap cover and a Kindle cover.
 
-Paperback: one RGB JPEG inside a PDF whose page size is the KDP full-wrap
-size (back + spine + front, plus 0.125 in bleed). White paper, black ink.
+Paperback: one CMYK image inside a PDF whose page size is the KDP full-wrap
+size (back + spine + front, plus 0.125 in bleed). Black is 100% K only.
 Spine width is page count times 0.002252 in. No barcode is drawn; the lower
 right of the back cover is left empty so KDP can stamp one.
 
@@ -10,9 +10,9 @@ Kindle: 1600 x 2560 JPEG, the front cover only.
 """
 
 import argparse
-from io import BytesIO
+import zlib
 
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageChops, ImageDraw, ImageFont
 
 DPI = 300
 BLEED = 0.125
@@ -27,9 +27,9 @@ MIN_SPINE_PT = 7
 SANS = "/usr/share/fonts/truetype/noto/NotoSans-Regular.ttf"
 SANS_BOLD = "/usr/share/fonts/truetype/noto/NotoSans-Bold.ttf"
 
-INK = (20, 20, 20)
+INK = (0, 0, 0)
 MUTED = (70, 70, 70)
-RULE = (20, 20, 20)
+RULE = (0, 0, 0)
 
 
 def font(path, pt, dpi=DPI):
@@ -62,11 +62,19 @@ def wrap(draw, text, face, max_px):
     return lines
 
 
-def jpeg_pdf(image, width_in, height_in, path):
-    buf = BytesIO()
-    image.save(buf, format="JPEG", quality=92, optimize=True, subsampling=0)
-    jpeg = buf.getvalue()
-    px_w, px_h = image.size
+def k_only_cmyk(image):
+    """RGB artwork as CMYK with C=M=Y=0. Black and gray live in K only."""
+    rgb = image.convert("RGB")
+    red, green, blue = rgb.split()
+    darkest = ImageChops.darker(ImageChops.darker(red, green), blue)
+    black = ImageChops.invert(darkest)
+    zero = Image.new("L", rgb.size, 0)
+    merged = Image.merge("CMYK", (zero, zero, zero, black))
+    return zlib.compress(merged.tobytes()), rgb.size
+
+
+def cmyk_pdf(image, width_in, height_in, path):
+    stream, (px_w, px_h) = k_only_cmyk(image)
     wpt = width_in * 72
     hpt = height_in * 72
     content = f"q {wpt:.5f} 0 0 {hpt:.5f} 0 0 cm /Im Do Q\n".encode()
@@ -84,10 +92,10 @@ def jpeg_pdf(image, width_in, height_in, path):
     objects.append(
         (
             f"<< /Type /XObject /Subtype /Image /Width {px_w} /Height {px_h} "
-            f"/ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode "
-            f"/Length {len(jpeg)} >>\nstream\n"
+            f"/ColorSpace /DeviceCMYK /BitsPerComponent 8 /Filter /FlateDecode "
+            f"/Length {len(stream)} >>\nstream\n"
         ).encode()
-        + jpeg
+        + stream
         + b"\nendstream"
     )
 
@@ -239,7 +247,7 @@ def build(args):
     draw_centered(kd, args.author, k_author, 800, 2280, INK)
     kindle.save(args.kindle, format="JPEG", quality=92, optimize=True, subsampling=0)
 
-    jpeg_pdf(image, full_w, full_h, args.cover)
+    cmyk_pdf(image, full_w, full_h, args.cover)
     preview = image.resize((image.width // 6, image.height // 6), Image.Resampling.LANCZOS)
     preview.save(args.preview)
     print(f"pages {args.pages}")
