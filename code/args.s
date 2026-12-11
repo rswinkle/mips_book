@@ -5,21 +5,21 @@ arguments:  .asciiz " command line arguments:\n"
 
 .text
 main:
-	move    $t0, $a0  # save argc
+	move    $t0, $a0            # save argc
 
 	li      $v0, 4
 	la      $a0, there_are
 	syscall
 
 	move    $a0, $t0
-	li      $v0, 1   # print int
+	li      $v0, 1              # print int
 	syscall
 
 	li      $v0, 4
 	la      $a0, arguments
 	syscall
 
-	li      $t1, 0   # i = 0
+	li      $t1, 0              # i = 0
 	j       arg_loop_test
 
 arg_loop:
@@ -28,11 +28,11 @@ arg_loop:
 	syscall
 
 	li      $v0, 11
-	li      $a0, 10    # '\n'
+	li      $a0, 10             # '\n'
 	syscall
 
-	addi    $t1, $t1, 1   # i++
-	addi    $a1, $a1, 4    # argv++ ie a1 = &argv[i]
+	addi    $t1, $t1, 1         # i++
+	addi    $a1, $a1, 4         # argv++ ie a1 = &argv[i]
 arg_loop_test:
 	blt     $t1, $t0, arg_loop  # while (i < argc)
 

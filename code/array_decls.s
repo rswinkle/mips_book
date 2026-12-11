@@ -4,7 +4,6 @@ array1: .word 0 : 10
 array2: .word 0,1,2,3,4,5,6,7,8,9
 array3: .space 40
 array4: .word 42 : 10
-
 array5: .byte 64 : 10
 
 array6: .float 1.618, 1.618, 1.618, 1.618, 1.618, 1.618, 1.618, 1.618, 1.618, 1.618
@@ -75,7 +74,6 @@ exit_pia:
 	jr    $ra
 
 
-
 # void print_char_array(char* a, int size)
 print_char_array:
 	li    $t0, 0
@@ -129,7 +127,6 @@ pfa_loop:
 
 exit_pfa:
 	jr    $ra
-
 
 
 # void print_double_array(double* a, int size)

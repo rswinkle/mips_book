@@ -14,14 +14,14 @@ arguments:  .asciiz " command line arguments:\n"
 
 .text
 main:
-	or      $t0, $0, $a0  # save argc
+	or      $t0, $0, $a0   # save argc
 
 	ori     $v0, $0, 4
 	lui     $a0, 0x1000    # there_are is at beginning of data so just lui, lower is 0
 	syscall
 
 	or      $a0, $0, $t0
-	ori     $v0, $0, 1   # print int
+	ori     $v0, $0, 1     # print int
 	syscall
 
 	ori     $v0, $0, 4
@@ -30,22 +30,22 @@ main:
 	#la      $a0, arguments
 	syscall
 
-	ori     $t1, $0, 0   # i = 0
+	ori     $t1, $0, 0     # i = 0
 	j       arg_loop_test
 	or      $0, $0, $0
 
 arg_loop:
-	ori     $v0, $0, 4     # print string for argv[i]
+	ori     $v0, $0, 4          # print string for argv[i]
 	lw      $a0, 0($a1)
-	or      $0, $0, $0     # nop
+	or      $0, $0, $0          # nop
 	syscall
 
 	ori     $v0, $0, 11
-	ori     $a0, $0, 10    # '\n'
+	ori     $a0, $0, 10         # '\n'
 	syscall
 
-	addi    $t1, $t1, 1    # i++
-	addi    $a1, $a1, 4    # argv++ ie a1 = &argv[i]
+	addi    $t1, $t1, 1         # i++
+	addi    $a1, $a1, 4         # argv++ ie a1 = &argv[i]
 arg_loop_test:
 	bne     $t1, $t0, arg_loop  # while (i != argc)
 	or      $0, $0, $0

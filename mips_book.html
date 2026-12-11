@@ -513,8 +513,8 @@ pre.pygments .tok-il { color: #666666 } /* Literal.Number.Integer.Long */
 <div class="details">
 <span id="author" class="author">Robert Winkler</span><br>
 <span id="email" class="email"><a href="mailto:books@robertwinkler.com">books@robertwinkler.com</a></span><br>
-<span id="revnumber">version 1.0.19,</span>
-<span id="revdate">2026-12-8</span>
+<span id="revnumber">version 1.0.20,</span>
+<span id="revdate">2026-12-10</span>
 </div>
 <div id="toc" class="toc">
 <div id="toctitle">Table of Contents</div>
@@ -2244,9 +2244,12 @@ are syntactic sugar to compare a register against 0, ie the 0 register.</p>
 </div>
 <div class="listingblock">
 <div class="content">
-<pre>	beq     $t0, $0, label
-	bne     $t1, $0, label
-	blt     $t2, $0, label</pre>
+<pre class="pygments highlight"><code data-lang="mips"><div class="lineno"><table class="linenotable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><span class="tok-w">	</span><span class="tok-k">beq</span><span class="tok-w">     </span><span class="tok-kt">$t0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$0</span><span class="tok-nb">,</span><span class="tok-w"> </span>label
+<span class="tok-w">	</span><span class="tok-k">bne</span><span class="tok-w">     </span><span class="tok-kt">$t1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$0</span><span class="tok-nb">,</span><span class="tok-w"> </span>label
+<span class="tok-w">	</span><span class="tok-nv">blt</span><span class="tok-w">     </span><span class="tok-kt">$t2</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$0</span><span class="tok-nb">,</span><span class="tok-w"> </span>label
+</pre></div></td></tr></table></div></code></pre>
 </div>
 </div>
 <div class="paragraph">
@@ -2254,9 +2257,12 @@ are syntactic sugar to compare a register against 0, ie the 0 register.</p>
 </div>
 <div class="listingblock">
 <div class="content">
-<pre>	beqz    $t0, label
-	bnez    $t1, label
-	bltz    $t2, label</pre>
+<pre class="pygments highlight"><code data-lang="mips"><div class="lineno"><table class="linenotable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><span class="tok-w">	</span><span class="tok-nv">beqz</span><span class="tok-w">    </span><span class="tok-kt">$t0</span><span class="tok-nb">,</span><span class="tok-w"> </span>label
+<span class="tok-w">	</span><span class="tok-nv">bnez</span><span class="tok-w">    </span><span class="tok-kt">$t1</span><span class="tok-nb">,</span><span class="tok-w"> </span>label
+<span class="tok-w">	</span><span class="tok-k">bltz</span><span class="tok-w">    </span><span class="tok-kt">$t2</span><span class="tok-nb">,</span><span class="tok-w"> </span>label
+</pre></div></td></tr></table></div></code></pre>
 </div>
 </div>
 <div class="paragraph">
@@ -3385,17 +3391,17 @@ multidimensional arrays.</p>
 <span class="normal"> 9</span>
 <span class="normal">10</span>
 <span class="normal">11</span>
-<span class="normal">12</span></pre></div></td><td class="code"><div><pre><span></span><span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">    </span><span class="tok-kt">$t0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">0</span><span class="tok-w">     </span><span class="tok-c"># total = 0</span>
-<span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">    </span><span class="tok-kt">$t1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">0</span><span class="tok-w">     </span><span class="tok-c"># i = 0</span>
-<span class="tok-w">	</span><span class="tok-nv">la</span><span class="tok-w">    </span><span class="tok-kt">$t2</span><span class="tok-nb">,</span><span class="tok-w"> </span>numbers<span class="tok-w">   </span><span class="tok-c"># t2 = numbers</span>
+<span class="normal">12</span></pre></div></td><td class="code"><div><pre><span></span><span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">    </span><span class="tok-kt">$t0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">0</span><span class="tok-w">               </span><span class="tok-c"># total = 0</span>
+<span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">    </span><span class="tok-kt">$t1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">0</span><span class="tok-w">               </span><span class="tok-c"># i = 0</span>
+<span class="tok-w">	</span><span class="tok-nv">la</span><span class="tok-w">    </span><span class="tok-kt">$t2</span><span class="tok-nb">,</span><span class="tok-w"> </span>numbers<span class="tok-w">         </span><span class="tok-c"># t2 = numbers</span>
 <span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">    </span><span class="tok-kt">$t3</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">10</span>
 <span class="tok-nf">sum_loop:</span>
-<span class="tok-w">	</span><span class="tok-k">sll</span><span class="tok-w">   </span><span class="tok-kt">$t4</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$t1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">2</span><span class="tok-w">    </span><span class="tok-c"># t4 = i*sizeof(int) == i*4</span>
-<span class="tok-w">	</span><span class="tok-k">add</span><span class="tok-w">   </span><span class="tok-kt">$t4</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$t4</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$t2</span><span class="tok-w">  </span><span class="tok-c"># t4 = &amp;numbers[i]</span>
-<span class="tok-w">	</span><span class="tok-k">lw</span><span class="tok-w">    </span><span class="tok-kt">$t4</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">0</span>(<span class="tok-kt">$t4</span>)<span class="tok-w">    </span><span class="tok-c"># t4 = numbers[i]</span>
-<span class="tok-w">	</span><span class="tok-k">add</span><span class="tok-w">   </span><span class="tok-kt">$t0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$t0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$t4</span><span class="tok-w">  </span><span class="tok-c"># total += numbers[i]</span>
+<span class="tok-w">	</span><span class="tok-k">sll</span><span class="tok-w">   </span><span class="tok-kt">$t4</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$t1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">2</span><span class="tok-w">          </span><span class="tok-c"># t4 = i*sizeof(int) == i*4</span>
+<span class="tok-w">	</span><span class="tok-k">add</span><span class="tok-w">   </span><span class="tok-kt">$t4</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$t4</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$t2</span><span class="tok-w">        </span><span class="tok-c"># t4 = &amp;numbers[i]</span>
+<span class="tok-w">	</span><span class="tok-k">lw</span><span class="tok-w">    </span><span class="tok-kt">$t4</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">0</span>(<span class="tok-kt">$t4</span>)<span class="tok-w">          </span><span class="tok-c"># t4 = numbers[i]</span>
+<span class="tok-w">	</span><span class="tok-k">add</span><span class="tok-w">   </span><span class="tok-kt">$t0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$t0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$t4</span><span class="tok-w">        </span><span class="tok-c"># total += numbers[i]</span>
 
-<span class="tok-w">	</span><span class="tok-k">addi</span><span class="tok-w">  </span><span class="tok-kt">$t1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$t1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">1</span><span class="tok-w">    </span><span class="tok-c"># i++</span>
+<span class="tok-w">	</span><span class="tok-k">addi</span><span class="tok-w">  </span><span class="tok-kt">$t1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$t1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">1</span><span class="tok-w">          </span><span class="tok-c"># i++</span>
 <span class="tok-w">	</span><span class="tok-nv">blt</span><span class="tok-w">   </span><span class="tok-kt">$t1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$t3</span><span class="tok-nb">,</span><span class="tok-w"> </span>sum_loop<span class="tok-w">   </span><span class="tok-c"># while (i &lt; 10)</span>
 </pre></div></td></tr></table></div></code></pre>
 </div>
@@ -3485,16 +3491,16 @@ in C deal in increments of the byte syze of the type, so <code>p++</code> is rea
 <span class="normal"> 8</span>
 <span class="normal"> 9</span>
 <span class="normal">10</span>
-<span class="normal">11</span></pre></div></td><td class="code"><div><pre><span></span><span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">    </span><span class="tok-kt">$t0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">0</span><span class="tok-w">     </span><span class="tok-c"># total = 0</span>
-<span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">    </span><span class="tok-kt">$t1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">0</span><span class="tok-w">     </span><span class="tok-c"># i = 0</span>
-<span class="tok-w">	</span><span class="tok-nv">la</span><span class="tok-w">    </span><span class="tok-kt">$t2</span><span class="tok-nb">,</span><span class="tok-w"> </span>numbers<span class="tok-w">   </span><span class="tok-c"># p = numbers</span>
+<span class="normal">11</span></pre></div></td><td class="code"><div><pre><span></span><span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">    </span><span class="tok-kt">$t0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">0</span><span class="tok-w">               </span><span class="tok-c"># total = 0</span>
+<span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">    </span><span class="tok-kt">$t1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">0</span><span class="tok-w">               </span><span class="tok-c"># i = 0</span>
+<span class="tok-w">	</span><span class="tok-nv">la</span><span class="tok-w">    </span><span class="tok-kt">$t2</span><span class="tok-nb">,</span><span class="tok-w"> </span>numbers<span class="tok-w">         </span><span class="tok-c"># p = numbers</span>
 <span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">    </span><span class="tok-kt">$t3</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">10</span>
 <span class="tok-nf">sum_loop:</span>
-<span class="tok-w">	</span><span class="tok-k">lw</span><span class="tok-w">    </span><span class="tok-kt">$t4</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">0</span>(<span class="tok-kt">$t2</span>)<span class="tok-w">    </span><span class="tok-c"># t4 = *p</span>
-<span class="tok-w">	</span><span class="tok-k">add</span><span class="tok-w">   </span><span class="tok-kt">$t0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$t0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$t4</span><span class="tok-w">  </span><span class="tok-c"># total += *p</span>
+<span class="tok-w">	</span><span class="tok-k">lw</span><span class="tok-w">    </span><span class="tok-kt">$t4</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">0</span>(<span class="tok-kt">$t2</span>)<span class="tok-w">          </span><span class="tok-c"># t4 = *p</span>
+<span class="tok-w">	</span><span class="tok-k">add</span><span class="tok-w">   </span><span class="tok-kt">$t0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$t0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$t4</span><span class="tok-w">        </span><span class="tok-c"># total += *p</span>
 
-<span class="tok-w">	</span><span class="tok-k">addi</span><span class="tok-w">  </span><span class="tok-kt">$t1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$t1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">1</span><span class="tok-w">    </span><span class="tok-c"># i++</span>
-<span class="tok-w">	</span><span class="tok-k">addi</span><span class="tok-w">  </span><span class="tok-kt">$t2</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$t2</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">4</span><span class="tok-w">    </span><span class="tok-c"># p++  ie p += sizeof(int)</span>
+<span class="tok-w">	</span><span class="tok-k">addi</span><span class="tok-w">  </span><span class="tok-kt">$t1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$t1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">1</span><span class="tok-w">          </span><span class="tok-c"># i++</span>
+<span class="tok-w">	</span><span class="tok-k">addi</span><span class="tok-w">  </span><span class="tok-kt">$t2</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$t2</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">4</span><span class="tok-w">          </span><span class="tok-c"># p++  ie p += sizeof(int)</span>
 <span class="tok-w">	</span><span class="tok-nv">blt</span><span class="tok-w">   </span><span class="tok-kt">$t1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$t3</span><span class="tok-nb">,</span><span class="tok-w"> </span>sum_loop<span class="tok-w">   </span><span class="tok-c"># while (i &lt; 10)</span>
 </pre></div></td></tr></table></div></code></pre>
 </div>
@@ -3544,14 +3550,14 @@ on many C&#43;&#43; data structures when using iterators.  Now the MIPS version:
 <span class="normal">6</span>
 <span class="normal">7</span>
 <span class="normal">8</span>
-<span class="normal">9</span></pre></div></td><td class="code"><div><pre><span></span><span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">    </span><span class="tok-kt">$t0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">0</span><span class="tok-w">     </span><span class="tok-c"># total = 0</span>
-<span class="tok-w">	</span><span class="tok-nv">la</span><span class="tok-w">    </span><span class="tok-kt">$t2</span><span class="tok-nb">,</span><span class="tok-w"> </span>numbers<span class="tok-w">   </span><span class="tok-c"># p = numbers</span>
-<span class="tok-w">	</span><span class="tok-k">addi</span><span class="tok-w">  </span><span class="tok-kt">$t3</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$t2</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">40</span><span class="tok-w">   </span><span class="tok-c"># end = &amp;numbers[10] = numbers + 10*sizeof(int)</span>
+<span class="normal">9</span></pre></div></td><td class="code"><div><pre><span></span><span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">    </span><span class="tok-kt">$t0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">0</span><span class="tok-w">               </span><span class="tok-c"># total = 0</span>
+<span class="tok-w">	</span><span class="tok-nv">la</span><span class="tok-w">    </span><span class="tok-kt">$t2</span><span class="tok-nb">,</span><span class="tok-w"> </span>numbers<span class="tok-w">         </span><span class="tok-c"># p = numbers</span>
+<span class="tok-w">	</span><span class="tok-k">addi</span><span class="tok-w">  </span><span class="tok-kt">$t3</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$t2</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">40</span><span class="tok-w">         </span><span class="tok-c"># end = &amp;numbers[10] = numbers + 10*sizeof(int)</span>
 <span class="tok-nf">sum_loop:</span>
-<span class="tok-w">	</span><span class="tok-k">lw</span><span class="tok-w">    </span><span class="tok-kt">$t4</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">0</span>(<span class="tok-kt">$t2</span>)<span class="tok-w">    </span><span class="tok-c"># t4 = *p</span>
-<span class="tok-w">	</span><span class="tok-k">add</span><span class="tok-w">   </span><span class="tok-kt">$t0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$t0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$t4</span><span class="tok-w">  </span><span class="tok-c"># total += *p</span>
+<span class="tok-w">	</span><span class="tok-k">lw</span><span class="tok-w">    </span><span class="tok-kt">$t4</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">0</span>(<span class="tok-kt">$t2</span>)<span class="tok-w">          </span><span class="tok-c"># t4 = *p</span>
+<span class="tok-w">	</span><span class="tok-k">add</span><span class="tok-w">   </span><span class="tok-kt">$t0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$t0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$t4</span><span class="tok-w">        </span><span class="tok-c"># total += *p</span>
 
-<span class="tok-w">	</span><span class="tok-k">addi</span><span class="tok-w">  </span><span class="tok-kt">$t2</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$t2</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">4</span><span class="tok-w">    </span><span class="tok-c"># p++  ie p += sizeof(int)</span>
+<span class="tok-w">	</span><span class="tok-k">addi</span><span class="tok-w">  </span><span class="tok-kt">$t2</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$t2</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">4</span><span class="tok-w">          </span><span class="tok-c"># p++  ie p += sizeof(int)</span>
 <span class="tok-w">	</span><span class="tok-nv">blt</span><span class="tok-w">   </span><span class="tok-kt">$t2</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$t3</span><span class="tok-nb">,</span><span class="tok-w"> </span>sum_loop<span class="tok-w">   </span><span class="tok-c"># while (p &lt; end)</span>
 </pre></div></td></tr></table></div></code></pre>
 </div>
@@ -3651,14 +3657,14 @@ look like this:</p>
 <span class="normal">12</span>
 <span class="normal">13</span>
 <span class="normal">14</span>
-<span class="normal">15</span></pre></div></td><td class="code"><div><pre><span></span><span class="tok-w">	</span><span class="tok-nv">la</span><span class="tok-w">    </span><span class="tok-kt">$t0</span><span class="tok-nb">,</span><span class="tok-w"> </span>array<span class="tok-w">    </span><span class="tok-c"># p = &amp;array[0]</span>
-<span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">    </span><span class="tok-kt">$t1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">0</span><span class="tok-w">        </span><span class="tok-c"># i = 0</span>
-<span class="tok-w">	</span><span class="tok-k">mult</span><span class="tok-w">  </span><span class="tok-kt">$a0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$a1</span><span class="tok-w">      </span><span class="tok-c"># a0 = rows, a1 = cols</span>
-<span class="tok-w">	</span><span class="tok-k">mflo</span><span class="tok-w">  </span><span class="tok-kt">$t2</span><span class="tok-w">           </span><span class="tok-c"># t2 = rows * cols</span>
+<span class="normal">15</span></pre></div></td><td class="code"><div><pre><span></span><span class="tok-w">	</span><span class="tok-nv">la</span><span class="tok-w">    </span><span class="tok-kt">$t0</span><span class="tok-nb">,</span><span class="tok-w"> </span>array<span class="tok-w">       </span><span class="tok-c"># p = &amp;array[0]</span>
+<span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">    </span><span class="tok-kt">$t1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">0</span><span class="tok-w">           </span><span class="tok-c"># i = 0</span>
+<span class="tok-w">	</span><span class="tok-k">mult</span><span class="tok-w">  </span><span class="tok-kt">$a0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$a1</span><span class="tok-w">         </span><span class="tok-c"># a0 = rows, a1 = cols</span>
+<span class="tok-w">	</span><span class="tok-k">mflo</span><span class="tok-w">  </span><span class="tok-kt">$t2</span><span class="tok-w">              </span><span class="tok-c"># t2 = rows * cols</span>
 <span class="tok-nf">loop:</span>
 <span class="tok-w">	</span><span class="tok-k">div</span><span class="tok-w">   </span><span class="tok-kt">$t1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$a1</span>
-<span class="tok-w">	</span><span class="tok-k">mflo</span><span class="tok-w">  </span><span class="tok-kt">$t3</span><span class="tok-w">           </span><span class="tok-c"># r = i / cols</span>
-<span class="tok-w">	</span><span class="tok-k">mfhi</span><span class="tok-w">  </span><span class="tok-kt">$t4</span><span class="tok-w">           </span><span class="tok-c"># c = i % cols</span>
+<span class="tok-w">	</span><span class="tok-k">mflo</span><span class="tok-w">  </span><span class="tok-kt">$t3</span><span class="tok-w">              </span><span class="tok-c"># r = i / cols</span>
+<span class="tok-w">	</span><span class="tok-k">mfhi</span><span class="tok-w">  </span><span class="tok-kt">$t4</span><span class="tok-w">              </span><span class="tok-c"># c = i % cols</span>
 <span class="tok-w">	</span><span class="tok-k">add</span><span class="tok-w">   </span><span class="tok-kt">$t3</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$t3</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$t4</span><span class="tok-w">    </span><span class="tok-c"># t3 = r + c</span>
 
 <span class="tok-w">	</span><span class="tok-k">sw</span><span class="tok-w">    </span><span class="tok-kt">$t3</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">0</span>(<span class="tok-kt">$t0</span>)<span class="tok-w">      </span><span class="tok-c"># array[i] = *p = r + c</span>
@@ -3697,20 +3703,20 @@ the 1D arrangement of memory and pointer iterators):</p>
 <span class="normal">11</span>
 <span class="normal">12</span>
 <span class="normal">13</span>
-<span class="normal">14</span></pre></div></td><td class="code"><div><pre><span></span><span class="tok-w">	</span><span class="tok-nv">la</span><span class="tok-w">    </span><span class="tok-kt">$t0</span><span class="tok-nb">,</span><span class="tok-w"> </span>array<span class="tok-w">    </span><span class="tok-c"># p = &amp;array[0]</span>
-<span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">    </span><span class="tok-kt">$t1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">0</span><span class="tok-w">        </span><span class="tok-c"># i = 0</span>
+<span class="normal">14</span></pre></div></td><td class="code"><div><pre><span></span><span class="tok-w">	</span><span class="tok-nv">la</span><span class="tok-w">    </span><span class="tok-kt">$t0</span><span class="tok-nb">,</span><span class="tok-w"> </span>array<span class="tok-w">          </span><span class="tok-c"># p = &amp;array[0]</span>
+<span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">    </span><span class="tok-kt">$t1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">0</span><span class="tok-w">              </span><span class="tok-c"># i = 0</span>
 <span class="tok-nf">looprows:</span>
-<span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">    </span><span class="tok-kt">$t2</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">0</span><span class="tok-w">        </span><span class="tok-c"># j = 0</span>
+<span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">    </span><span class="tok-kt">$t2</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">0</span><span class="tok-w">              </span><span class="tok-c"># j = 0</span>
 <span class="tok-nf">loopcols:</span>
-<span class="tok-w">	</span><span class="tok-k">add</span><span class="tok-w">   </span><span class="tok-kt">$t3</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$t1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$t2</span><span class="tok-w">    </span><span class="tok-c"># t3 = i + j</span>
-<span class="tok-w">	</span><span class="tok-k">sw</span><span class="tok-w">    </span><span class="tok-kt">$t3</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">0</span>(<span class="tok-kt">$t0</span>)<span class="tok-w">      </span><span class="tok-c"># array[i][j] = *p = i + j</span>
+<span class="tok-w">	</span><span class="tok-k">add</span><span class="tok-w">   </span><span class="tok-kt">$t3</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$t1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$t2</span><span class="tok-w">       </span><span class="tok-c"># t3 = i + j</span>
+<span class="tok-w">	</span><span class="tok-k">sw</span><span class="tok-w">    </span><span class="tok-kt">$t3</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">0</span>(<span class="tok-kt">$t0</span>)<span class="tok-w">         </span><span class="tok-c"># array[i][j] = *p = i + j</span>
 
 <span class="tok-w">	</span><span class="tok-k">addi</span><span class="tok-w">  </span><span class="tok-kt">$t2</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$t2</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">1</span><span class="tok-w">         </span><span class="tok-c"># j++</span>
 <span class="tok-w">	</span><span class="tok-k">addi</span><span class="tok-w">  </span><span class="tok-kt">$t0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$t0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">4</span><span class="tok-w">         </span><span class="tok-c"># p++ (keep p in sync with i and j, aka p = &amp;array[i][j])</span>
 <span class="tok-w">	</span><span class="tok-nv">blt</span><span class="tok-w">   </span><span class="tok-kt">$t2</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$a1</span><span class="tok-nb">,</span><span class="tok-w"> </span>loopcols<span class="tok-w">  </span><span class="tok-c"># while (j &lt; cols)</span>
 
-<span class="tok-w">	</span><span class="tok-k">addi</span><span class="tok-w">  </span><span class="tok-kt">$t1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$t1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">1</span><span class="tok-w">          </span><span class="tok-c"># i++</span>
-<span class="tok-w">	</span><span class="tok-nv">blt</span><span class="tok-w">   </span><span class="tok-kt">$t1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$a0</span><span class="tok-nb">,</span><span class="tok-w"> </span>looprows<span class="tok-w">   </span><span class="tok-c"># while (i &lt; rows)</span>
+<span class="tok-w">	</span><span class="tok-k">addi</span><span class="tok-w">  </span><span class="tok-kt">$t1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$t1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">1</span><span class="tok-w">         </span><span class="tok-c"># i++</span>
+<span class="tok-w">	</span><span class="tok-nv">blt</span><span class="tok-w">   </span><span class="tok-kt">$t1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$a0</span><span class="tok-nb">,</span><span class="tok-w"> </span>looprows<span class="tok-w">  </span><span class="tok-c"># while (i &lt; rows)</span>
 </pre></div></td></tr></table></div></code></pre>
 </div>
 </div>
@@ -3743,29 +3749,29 @@ better than the literal translation below:</p>
 <span class="normal">20</span>
 <span class="normal">21</span>
 <span class="normal">22</span>
-<span class="normal">23</span></pre></div></td><td class="code"><div><pre><span></span><span class="tok-w">	</span><span class="tok-nv">la</span><span class="tok-w">    </span><span class="tok-kt">$t0</span><span class="tok-nb">,</span><span class="tok-w"> </span>array<span class="tok-w">    </span><span class="tok-c"># p = &amp;array[0]</span>
-<span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">    </span><span class="tok-kt">$t1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">0</span><span class="tok-w">        </span><span class="tok-c"># i = 0</span>
+<span class="normal">23</span></pre></div></td><td class="code"><div><pre><span></span><span class="tok-w">	</span><span class="tok-nv">la</span><span class="tok-w">    </span><span class="tok-kt">$t0</span><span class="tok-nb">,</span><span class="tok-w"> </span>array<span class="tok-w">          </span><span class="tok-c"># p = &amp;array[0]</span>
+<span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">    </span><span class="tok-kt">$t1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">0</span><span class="tok-w">              </span><span class="tok-c"># i = 0</span>
 <span class="tok-nf">looprows:</span>
-<span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">    </span><span class="tok-kt">$t2</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">0</span><span class="tok-w">        </span><span class="tok-c"># j = 0</span>
+<span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">    </span><span class="tok-kt">$t2</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">0</span><span class="tok-w">              </span><span class="tok-c"># j = 0</span>
 <span class="tok-nf">loopcols:</span>
-<span class="tok-w">	</span><span class="tok-k">add</span><span class="tok-w">   </span><span class="tok-kt">$t3</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$t1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$t2</span><span class="tok-w">    </span><span class="tok-c"># t3 = i + j</span>
+<span class="tok-w">	</span><span class="tok-k">add</span><span class="tok-w">   </span><span class="tok-kt">$t3</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$t1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$t2</span><span class="tok-w">       </span><span class="tok-c"># t3 = i + j</span>
 
 <span class="tok-w">	</span><span class="tok-c"># need to calculate the byte offset of element array[i][j]</span>
 <span class="tok-w">	</span><span class="tok-k">mult</span><span class="tok-w">  </span><span class="tok-kt">$t1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$a1</span>
-<span class="tok-w">	</span><span class="tok-k">mflo</span><span class="tok-w">  </span><span class="tok-kt">$t4</span><span class="tok-w">              </span><span class="tok-c"># i * cols</span>
+<span class="tok-w">	</span><span class="tok-k">mflo</span><span class="tok-w">  </span><span class="tok-kt">$t4</span><span class="tok-w">                 </span><span class="tok-c"># i * cols</span>
 
-<span class="tok-w">	</span><span class="tok-k">add</span><span class="tok-w">   </span><span class="tok-kt">$t4</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$t4</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$t2</span><span class="tok-w">    </span><span class="tok-c"># t4 = i * cols + j</span>
+<span class="tok-w">	</span><span class="tok-k">add</span><span class="tok-w">   </span><span class="tok-kt">$t4</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$t4</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$t2</span><span class="tok-w">       </span><span class="tok-c"># t4 = i * cols + j</span>
 
-<span class="tok-w">	</span><span class="tok-k">sll</span><span class="tok-w">   </span><span class="tok-kt">$t4</span><span class="tok-w">  </span><span class="tok-kt">$t4</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">2</span><span class="tok-w">      </span><span class="tok-c"># t4 = (i * cols + j) * sizeof(int)</span>
-<span class="tok-w">	</span><span class="tok-k">add</span><span class="tok-w">   </span><span class="tok-kt">$t4</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$t4</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$t0</span><span class="tok-w">    </span><span class="tok-c"># t4 = &amp;array[i][j] (calculated as array + (i*cols + j)*4)</span>
+<span class="tok-w">	</span><span class="tok-k">sll</span><span class="tok-w">   </span><span class="tok-kt">$t4</span><span class="tok-w">  </span><span class="tok-kt">$t4</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">2</span><span class="tok-w">         </span><span class="tok-c"># t4 = (i * cols + j) * sizeof(int)</span>
+<span class="tok-w">	</span><span class="tok-k">add</span><span class="tok-w">   </span><span class="tok-kt">$t4</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$t4</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$t0</span><span class="tok-w">       </span><span class="tok-c"># t4 = &amp;array[i][j] (calculated as array + (i*cols + j)*4)</span>
 
-<span class="tok-w">	</span><span class="tok-k">sw</span><span class="tok-w">    </span><span class="tok-kt">$t3</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">0</span>(<span class="tok-kt">$t4</span>)<span class="tok-w">      </span><span class="tok-c"># array[i][j] = i + j</span>
+<span class="tok-w">	</span><span class="tok-k">sw</span><span class="tok-w">    </span><span class="tok-kt">$t3</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">0</span>(<span class="tok-kt">$t4</span>)<span class="tok-w">         </span><span class="tok-c"># array[i][j] = i + j</span>
 
 <span class="tok-w">	</span><span class="tok-k">addi</span><span class="tok-w">  </span><span class="tok-kt">$t2</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$t2</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">1</span><span class="tok-w">         </span><span class="tok-c"># j++</span>
 <span class="tok-w">	</span><span class="tok-nv">blt</span><span class="tok-w">   </span><span class="tok-kt">$t2</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$a1</span><span class="tok-nb">,</span><span class="tok-w"> </span>loopcols<span class="tok-w">  </span><span class="tok-c"># while (j &lt; cols)</span>
 
-<span class="tok-w">	</span><span class="tok-k">addi</span><span class="tok-w">  </span><span class="tok-kt">$t1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$t1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">1</span><span class="tok-w">          </span><span class="tok-c"># i++</span>
-<span class="tok-w">	</span><span class="tok-nv">blt</span><span class="tok-w">   </span><span class="tok-kt">$t1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$a0</span><span class="tok-nb">,</span><span class="tok-w"> </span>looprows<span class="tok-w">   </span><span class="tok-c"># while (i &lt; rows)</span>
+<span class="tok-w">	</span><span class="tok-k">addi</span><span class="tok-w">  </span><span class="tok-kt">$t1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$t1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">1</span><span class="tok-w">         </span><span class="tok-c"># i++</span>
+<span class="tok-w">	</span><span class="tok-nv">blt</span><span class="tok-w">   </span><span class="tok-kt">$t1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$a0</span><span class="tok-nb">,</span><span class="tok-w"> </span>looprows<span class="tok-w">  </span><span class="tok-c"># while (i &lt; rows)</span>
 </pre></div></td></tr></table></div></code></pre>
 </div>
 </div>
@@ -4159,11 +4165,16 @@ it&#8217;s actually used/needed as a frame pointer.</p>
 </div>
 <div class="listingblock">
 <div class="content">
-<pre>int hello_name_number(char* name, int number)
-{
-	printf("Hello %s!\n", name);
-	return number + 10;
-}</pre>
+<pre class="pygments highlight"><code data-lang="c"><div class="lineno"><table class="linenotable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><span class="tok-kt">int</span><span class="tok-w"> </span><span class="tok-nf">hello_name_number</span><span class="tok-p">(</span><span class="tok-kt">char</span><span class="tok-o">*</span><span class="tok-w"> </span><span class="tok-n">name</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-kt">int</span><span class="tok-w"> </span><span class="tok-n">number</span><span class="tok-p">)</span>
+<span class="tok-p">{</span>
+<span class="tok-w">	</span><span class="tok-n">printf</span><span class="tok-p">(</span><span class="tok-s">&quot;Hello %s!</span><span class="tok-se">\n</span><span class="tok-s">&quot;</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-n">name</span><span class="tok-p">);</span>
+<span class="tok-w">	</span><span class="tok-k">return</span><span class="tok-w"> </span><span class="tok-n">number</span><span class="tok-w"> </span><span class="tok-o">+</span><span class="tok-w"> </span><span class="tok-mi">10</span><span class="tok-p">;</span>
+<span class="tok-p">}</span>
+</pre></div></td></tr></table></div></code></pre>
 </div>
 </div>
 <div class="paragraph">
@@ -4171,7 +4182,47 @@ it&#8217;s actually used/needed as a frame pointer.</p>
 </div>
 <div class="listingblock">
 <div class="content">
-<pre class="pygments highlight"><code data-lang="mips"><div class="lineno"><table class="linenotable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><span class="tok-c">#include::code/calling.s[tag=hello_name_number]</span>
+<pre class="pygments highlight"><code data-lang="mips"><div class="lineno"><table class="linenotable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span></pre></div></td><td class="code"><div><pre><span></span><span class="tok-ni">.data</span>
+<span class="tok-nf">hello_space:</span><span class="tok-w">  </span><span class="tok-ni">.asciiz</span><span class="tok-w"> </span><span class="tok-s">&quot;Hello &quot;</span>
+<span class="tok-nf">exclaim_nl:</span><span class="tok-w">   </span><span class="tok-ni">.asciiz</span><span class="tok-w"> </span><span class="tok-s">&quot;!</span><span class="tok-se">\n</span><span class="tok-s">&quot;</span>
+
+<span class="tok-ni">.text</span>
+<span class="tok-c">#int hello_name_number(char* name, int number)</span>
+<span class="tok-nf">hello_name_number:</span>
+<span class="tok-w">	</span><span class="tok-nv">move</span><span class="tok-w">    </span><span class="tok-kt">$t0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$a0</span><span class="tok-w">          </span><span class="tok-c"># save name in t0 since we need a0 for the syscall</span>
+
+<span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">      </span><span class="tok-kt">$v0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">4</span><span class="tok-w">            </span><span class="tok-c"># print string</span>
+<span class="tok-w">	</span><span class="tok-nv">la</span><span class="tok-w">      </span><span class="tok-kt">$a0</span><span class="tok-nb">,</span><span class="tok-w"> </span>hello_space
+<span class="tok-w">	</span><span class="tok-k">syscall</span>
+
+<span class="tok-w">	</span><span class="tok-nv">move</span><span class="tok-w">      </span><span class="tok-kt">$a0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$t0</span><span class="tok-w">        </span><span class="tok-c"># print name (v0 is still 4)</span>
+<span class="tok-w">	</span><span class="tok-k">syscall</span>
+
+<span class="tok-w">	</span><span class="tok-nv">la</span><span class="tok-w">        </span><span class="tok-kt">$a0</span><span class="tok-nb">,</span><span class="tok-w"> </span>exclaim_nl
+<span class="tok-w">	</span><span class="tok-k">syscall</span>
+
+<span class="tok-w">	</span><span class="tok-k">addi</span><span class="tok-w">    </span><span class="tok-kt">$v0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$a1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">10</span><span class="tok-w">  </span><span class="tok-c"># return number+10</span>
+<span class="tok-w">	</span><span class="tok-k">jr</span><span class="tok-w">      </span><span class="tok-kt">$ra</span>
 </pre></div></td></tr></table></div></code></pre>
 </div>
 </div>
@@ -4325,7 +4376,81 @@ across a function call.</p>
 </div>
 <div class="listingblock">
 <div class="content">
-<pre class="pygments highlight"><code data-lang="mips"><div class="lineno"><table class="linenotable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><span class="tok-c">#include::code/calling.s[tag=print_letters_save_vals]</span>
+<pre class="pygments highlight"><code data-lang="mips"><div class="lineno"><table class="linenotable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span>
+<span class="normal">31</span>
+<span class="normal">32</span>
+<span class="normal">33</span>
+<span class="normal">34</span>
+<span class="normal">35</span>
+<span class="normal">36</span>
+<span class="normal">37</span>
+<span class="normal">38</span></pre></div></td><td class="code"><div><pre><span></span><span class="tok-c">#void print_letters(char letter, int count)</span>
+<span class="tok-nf">print_letters:</span>
+<span class="tok-w">	</span><span class="tok-nv">ble</span><span class="tok-w">     </span><span class="tok-kt">$a1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$0</span><span class="tok-nb">,</span><span class="tok-w"> </span>exit_pl<span class="tok-w">   </span><span class="tok-c"># if (count &lt;= 0) goto exit_pl</span>
+<span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">      </span><span class="tok-kt">$v0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">11</span><span class="tok-w">            </span><span class="tok-c"># print character</span>
+<span class="tok-nf">pl_loop:</span>
+<span class="tok-w">	</span><span class="tok-k">syscall</span>
+<span class="tok-w">	</span><span class="tok-k">addi</span><span class="tok-w">    </span><span class="tok-kt">$a1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$a1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">-1</span><span class="tok-w">       </span><span class="tok-c"># count--</span>
+<span class="tok-w">	</span><span class="tok-nv">bgt</span><span class="tok-w">     </span><span class="tok-kt">$a1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$0</span><span class="tok-nb">,</span><span class="tok-w"> </span>pl_loop<span class="tok-w">   </span><span class="tok-c"># while (count &gt; 0)</span>
+
+<span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">      </span><span class="tok-kt">$a0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">10</span><span class="tok-w">            </span><span class="tok-c"># &#39;\n&#39;</span>
+<span class="tok-w">	</span><span class="tok-k">syscall</span>
+<span class="tok-w">	</span>
+<span class="tok-nf">exit_pl:</span>
+<span class="tok-w">	</span><span class="tok-k">jr</span><span class="tok-w">      </span><span class="tok-kt">$ra</span>
+
+
+<span class="tok-c">#int save_vals()</span>
+<span class="tok-nf">save_vals:</span>
+<span class="tok-w">	</span><span class="tok-k">addi</span><span class="tok-w">    </span><span class="tok-kt">$sp</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$sp</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">-12</span>
+<span class="tok-w">	</span><span class="tok-k">sw</span><span class="tok-w">      </span><span class="tok-kt">$ra</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">0</span>(<span class="tok-kt">$sp</span>)
+<span class="tok-w">	</span><span class="tok-k">sw</span><span class="tok-w">      </span><span class="tok-kt">$s0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">4</span>(<span class="tok-kt">$sp</span>)
+<span class="tok-w">	</span><span class="tok-k">sw</span><span class="tok-w">      </span><span class="tok-kt">$s1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">8</span>(<span class="tok-kt">$sp</span>)
+
+<span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">      </span><span class="tok-kt">$s0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">0</span><span class="tok-w">  </span><span class="tok-c"># i = 0</span>
+<span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">      </span><span class="tok-kt">$s1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">10</span>
+<span class="tok-nf">sv_loop:</span>
+<span class="tok-w">	</span><span class="tok-k">addi</span><span class="tok-w">    </span><span class="tok-kt">$a0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$s0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">65</span><span class="tok-w">   </span><span class="tok-c"># i + &#39;A&#39;</span>
+<span class="tok-w">	</span><span class="tok-k">addi</span><span class="tok-w">    </span><span class="tok-kt">$a1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$s0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">1</span><span class="tok-w">    </span><span class="tok-c"># i + 1</span>
+<span class="tok-w">	</span><span class="tok-k">jal</span><span class="tok-w">     </span>print_letters
+
+<span class="tok-w">	</span><span class="tok-k">addi</span><span class="tok-w">    </span><span class="tok-kt">$s0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$s0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">1</span><span class="tok-w">        </span><span class="tok-c"># i++</span>
+<span class="tok-w">	</span><span class="tok-nv">blt</span><span class="tok-w">     </span><span class="tok-kt">$s0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$s1</span><span class="tok-nb">,</span><span class="tok-w"> </span>sv_loop<span class="tok-w">  </span><span class="tok-c"># while (i &lt; 10)</span>
+
+<span class="tok-w">	</span><span class="tok-k">lw</span><span class="tok-w">      </span><span class="tok-kt">$ra</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">0</span>(<span class="tok-kt">$sp</span>)
+<span class="tok-w">	</span><span class="tok-k">lw</span><span class="tok-w">      </span><span class="tok-kt">$s0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">4</span>(<span class="tok-kt">$sp</span>)
+<span class="tok-w">	</span><span class="tok-k">lw</span><span class="tok-w">      </span><span class="tok-kt">$s1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">8</span>(<span class="tok-kt">$sp</span>)
+<span class="tok-w">	</span><span class="tok-k">addi</span><span class="tok-w">    </span><span class="tok-kt">$sp</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$sp</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">12</span>
+<span class="tok-w">	</span><span class="tok-k">jr</span><span class="tok-w">      </span><span class="tok-kt">$ra</span>
 </pre></div></td></tr></table></div></code></pre>
 </div>
 </div>
@@ -4375,7 +4500,57 @@ this would require using two s regs, but does it?  Let&#8217;s see&#8230;&#8203;
 </div>
 <div class="listingblock">
 <div class="content">
-<pre class="pygments highlight"><code data-lang="mips"><div class="lineno"><table class="linenotable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><span class="tok-c">#include::code/calling.s[tag=fib]</span>
+<pre class="pygments highlight"><code data-lang="mips"><div class="lineno"><table class="linenotable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span></pre></div></td><td class="code"><div><pre><span></span><span class="tok-c">#int fib(int n)</span>
+<span class="tok-nf">fib:</span>
+<span class="tok-w">	</span><span class="tok-k">addi</span><span class="tok-w">    </span><span class="tok-kt">$sp</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$sp</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">-8</span>
+<span class="tok-w">	</span><span class="tok-k">sw</span><span class="tok-w">      </span><span class="tok-kt">$ra</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">0</span>(<span class="tok-kt">$sp</span>)
+<span class="tok-w">	</span><span class="tok-k">sw</span><span class="tok-w">      </span><span class="tok-kt">$s0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">4</span>(<span class="tok-kt">$sp</span>)
+
+<span class="tok-w">	</span><span class="tok-nv">move</span><span class="tok-w">    </span><span class="tok-kt">$v0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$a0</span><span class="tok-w">        </span><span class="tok-c"># prepare to return n</span>
+<span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">      </span><span class="tok-kt">$t0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">1</span>
+<span class="tok-w">	</span><span class="tok-nv">ble</span><span class="tok-w">     </span><span class="tok-kt">$a0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$t0</span><span class="tok-nb">,</span><span class="tok-w"> </span>exit_fib<span class="tok-w">  </span><span class="tok-c"># if (n &lt;= 1) goto exit_fib (ie return n)</span>
+
+<span class="tok-w">	</span><span class="tok-nv">move</span><span class="tok-w">    </span><span class="tok-kt">$s0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$a0</span><span class="tok-w">        </span><span class="tok-c"># save n</span>
+
+<span class="tok-w">	</span><span class="tok-k">addi</span><span class="tok-w">    </span><span class="tok-kt">$a0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$a0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">-2</span>
+<span class="tok-w">	</span><span class="tok-k">jal</span><span class="tok-w">     </span>fib<span class="tok-w">             </span><span class="tok-c"># fib(n-2)</span>
+
+<span class="tok-w">	</span><span class="tok-k">addi</span><span class="tok-w">    </span><span class="tok-kt">$a0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$s0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">-1</span><span class="tok-w">    </span><span class="tok-c"># prep arg first so we can use s0 to save v0</span>
+<span class="tok-w">	</span><span class="tok-nv">move</span><span class="tok-w">    </span><span class="tok-kt">$s0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$v0</span><span class="tok-w">        </span><span class="tok-c"># save return of fib(n-2) in s0</span>
+<span class="tok-w">	</span><span class="tok-k">jal</span><span class="tok-w">     </span>fib<span class="tok-w">             </span><span class="tok-c"># fib(n-1)</span>
+
+<span class="tok-w">	</span><span class="tok-k">add</span><span class="tok-w">     </span><span class="tok-kt">$v0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$v0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$s0</span><span class="tok-w">   </span><span class="tok-c">#  v0 = fib(n-1) + fib(n-2)</span>
+
+<span class="tok-nf">exit_fib:</span>
+<span class="tok-w">	</span><span class="tok-k">lw</span><span class="tok-w">      </span><span class="tok-kt">$ra</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">0</span>(<span class="tok-kt">$sp</span>)
+<span class="tok-w">	</span><span class="tok-k">lw</span><span class="tok-w">      </span><span class="tok-kt">$s0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">4</span>(<span class="tok-kt">$sp</span>)
+<span class="tok-w">	</span><span class="tok-k">addi</span><span class="tok-w">    </span><span class="tok-kt">$sp</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$sp</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">8</span>
+<span class="tok-w">	</span><span class="tok-k">jr</span><span class="tok-w">      </span><span class="tok-kt">$ra</span>
 </pre></div></td></tr></table></div></code></pre>
 </div>
 </div>
@@ -6697,8 +6872,8 @@ University of Wisconsin Oshkosh</p>
 </div>
 <div id="footer">
 <div id="footer-text">
-Version 1.0.19<br>
-Last updated 2026-12-08 15:36:29 -0700
+Version 1.0.20<br>
+Last updated 2026-12-10 12:01:17 -0700
 </div>
 </div>
 </body>

@@ -132,11 +132,11 @@ save_vals:
 	sw      $s0, 4($sp)
 	sw      $s1, 8($sp)
 
-	li      $s0, 0  # i = 0
+	li      $s0, 0             # i = 0
 	li      $s1, 10
 sv_loop:
-	addi    $a0, $s0, 65   # i + 'A'
-	addi    $a1, $s0, 1    # i + 1
+	addi    $a0, $s0, 65       # i + 'A'
+	addi    $a1, $s0, 1        # i + 1
 	jal     print_letters
 
 	addi    $s0, $s0, 1        # i++
@@ -157,20 +157,20 @@ fib:
 	sw      $ra, 0($sp)
 	sw      $s0, 4($sp)
 
-	move    $v0, $a0        # prepare to return n
+	move    $v0, $a0            # prepare to return n
 	li      $t0, 1
 	ble     $a0, $t0, exit_fib  # if (n <= 1) goto exit_fib (ie return n)
 
-	move    $s0, $a0        # save n
+	move    $s0, $a0            # save n
 
 	addi    $a0, $a0, -2
-	jal     fib             # fib(n-2)
+	jal     fib                 # fib(n-2)
 
-	addi    $a0, $s0, -1    # prep arg first so we can use s0 to save v0
-	move    $s0, $v0        # save return of fib(n-2) in s0
-	jal     fib             # fib(n-1)
+	addi    $a0, $s0, -1        # prep arg first so we can use s0 to save v0
+	move    $s0, $v0            # save return of fib(n-2) in s0
+	jal     fib                 # fib(n-1)
 
-	add     $v0, $v0, $s0   #  v0 = fib(n-1) + fib(n-2)
+	add     $v0, $v0, $s0       #  v0 = fib(n-1) + fib(n-2)
 
 exit_fib:
 	lw      $ra, 0($sp)

@@ -177,6 +177,7 @@ it's actually used/needed as a frame pointer.
 
 Let's start with something simple that doesn't use the stack.
 
+[source,c,linenums]
 ----
 int hello_name_number(char* name, int number)
 {
@@ -189,7 +190,7 @@ According to the convention that becomes:
 
 [source,mips,linenums]
 ----
-#include::code/calling.s[tag=hello_name_number]
+include::code/calling.s[tag=hello_name_number]
 ----
 
 Some things to note, syscalls are not function calls so we can "save" `$a0` in
@@ -292,7 +293,7 @@ That becomes this in mips:
 
 [source,mips,linenums]
 ----
-#include::code/calling.s[tag=print_letters_save_vals]
+include::code/calling.s[tag=print_letters_save_vals]
 ----
 
 Notice that for print_letters, we not only convert the loop to a `do-while`, but
@@ -330,7 +331,7 @@ this would require using two s regs, but does it?  Let's see...
 
 [source,mips,linenums]
 ----
-#include::code/calling.s[tag=fib]
+include::code/calling.s[tag=fib]
 ----
 
 Notice how we don't have to save `n` any sooner than necessary, ie right before

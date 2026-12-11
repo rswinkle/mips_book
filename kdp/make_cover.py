@@ -154,27 +154,42 @@ def build(args):
     draw_centered(draw, args.line2, sub_face, front_cx, y, INK)
     draw_centered(draw, args.author, author_face, front_cx, y_of(BLEED + TRIM_H - 0.85), INK)
 
-    # Spine text, top to bottom, tops of letters toward the front cover.
+    # Spine text reads top to bottom on a shelf (upright when the book
+    # lies front-cover up). That is a clockwise quarter turn.
     # The em square is shorter than the ink, so a box of font.size clips
     # descenders and still passes a width check. Measure the ink instead,
     # and print nothing when 7 pt does not fit inside the safety margins.
     usable_px = (spine - 2 * SPINE_TEXT_MARGIN) * DPI
-    along_px = (TRIM_H - 0.9) * DPI
-    if usable_px > 0 and args.pages >= 79:
-        spine_face = font(SANS_BOLD, MIN_SPINE_PT)
-        label = args.spine
-        left, top, right, bottom = spine_face.getbbox(label)
+
+    def spine_line(text):
+        face = font(SANS_BOLD, MIN_SPINE_PT)
+        left, top, right, bottom = face.getbbox(text)
         ink_w = right - left
         ink_h = bottom - top
-        if ink_h <= usable_px and ink_w <= along_px:
-            text_img = Image.new("RGB", (ink_w + 2, ink_h + 2), "white")
-            ImageDraw.Draw(text_img).text(
-                (-left + 1, -top + 1), label, font=spine_face, fill=INK
-            )
-            rotated = text_img.rotate(90, expand=True, fillcolor="white")
-            sx = int(x_of((spine_left + spine_right) / 2) - rotated.width / 2)
-            sy = int(y_of(BLEED + (TRIM_H - rotated.height / DPI) / 2))
-            image.paste(rotated, (sx, sy))
+        text_img = Image.new("RGB", (ink_w + 2, ink_h + 2), "white")
+        ImageDraw.Draw(text_img).text((-left + 1, -top + 1), text, font=face, fill=INK)
+        return text_img.rotate(-90, expand=True, fillcolor="white"), ink_h
+
+    if usable_px > 0 and args.pages >= 79 and args.spine:
+        title_img, title_h = spine_line(args.spine)
+        name = (args.author or "").strip()
+        name_img, name_h = spine_line(name) if name else (None, 0)
+        # Centers sit one third of the way in from each end of the spine.
+        title_center = TRIM_H / 3
+        name_center = TRIM_H * 2 / 3 + 0.75
+        if name_img is not None:
+            title_bottom = title_center + title_img.height / DPI / 2
+            name_top = name_center - name_img.height / DPI / 2
+            if title_bottom + 0.15 > name_top:
+                name_img = None
+        thick = title_h if name_img is None else max(title_h, name_h)
+        if thick <= usable_px and title_img.height / DPI < TRIM_H:
+            cx = int(x_of((spine_left + spine_right) / 2))
+            title_y = int(y_of(BLEED + title_center) - title_img.height / 2)
+            image.paste(title_img, (cx - title_img.width // 2, title_y))
+            if name_img is not None:
+                name_y = int(y_of(BLEED + name_center) - name_img.height / 2)
+                image.paste(name_img, (cx - name_img.width // 2, name_y))
 
     # Back
     body = font(SANS, 11)
