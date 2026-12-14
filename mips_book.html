@@ -513,8 +513,8 @@ pre.pygments .tok-il { color: #666666 } /* Literal.Number.Integer.Long */
 <div class="details">
 <span id="author" class="author">Robert Winkler</span><br>
 <span id="email" class="email"><a href="mailto:books@robertwinkler.com">books@robertwinkler.com</a></span><br>
-<span id="revnumber">version 1.0.20,</span>
-<span id="revdate">2026-12-10</span>
+<span id="revnumber">version 1.0.21,</span>
+<span id="revdate">2026-12-13</span>
 </div>
 <div id="toc" class="toc">
 <div id="toctitle">Table of Contents</div>
@@ -2114,7 +2114,7 @@ from <a href="https://store.robertwinkler.com/">my store</a>,
 <span class="tok-w">	</span><span class="tok-n">printf</span><span class="tok-p">(</span><span class="tok-s">&quot;The golden ratio is roughly %f</span><span class="tok-se">\n</span><span class="tok-s">&quot;</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-n">golden</span><span class="tok-p">);</span>
 
 
-<span class="tok-w">	</span><span class="tok-n">printf</span><span class="tok-p">(</span><span class="tok-s">&quot;Enter an integer for the program to return: &quot;</span>
+<span class="tok-w">	</span><span class="tok-n">printf</span><span class="tok-p">(</span><span class="tok-s">&quot;Enter an integer for the program to return: &quot;</span><span class="tok-p">);</span>
 <span class="tok-w">	</span><span class="tok-n">scanf</span><span class="tok-p">(</span><span class="tok-s">&quot;%d&quot;</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-o">&amp;</span><span class="tok-n">ret</span><span class="tok-p">);</span>
 <span class="tok-w">	</span><span class="tok-k">return</span><span class="tok-w"> </span><span class="tok-n">ret</span><span class="tok-p">;</span>
 <span class="tok-p">}</span>
@@ -2427,7 +2427,7 @@ we&#8217;re assuming a and b are in <code>$t0</code> and <code>$t1</code> respec
 
 <span class="tok-w">	</span><span class="tok-c"># or</span>
 
-<span class="tok-w">	</span><span class="tok-nv">ble</span><span class="tok-w">    </span><span class="tok-kt">$t0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$0</span><span class="tok-nb">,</span><span class="tok-w"> </span>less_eq0<span class="tok-w">    </span><span class="tok-c"># if (a &lt;= 0) goto less_eq_0</span>
+<span class="tok-w">	</span><span class="tok-nv">ble</span><span class="tok-w">    </span><span class="tok-kt">$t0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$0</span><span class="tok-nb">,</span><span class="tok-w"> </span>less_eq_0<span class="tok-w">   </span><span class="tok-c"># if (a &lt;= 0) goto less_eq_0</span>
 <span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">     </span><span class="tok-kt">$t1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">100</span><span class="tok-w">             </span><span class="tok-c"># b = 100</span>
 <span class="tok-w">	</span><span class="tok-k">j</span><span class="tok-w">      </span>greater_0
 <span class="tok-nf">less_eq_0:</span>
@@ -3332,7 +3332,7 @@ one in MIPS.</p>
 <span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">    </span><span class="tok-kt">$t1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">1</span><span class="tok-w">   </span><span class="tok-c"># i = 1  we can start at 1 because obviously adding 0 is pointless</span>
 <span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">    </span><span class="tok-kt">$t2</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">100</span>
 <span class="tok-nf">loop:</span>
-<span class="tok-w">	</span><span class="tok-k">addi</span><span class="tok-w">  </span><span class="tok-kt">$t0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$t0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$t1</span><span class="tok-w">    </span><span class="tok-c"># sum += i</span>
+<span class="tok-w">	</span><span class="tok-k">add</span><span class="tok-w">   </span><span class="tok-kt">$t0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$t0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$t1</span><span class="tok-w">    </span><span class="tok-c"># sum += i</span>
 <span class="tok-w">	</span><span class="tok-k">addi</span><span class="tok-w">  </span><span class="tok-kt">$t1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$t1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">1</span><span class="tok-w">      </span><span class="tok-c"># i++</span>
 <span class="tok-w">	</span><span class="tok-nv">blt</span><span class="tok-w">   </span><span class="tok-kt">$t1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$t2</span><span class="tok-nb">,</span><span class="tok-w"> </span>loop<span class="tok-w">   </span><span class="tok-c"># while (i &lt; 100)</span>
 </pre></div></td></tr></table></div></code></pre>
@@ -3756,7 +3756,7 @@ better than the literal translation below:</p>
 
 <span class="tok-w">	</span><span class="tok-k">add</span><span class="tok-w">   </span><span class="tok-kt">$t4</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$t4</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$t2</span><span class="tok-w">       </span><span class="tok-c"># t4 = i * cols + j</span>
 
-<span class="tok-w">	</span><span class="tok-k">sll</span><span class="tok-w">   </span><span class="tok-kt">$t4</span><span class="tok-w">  </span><span class="tok-kt">$t4</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">2</span><span class="tok-w">         </span><span class="tok-c"># t4 = (i * cols + j) * sizeof(int)</span>
+<span class="tok-w">	</span><span class="tok-k">sll</span><span class="tok-w">   </span><span class="tok-kt">$t4</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$t4</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">2</span><span class="tok-w">         </span><span class="tok-c"># t4 = (i * cols + j) * sizeof(int)</span>
 <span class="tok-w">	</span><span class="tok-k">add</span><span class="tok-w">   </span><span class="tok-kt">$t4</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$t4</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$t0</span><span class="tok-w">       </span><span class="tok-c"># t4 = &amp;array[i][j] (calculated as array + (i*cols + j)*4)</span>
 
 <span class="tok-w">	</span><span class="tok-k">sw</span><span class="tok-w">    </span><span class="tok-kt">$t3</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">0</span>(<span class="tok-kt">$t4</span>)<span class="tok-w">         </span><span class="tok-c"># array[i][j] = i + j</span>
@@ -3830,7 +3830,7 @@ a "random" number between 0 and 100.</p>
 
 <span class="tok-kt">int</span><span class="tok-w"> </span><span class="tok-nf">main</span><span class="tok-p">()</span>
 <span class="tok-p">{</span>
-<span class="tok-w">	</span><span class="tok-kt">int</span><span class="tok-w"> </span><span class="tok-n">num</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-n">rand</span><span class="tok-p">()</span><span class="tok-w"> </span><span class="tok-o">%</span><span class="tok-w"> </span><span class="tok-mi">101</span>
+<span class="tok-w">	</span><span class="tok-kt">int</span><span class="tok-w"> </span><span class="tok-n">num</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-n">rand</span><span class="tok-p">()</span><span class="tok-w"> </span><span class="tok-o">%</span><span class="tok-w"> </span><span class="tok-mi">101</span><span class="tok-p">;</span>
 <span class="tok-w">	</span><span class="tok-kt">int</span><span class="tok-w"> </span><span class="tok-n">guess</span><span class="tok-p">;</span>
 <span class="tok-w">	</span><span class="tok-n">puts</span><span class="tok-p">(</span><span class="tok-s">&quot;I&#39;m thinking of a number 0-100.  Try to guess it!&quot;</span><span class="tok-p">);</span>
 <span class="tok-w">	</span><span class="tok-k">while</span><span class="tok-w"> </span><span class="tok-p">(</span><span class="tok-mi">1</span><span class="tok-p">)</span><span class="tok-w"> </span><span class="tok-p">{</span>
@@ -6866,8 +6866,8 @@ University of Wisconsin Oshkosh</p>
 </div>
 <div id="footer">
 <div id="footer-text">
-Version 1.0.20<br>
-Last updated 2026-12-10 12:01:17 -0700
+Version 1.0.21<br>
+Last updated 2026-12-13 20:23:23 -0700
 </div>
 </div>
 </body>
