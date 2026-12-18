@@ -62,7 +62,7 @@ It helps you keep track of where things are (esp. combined with the comments).
 This can fall apart when you discover you forgot something or need to
 modify the code later and it's often not worth changing all the registers
 you're already using so you can maintain that nice sequence.  When that happens
-I'll sometimes just pick the other end of sequence (ie `$t9` or `$s7`) since
+I'll sometimes just pick the other end of the sequence (ie `$t9` or `$s7`) since
 if it's out of order I might as well make it obvious.
 
 . *Minimize your jumps, labels, and especially your level of nested loops.*
@@ -143,7 +143,7 @@ The syntax looks like this:
 .end_macro
 ----
 
-Note that the parenthesis are optional on both the definitions and the calls, as are
+Note that the parentheses are optional on both the definitions and the calls, as are
 the commas between parameters. However it is much more readable to always use them
 both to match traditional function definition and call syntax, and to differentiate
 between a macro call with no parameters, and a simple constant like we just covered
@@ -163,7 +163,7 @@ the https://dpetersanderson.github.io/Help/MacrosHelp.html[official documentatio
 
 Unfortunately, as far as I can tell, SPIM does not support function style macros
 despite what MARS's documentation implies about using a $ instead of a % for arguments
-and I could could find nothing about the supposed "SPIM preprocessor APP." So if
+and I could find nothing about the supposed "SPIM preprocessor APP." So if
 you want to use $ instead of % for parameters you can, but it still won't work with
 SPIM.
 
@@ -192,8 +192,8 @@ Here's a pretty short/simple example in C:
 	}
 ----
 
-You could translate this to its eqivalent `if-else` chain and handle it like we
-cover in the chapter on branching.  However, imagine if this switch statment had
+You could translate this to its equivalent `if-else` chain and handle it like we
+cover in the chapter on branching.  However, imagine if this switch statement had
 a dozen cases, two dozen etc.  The MIPS code for that quickly becomes long and ugly.
 
 So what if we implemented it in MIPS the same way it is semantically in C?
@@ -208,7 +208,7 @@ Compilers handle it by creating what's called a jump table, basically an array
 of label addresses, and using the variable to calculate an index in the table
 to use to jump to.
 
-The C eqivalent of that would look like this:
+The C equivalent of that would look like this:
 
 [source,c,linenums]
 ----
@@ -234,7 +234,7 @@ include::code/switch.s[]
 
 It's easy to forget that `jr` does not actually stand for "jump return" or
 "jump ra," though it's almost always used for that purpose.  Instead, it stands
-for "jump register" and we can use it to do the eqivalent of the computed goto
+for "jump register" and we can use it to do the equivalent of the computed goto
 statement in C.
 
 This example probably wasn't worth making switch style, because the overhead
@@ -336,7 +336,7 @@ arguments
 
 You can see that you have to pass "pa" (for "program arguments") to indicate that
 the following strings are arguments.  In the GUI, there is an option in
-"Settings" called "Program arguments provided to MIPS progam" which if selected will
+"Settings" called "Program arguments provided to MIPS program" which if selected will
 add a text box above the Text Segment for you to enter in the arguments to be
 passed.
 
@@ -379,7 +379,7 @@ To handle delayed branches, all you have to do is add a
 (including `jal` and `jr`).  The solution is identical for delayed loads, put a
 `nop` after every load instruction.
 
-You could put other instructions there, intsructions that you have above the jumps
+You could put other instructions there, instructions that you have above the jumps
 or loads that don't have to occur before.  If you were doing a real project on
 real hardware and were trying to minimize program size and maximize speed, you
 would definitely do this (if that hardware had delayed branches/loads).  However,
@@ -391,7 +391,7 @@ turn delayed branches/loads off again.  Using a `nop` means the change is quick,
 easy, and you can still run it in the simulator's default mode if needed.
 
 One final note, and it relates to the following section.  Even though `nop`
-is supposedly represented by all 0's, and MARS supports it even with pseudoinstrutions
+is supposedly represented by all 0's, and MARS supports it even with pseudoinstructions
 disabled, SPIM does not support it in bare mode.  This means you have to use
 some other instruction that has no side effects, like `or  $0, $0, $0`, which
 will work as a `nop` under all conditions and simulators.
@@ -425,17 +425,17 @@ in order to facilitate getting a full address into a register by doing it in two
 halves, 16 + 16.  The lower 16 can be placed with `addi` or `ori` after the `lui`.
 
 That begs the question, what actually goes in the upper half?  Well, since
-we're dealing with addresses in the `.data` section, the upper portion should
-match the upper part of address of the `.data` section.  In SPIM the `data` section
+we're dealing with addresses in the `.data` section, the upper portion should match
+the upper part of the address of the `.data` section.  In SPIM the `data` section
 starts at `0x10000000` in bare mode.  In normal mode it is `0x10010000`, but you'd be
 able to use `la` in normal mode.  However, in MARS it is always `0x10010000`,
 so you won't be able to have it work correctly in bare SPIM and MARS without
 changing that back and forth.
 
-But what about the lower part of the address?  This involves counting the bytes
-from the top of `.data` to the label you want.  If all you have is words, halfs,
-floats, doubles, or space (with a round number), that's fairly easy, but the
-second you have strings between the start and the label you want, it's a bit
+But what about the lower part of the address?  This involves counting the bytes from
+the top of `.data` to the label you want.  If all you have is ``.word``'s, ``.half``'s,
+``.float``'s, ``.double``'s, or ``.space``'s (with a round number), that's fairly easy,
+but the second you have strings between the start and the label you want, it's a bit
 more painful.  This is why I recommend putting any string declarations at the
 bottom so at least any other globals will have nice even offsets.  Also, if
 you have a bunch of globals, it doesn't hurt to count once and put the offsets

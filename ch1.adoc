@@ -36,7 +36,7 @@ in the following table:
 
 | .asciiz | NA | char str[] = "hello"; (includes the '\0')
 
-| .space  | NA | typeless, unitinialized space, can be used for any type/array
+| .space  | NA | typeless, uninitialized space, can be used for any type/array
 |===
 
 
@@ -94,7 +94,7 @@ variables yourself with the appropriate system calls.
 === Arrays
 
 Obviously strings are special cases that can be handled with `.ascii` or `.asciiz`
-for literals, but for other types or user inputed strings how do we do it?
+for literals, but for other types or user-inputted strings how do we do it?
 
 The first way, which was demonstrated in the snippet above is to use `.space`
 to declare an array of the necessary byte size.  Keep in mind that the size is
@@ -147,7 +147,7 @@ e:        .byte 'a', 'b', 'c'
 ----
 
 Here is a full program demonstrating the different ways to declare arrays. You
-don't have to undestand the rest of the code, just that it prints out each of
+don't have to understand the rest of the code, just that it prints out each of
 the arrays.
 
 [source,mips,linenums]

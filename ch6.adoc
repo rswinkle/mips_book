@@ -138,7 +138,7 @@ The first thing to know when dealing with floats is how to get float
 (or double) literals into registers where you can actually operate on them.
 
 There are two ways.  The first, and simpler way, is to declare them as globals
-and then use the `lwc1` or `ldw1` instructions:
+and then use the `lwc1` or `ldc1` instructions:
 
 
 [source,mips,linenums]
@@ -208,7 +208,7 @@ blah:
 
 === Functions
 
-Finally, lets do a simple example of writing a function that takes a float and
+Finally, let's do a simple example of writing a function that takes a float and
 returns a float.  I'm not going to bother doing one for doubles because it'd
 be effectively the same, or doing one that requires the stack, because the only
 differences from normal are a new set of registers and knowing which ones to save

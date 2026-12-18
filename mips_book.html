@@ -513,8 +513,8 @@ pre.pygments .tok-il { color: #666666 } /* Literal.Number.Integer.Long */
 <div class="details">
 <span id="author" class="author">Robert Winkler</span><br>
 <span id="email" class="email"><a href="mailto:books@robertwinkler.com">books@robertwinkler.com</a></span><br>
-<span id="revnumber">version 1.0.21,</span>
-<span id="revdate">2026-12-13</span>
+<span id="revnumber">version 1.0.22,</span>
+<span id="revdate">2026-12-17</span>
 </div>
 <div id="toc" class="toc">
 <div id="toctitle">Table of Contents</div>
@@ -721,7 +721,7 @@ book, it is definitely preferable to have at least some experience in a higher
 level imperative programming language. I say imperative, because programming
 in assembly is the antithesis of functional programming; everything is about
 state, with each line changing the state of the CPU and sometimes memory. Given
-that, experience in functional languages like Lisp, Scheme etc. are less helpful
+that, experience in functional languages like Lisp, Scheme etc. is less helpful
 than experience in C/C&#43;&#43;, Java, Python, Javascript etc.</p>
 </div>
 <div class="paragraph">
@@ -785,10 +785,9 @@ to learn how to use the Unix terminal eventually and will probably use it to som
 extent in your career so it also makes sense to get used to it asap.</p>
 </div>
 <div class="paragraph">
-<p>That being said, Windows does now have WSL so you can get the full Ubuntu or Debian
+<p>That being said, Windows does now have WSL so you can get the full Ubuntu, Debian,
 or Fedora etc. terminal based system on Windows without having to setup a real
-virtual machine (or dealing with the slowdown that would cause). I&#8217;ve even heard
-that they&#8217;ll get support for Linux GUI programs soon.</p>
+virtual machine (or dealing with the slowdown that would cause).</p>
 </div>
 <div class="paragraph">
 <p>MacOS on the other hand, is technically a Unix based system and you can use their
@@ -844,8 +843,8 @@ download them, and MARS at these addresses</p>
 <p>There are a few references that you should bookmark (or download) before you get started.
 The first is the
 <a href="https://raw.githubusercontent.com/rswinkle/mips_book/master/references/MIPS_Green_Sheet.pdf">MIPS Greensheet</a>.
-It&#8217;s possible you already have a physical copy of this as it&#8217;s actually the tearout from the Patterson
-and Hennessey textbook <a href="https://amzn.to/3zN71KP"><em>Computer Organization and Design MIPS Edition</em></a>
+It&#8217;s possible you already have a physical copy of this as it&#8217;s actually the tear-out from the Patterson
+and Hennessy textbook <a href="https://amzn.to/3zN71KP"><em>Computer Organization and Design MIPS Edition</em></a>
 that is commonly used in college courses.</p>
 </div>
 <div class="paragraph">
@@ -1008,7 +1007,7 @@ Whereas with QtSpim you only have to hit "run".</p>
 </div>
 </div>
 <div class="paragraph">
-<p>but there is no way to simply run it with out starting the GUI, which makes sense
+<p>but there is no way to simply run it without starting the GUI, which makes sense
 since the whole point is to be a GUI wrapper around spim.</p>
 </div>
 </div>
@@ -1115,7 +1114,7 @@ in the following table:</p>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">.space</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">NA</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">typeless, unitinialized space, can be used for any type/array</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">typeless, uninitialized space, can be used for any type/array</p></td>
 </tr>
 </tbody>
 </table>
@@ -1199,7 +1198,7 @@ variables yourself with the appropriate system calls.</p>
 <h3 id="_arrays">Arrays</h3>
 <div class="paragraph">
 <p>Obviously strings are special cases that can be handled with <code>.ascii</code> or <code>.asciiz</code>
-for literals, but for other types or user inputed strings how do we do it?</p>
+for literals, but for other types or user-inputted strings how do we do it?</p>
 </div>
 <div class="paragraph">
 <p>The first way, which was demonstrated in the snippet above is to use <code>.space</code>
@@ -1272,7 +1271,7 @@ of them initialized to a particular value, this isn&#8217;t a huge loss.</p>
 </div>
 <div class="paragraph">
 <p>Here is a full program demonstrating the different ways to declare arrays. You
-don&#8217;t have to undestand the rest of the code, just that it prints out each of
+don&#8217;t have to understand the rest of the code, just that it prints out each of
 the arrays.</p>
 </div>
 <div class="listingblock">
@@ -2042,7 +2041,7 @@ read string syscall (8).</p>
 </div>
 </div>
 <div class="paragraph">
-<p>There a few things to note from the example.</p>
+<p>There are a few things to note from the example.</p>
 </div>
 <div class="paragraph">
 <p>We don&#8217;t declare global variables for age or height.  We could, but there&#8217;s no reason
@@ -2208,13 +2207,13 @@ relevant instructions are listed in the following table:</p>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Set Less Than Immediate</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">slti</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">slt rd, rs, imm</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">slti rd, rs, imm</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">rd = (rs &lt; imm) ? 1 : 0</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Set Less Than Immediate Unsigned</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">sltiu</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">slt rd, rs, imm</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">sltiu rd, rs, imm</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">rd = (rs &lt; imm) ? 1 : 0</p></td>
 </tr>
 <tr>
@@ -2293,7 +2292,7 @@ the if statement is arbitrary.</p>
 </div>
 </div>
 <div class="paragraph">
-<p>Now in MIPS, let&#8217;s assume that a is in <code>$t0</code>.  The tranlation would look
+<p>Now in MIPS, let&#8217;s assume that a is in <code>$t0</code>.  The translation would look
 like this:</p>
 </div>
 <div class="listingblock">
@@ -2439,10 +2438,10 @@ we&#8217;re assuming a and b are in <code>$t0</code> and <code>$t1</code> respec
 <div class="paragraph">
 <p>You can see how the first swaps the order of the actual code which keeps the
 actual conditions the same as in C, while the second does what we discussed
-before and inverts the condition in order keep the blocks in the same
-order.  In both cases, an extra unconditional branch and label are necessary
+before and inverts the condition to keep the blocks in the same order.
+In both cases, an extra unconditional branch and label are necessary
 so we don&#8217;t fall through the else case.  This is inefficient and wasteful,
-not to mention complicates the code unecessarily.  Remember how our job
+not to mention complicates the code unnecessarily.  Remember how our job
 is to match the behavior, not the exact structure?  Imagine how we could
 rewrite it in C to simplify the logic:</p>
 </div>
@@ -2481,7 +2480,7 @@ subtracting 50 has to be the default since setting b to 100 overwrites
 the original value which we&#8217;d need if we were supposed to subtract 50 instead.
 In cases where you can&#8217;t avoid destructive changes (like where the condition and the
 code are using/modifying the same variable), you can use a temporary variable;
-i.e. copy the value into a spare register.  You still save yourself an unecessary
+i.e. copy the value into a spare register.  You still save yourself an unnecessary
 jump and label.</p>
 </div>
 </div>
@@ -2531,7 +2530,7 @@ for the opposite when we switch to assembly, so we need the equivalent of</p>
 condition.  In fact we&#8217;ve made it more complicated.  If only there were
 a way to convert it to <strong>or</strong> instead of <strong>and</strong>.  Why would we want that?  Because,
 while both <strong>and</strong> and <strong>or</strong> in C allow for short circuit evaluation (where
-the result of the whole expression is known early and the rest of expression
+the result of the whole expression is known early and the rest of the expression
 is not evaluated), with <strong>or</strong>, it short circuits on success while <strong>and</strong> short
 circuits on failure.  What does that mean?  It means that with <strong>or</strong>, the whole
 expression is true the second a single true term is found, while with <strong>and</strong>
@@ -2769,7 +2768,7 @@ bunch of extra labels and jumps for each term.</p>
 <div class="paragraph">
 <p>Well, the first thing to remember is that <code>&amp;&amp;</code> has a higher priority than <code>||</code>,
 which is why most compilers these days will give a warning for the above code
-about putting parenthesis around the <code>&amp;&amp;</code> expression to show you meant it (even
+about putting parentheses around the <code>&amp;&amp;</code> expression to show you meant it (even
 though it&#8217;s completely legal as is).</p>
 </div>
 <div class="paragraph">
@@ -3215,7 +3214,7 @@ we can do the same here, converting <code>for</code> to <code>while</code> in ou
 step before going to assembly.</p>
 </div>
 <div class="paragraph">
-<p>Speaking of "jump-form", lets apply it to the loop above:</p>
+<p>Speaking of "jump-form", let&#8217;s apply it to the loop above:</p>
 </div>
 <div class="listingblock">
 <div class="content">
@@ -3471,7 +3470,7 @@ is this:</p>
 <div class="paragraph">
 <p>In other words, we set <code>p</code> to point at the first element and then increment it every
 step to keep it pointing at <code>numbers[i]</code>.  Again, all mathematical operations on pointers
-in C deal in increments of the byte syze of the type, so <code>p++</code> is really adding <code>1*sizeof(int)</code>.</p>
+in C deal in increments of the byte size of the type, so <code>p++</code> is really adding <code>1*sizeof(int)</code>.</p>
 </div>
 <div class="listingblock">
 <div class="content">
@@ -3500,7 +3499,7 @@ in C deal in increments of the byte syze of the type, so <code>p++</code> is rea
 </div>
 </div>
 <div class="paragraph">
-<p>Now, that may not look much better, we only saved 1 instuction, and if we were
+<p>Now, that may not look much better, we only saved 1 instruction, and if we were
 looping through a string (aka an array of characters, <code>sizeof(char) == 1</code>) we wouldn&#8217;t
 have saved any.  However, imagine if we weren&#8217;t using <code>sll</code> to do the multiply but
 <code>mult</code>.  That would take 3 instructions, not 1.  Even <code>mul</code> would take 2.  Remember
@@ -3670,7 +3669,7 @@ look like this:</p>
 </div>
 </div>
 <div class="paragraph">
-<p>You might ask if it&#8217;s it worth it to convert it to a single loop when you still
+<p>You might ask if it&#8217;s worth it to convert it to a single loop when you still
 need the original <code>i</code> and <code>j</code> as if you were doing nested loops.  Generally, it is
 much nicer to avoid nested loops in assembly if you can.  There are many cases
 when you get the best of both worlds though.  If you&#8217;re doing a clear for example,
@@ -4324,8 +4323,8 @@ epilogue).  Then we store the current <code>$ra</code> in that space at the new 
 stack.  Then before we exit we have to load it back and pop the stack.</p>
 </div>
 <div class="paragraph">
-<p>If we didn&#8217;t save and restore <code>$ra</code> we would jump to line 7 when we do our
-<code>jr $ra</code> and then we&#8217;d be in an infinite loop.</p>
+<p>If we didn&#8217;t save and restore <code>$ra</code> we would jump to the <code>li</code> on line 8 when we
+do our <code>jr $ra</code> and then we&#8217;d be in an infinite loop.</p>
 </div>
 <div class="paragraph">
 <p>Next we have the second case, where we need to preserve regular local values
@@ -4907,7 +4906,7 @@ set of registers and calling convention, we won&#8217;t be rehashing most concep
 </div>
 <div class="paragraph">
 <p>There are two ways.  The first, and simpler way, is to declare them as globals
-and then use the <code>lwc1</code> or <code>ldw1</code> instructions:</p>
+and then use the <code>lwc1</code> or <code>ldc1</code> instructions:</p>
 </div>
 <div class="listingblock">
 <div class="content">
@@ -5024,7 +5023,7 @@ bit or bits in the register) and then all jumps are based on its state.</p>
 <div class="sect2">
 <h3 id="_functions_2">Functions</h3>
 <div class="paragraph">
-<p>Finally, lets do a simple example of writing a function that takes a float and
+<p>Finally, let&#8217;s do a simple example of writing a function that takes a float and
 returns a float.  I&#8217;m not going to bother doing one for doubles because it&#8217;d
 be effectively the same, or doing one that requires the stack, because the only
 differences from normal are a new set of registers and knowing which ones to save
@@ -5210,7 +5209,7 @@ you have to keep swapping back and forth between <code>.text</code> and <code>.d
 This can fall apart when you discover you forgot something or need to
 modify the code later and it&#8217;s often not worth changing all the registers
 you&#8217;re already using so you can maintain that nice sequence.  When that happens
-I&#8217;ll sometimes just pick the other end of sequence (ie <code>$t9</code> or <code>$s7</code>) since
+I&#8217;ll sometimes just pick the other end of the sequence (ie <code>$t9</code> or <code>$s7</code>) since
 if it&#8217;s out of order I might as well make it obvious.</p>
 </div>
 </li>
@@ -5388,7 +5387,7 @@ readability in some cases (though I feel it can also make it worse or be a wash)
 </div>
 </div>
 <div class="paragraph">
-<p>Note that the parenthesis are optional on both the definitions and the calls, as are
+<p>Note that the parentheses are optional on both the definitions and the calls, as are
 the commas between parameters. However it is much more readable to always use them
 both to match traditional function definition and call syntax, and to differentiate
 between a macro call with no parameters, and a simple constant like we just covered
@@ -5489,7 +5488,7 @@ the <a href="https://dpetersanderson.github.io/Help/MacrosHelp.html">official do
 <div class="paragraph">
 <p>Unfortunately, as far as I can tell, SPIM does not support function style macros
 despite what MARS&#8217;s documentation implies about using a $ instead of a % for arguments
-and I could could find nothing about the supposed "SPIM preprocessor APP." So if
+and I could find nothing about the supposed "SPIM preprocessor APP." So if
 you want to use $ instead of % for parameters you can, but it still won&#8217;t work with
 SPIM.</p>
 </div>
@@ -5533,8 +5532,8 @@ likely the programmer is to choose a <code>switch-case</code> statement instead.
 </div>
 </div>
 <div class="paragraph">
-<p>You could translate this to its eqivalent <code>if-else</code> chain and handle it like we
-cover in the chapter on branching.  However, imagine if this switch statment had
+<p>You could translate this to its equivalent <code>if-else</code> chain and handle it like we
+cover in the chapter on branching.  However, imagine if this switch statement had
 a dozen cases, two dozen etc.  The MIPS code for that quickly becomes long and ugly.</p>
 </div>
 <div class="paragraph">
@@ -5552,7 +5551,7 @@ of label addresses, and using the variable to calculate an index in the table
 to use to jump to.</p>
 </div>
 <div class="paragraph">
-<p>The C eqivalent of that would look like this:</p>
+<p>The C equivalent of that would look like this:</p>
 </div>
 <div class="listingblock">
 <div class="content">
@@ -5802,7 +5801,7 @@ error from an invalid access outside of the array&#8217;s bounds.</p>
 <div class="paragraph">
 <p>It&#8217;s easy to forget that <code>jr</code> does not actually stand for "jump return" or
 "jump ra," though it&#8217;s almost always used for that purpose.  Instead, it stands
-for "jump register" and we can use it to do the eqivalent of the computed goto
+for "jump register" and we can use it to do the equivalent of the computed goto
 statement in C.</p>
 </div>
 <div class="paragraph">
@@ -6004,7 +6003,7 @@ arguments</code></pre>
 <div class="paragraph">
 <p>You can see that you have to pass "pa" (for "program arguments") to indicate that
 the following strings are arguments.  In the GUI, there is an option in
-"Settings" called "Program arguments provided to MIPS progam" which if selected will
+"Settings" called "Program arguments provided to MIPS program" which if selected will
 add a text box above the Text Segment for you to enter in the arguments to be
 passed.</p>
 </div>
@@ -6048,7 +6047,7 @@ useful to be gained in turning on the delays.</p>
 <code>nop</code> after every load instruction.</p>
 </div>
 <div class="paragraph">
-<p>You could put other instructions there, intsructions that you have above the jumps
+<p>You could put other instructions there, instructions that you have above the jumps
 or loads that don&#8217;t have to occur before.  If you were doing a real project on
 real hardware and were trying to minimize program size and maximize speed, you
 would definitely do this (if that hardware had delayed branches/loads).  However,
@@ -6061,7 +6060,7 @@ easy, and you can still run it in the simulator&#8217;s default mode if needed.<
 </div>
 <div class="paragraph">
 <p>One final note, and it relates to the following section.  Even though <code>nop</code>
-is supposedly represented by all 0&#8217;s, and MARS supports it even with pseudoinstrutions
+is supposedly represented by all 0&#8217;s, and MARS supports it even with pseudoinstructions
 disabled, SPIM does not support it in bare mode.  This means you have to use
 some other instruction that has no side effects, like <code>or  $0, $0, $0</code>, which
 will work as a <code>nop</code> under all conditions and simulators.</p>
@@ -6257,18 +6256,18 @@ halves, 16 + 16.  The lower 16 can be placed with <code>addi</code> or <code>ori
 </div>
 <div class="paragraph">
 <p>That begs the question, what actually goes in the upper half?  Well, since
-we&#8217;re dealing with addresses in the <code>.data</code> section, the upper portion should
-match the upper part of address of the <code>.data</code> section.  In SPIM the <code>data</code> section
+we&#8217;re dealing with addresses in the <code>.data</code> section, the upper portion should match
+the upper part of the address of the <code>.data</code> section.  In SPIM the <code>data</code> section
 starts at <code>0x10000000</code> in bare mode.  In normal mode it is <code>0x10010000</code>, but you&#8217;d be
 able to use <code>la</code> in normal mode.  However, in MARS it is always <code>0x10010000</code>,
 so you won&#8217;t be able to have it work correctly in bare SPIM and MARS without
 changing that back and forth.</p>
 </div>
 <div class="paragraph">
-<p>But what about the lower part of the address?  This involves counting the bytes
-from the top of <code>.data</code> to the label you want.  If all you have is words, halfs,
-floats, doubles, or space (with a round number), that&#8217;s fairly easy, but the
-second you have strings between the start and the label you want, it&#8217;s a bit
+<p>But what about the lower part of the address?  This involves counting the bytes from
+the top of <code>.data</code> to the label you want.  If all you have is <code>.word</code>'s, <code>.half</code>'s,
+<code>.float</code>'s, <code>.double</code>'s, or <code>.space</code>'s (with a round number), that&#8217;s fairly easy,
+but the second you have strings between the start and the label you want, it&#8217;s a bit
 more painful.  This is why I recommend putting any string declarations at the
 bottom so at least any other globals will have nice even offsets.  Also, if
 you have a bunch of globals, it doesn&#8217;t hurt to count once and put the offsets
@@ -6500,7 +6499,7 @@ from <a href="https://store.robertwinkler.com/">my store</a>,
 <ol class="arabic">
 <li>
 <p>Convert the exercises from chapter 5 to run in <code>spim -bare</code> mode and/or
-in MARS with delayed branches and no pseudoinstructions (<code>java -jar ~/Mars_4.5.jar db np file.s</code> on the command line).</p>
+in MARS with delayed branches and no pseudoinstructions (<code>java -jar ~/Mars4_5.jar db np file.s</code> on the command line).</p>
 </li>
 <li>
 <p>Convert the following C code to MIPS using a jump table (Note in C/C++
@@ -6866,8 +6865,8 @@ University of Wisconsin Oshkosh</p>
 </div>
 <div id="footer">
 <div id="footer-text">
-Version 1.0.21<br>
-Last updated 2026-12-13 20:23:23 -0700
+Version 1.0.22<br>
+Last updated 2026-12-17 23:24:57 -0700
 </div>
 </div>
 </body>
