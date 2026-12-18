@@ -1485,7 +1485,7 @@ the arrays.</p>
 <span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">    </span><span class="tok-kt">$t0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">0</span>
 <span class="tok-w">	</span><span class="tok-nv">bge</span><span class="tok-w">   </span><span class="tok-kt">$t0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$a1</span><span class="tok-nb">,</span><span class="tok-w"> </span>exit_pia
 
-<span class="tok-w">	</span><span class="tok-nv">move</span><span class="tok-w">  </span><span class="tok-kt">$t1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$a0</span><span class="tok-w">  </span><span class="tok-c"># move since we need a0 for syscalls</span>
+<span class="tok-w">	</span><span class="tok-nv">move</span><span class="tok-w">  </span><span class="tok-kt">$t1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$a0</span><span class="tok-w">             </span><span class="tok-c"># move since we need a0 for syscalls</span>
 
 <span class="tok-nf">pia_loop:</span>
 <span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">    </span><span class="tok-kt">$v0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">1</span>
@@ -1493,15 +1493,15 @@ the arrays.</p>
 <span class="tok-w">	</span><span class="tok-k">syscall</span>
 
 <span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">    </span><span class="tok-kt">$v0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">11</span>
-<span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">    </span><span class="tok-kt">$a0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">32</span><span class="tok-w">  </span><span class="tok-c"># &#39; &#39;</span>
+<span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">    </span><span class="tok-kt">$a0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">32</span><span class="tok-w">              </span><span class="tok-c"># &#39; &#39;</span>
 <span class="tok-w">	</span><span class="tok-k">syscall</span>
 
-<span class="tok-w">	</span><span class="tok-k">addi</span><span class="tok-w">  </span><span class="tok-kt">$t0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$t0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">1</span><span class="tok-w">  </span><span class="tok-c"># i++</span>
-<span class="tok-w">	</span><span class="tok-k">addi</span><span class="tok-w">  </span><span class="tok-kt">$t1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$t1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">4</span><span class="tok-w">  </span><span class="tok-c"># t1 = &amp;a[i]</span>
+<span class="tok-w">	</span><span class="tok-k">addi</span><span class="tok-w">  </span><span class="tok-kt">$t0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$t0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">1</span><span class="tok-w">          </span><span class="tok-c"># i++</span>
+<span class="tok-w">	</span><span class="tok-k">addi</span><span class="tok-w">  </span><span class="tok-kt">$t1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$t1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">4</span><span class="tok-w">          </span><span class="tok-c"># t1 = &amp;a[i]</span>
 <span class="tok-w">	</span><span class="tok-nv">blt</span><span class="tok-w">   </span><span class="tok-kt">$t0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$a1</span><span class="tok-nb">,</span><span class="tok-w"> </span>pia_loop
 
 <span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">    </span><span class="tok-kt">$v0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">11</span>
-<span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">    </span><span class="tok-kt">$a0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">10</span><span class="tok-w">  </span><span class="tok-c"># &#39;\n&#39;</span>
+<span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">    </span><span class="tok-kt">$a0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">10</span><span class="tok-w">              </span><span class="tok-c"># &#39;\n&#39;</span>
 <span class="tok-w">	</span><span class="tok-k">syscall</span>
 
 <span class="tok-nf">exit_pia:</span>
@@ -1513,7 +1513,7 @@ the arrays.</p>
 <span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">    </span><span class="tok-kt">$t0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">0</span>
 <span class="tok-w">	</span><span class="tok-nv">bge</span><span class="tok-w">   </span><span class="tok-kt">$t0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$a1</span><span class="tok-nb">,</span><span class="tok-w"> </span>exit_pca
 
-<span class="tok-w">	</span><span class="tok-nv">move</span><span class="tok-w">  </span><span class="tok-kt">$t1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$a0</span><span class="tok-w">  </span><span class="tok-c"># move since we need a0 for syscalls</span>
+<span class="tok-w">	</span><span class="tok-nv">move</span><span class="tok-w">  </span><span class="tok-kt">$t1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$a0</span><span class="tok-w">             </span><span class="tok-c"># move since we need a0 for syscalls</span>
 
 <span class="tok-nf">pca_loop:</span>
 <span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">    </span><span class="tok-kt">$v0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">11</span>
@@ -1521,15 +1521,15 @@ the arrays.</p>
 <span class="tok-w">	</span><span class="tok-k">syscall</span>
 
 <span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">    </span><span class="tok-kt">$v0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">11</span>
-<span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">    </span><span class="tok-kt">$a0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">32</span><span class="tok-w">  </span><span class="tok-c"># &#39; &#39;</span>
+<span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">    </span><span class="tok-kt">$a0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">32</span><span class="tok-w">              </span><span class="tok-c"># &#39; &#39;</span>
 <span class="tok-w">	</span><span class="tok-k">syscall</span>
 
-<span class="tok-w">	</span><span class="tok-k">addi</span><span class="tok-w">  </span><span class="tok-kt">$t0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$t0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">1</span><span class="tok-w">  </span><span class="tok-c"># i++</span>
-<span class="tok-w">	</span><span class="tok-k">addi</span><span class="tok-w">  </span><span class="tok-kt">$t1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$t1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">1</span><span class="tok-w">  </span><span class="tok-c"># t1 = &amp;a[i]</span>
+<span class="tok-w">	</span><span class="tok-k">addi</span><span class="tok-w">  </span><span class="tok-kt">$t0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$t0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">1</span><span class="tok-w">          </span><span class="tok-c"># i++</span>
+<span class="tok-w">	</span><span class="tok-k">addi</span><span class="tok-w">  </span><span class="tok-kt">$t1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$t1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">1</span><span class="tok-w">          </span><span class="tok-c"># t1 = &amp;a[i]</span>
 <span class="tok-w">	</span><span class="tok-nv">blt</span><span class="tok-w">   </span><span class="tok-kt">$t0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$a1</span><span class="tok-nb">,</span><span class="tok-w"> </span>pca_loop
 
 <span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">    </span><span class="tok-kt">$v0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">11</span>
-<span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">    </span><span class="tok-kt">$a0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">10</span><span class="tok-w">  </span><span class="tok-c"># &#39;\n&#39;</span>
+<span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">    </span><span class="tok-kt">$a0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">10</span><span class="tok-w">              </span><span class="tok-c"># &#39;\n&#39;</span>
 <span class="tok-w">	</span><span class="tok-k">syscall</span>
 
 <span class="tok-nf">exit_pca:</span>
@@ -1540,7 +1540,7 @@ the arrays.</p>
 <span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">    </span><span class="tok-kt">$t0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">0</span>
 <span class="tok-w">	</span><span class="tok-nv">bge</span><span class="tok-w">   </span><span class="tok-kt">$t0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$a1</span><span class="tok-nb">,</span><span class="tok-w"> </span>exit_pfa
 
-<span class="tok-w">	</span><span class="tok-nv">move</span><span class="tok-w">  </span><span class="tok-kt">$t1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$a0</span><span class="tok-w">  </span><span class="tok-c"># move since we need a0 for syscalls</span>
+<span class="tok-w">	</span><span class="tok-nv">move</span><span class="tok-w">  </span><span class="tok-kt">$t1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$a0</span><span class="tok-w">             </span><span class="tok-c"># move since we need a0 for syscalls</span>
 
 <span class="tok-nf">pfa_loop:</span>
 <span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">    </span><span class="tok-kt">$v0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">2</span>
@@ -1548,15 +1548,15 @@ the arrays.</p>
 <span class="tok-w">	</span><span class="tok-k">syscall</span>
 
 <span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">    </span><span class="tok-kt">$v0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">11</span>
-<span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">    </span><span class="tok-kt">$a0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">32</span><span class="tok-w">  </span><span class="tok-c"># &#39; &#39;</span>
+<span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">    </span><span class="tok-kt">$a0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">32</span><span class="tok-w">              </span><span class="tok-c"># &#39; &#39;</span>
 <span class="tok-w">	</span><span class="tok-k">syscall</span>
 
-<span class="tok-w">	</span><span class="tok-k">addi</span><span class="tok-w">  </span><span class="tok-kt">$t0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$t0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">1</span><span class="tok-w">  </span><span class="tok-c"># i++</span>
-<span class="tok-w">	</span><span class="tok-k">addi</span><span class="tok-w">  </span><span class="tok-kt">$t1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$t1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">4</span><span class="tok-w">  </span><span class="tok-c"># t1 = &amp;a[i]</span>
+<span class="tok-w">	</span><span class="tok-k">addi</span><span class="tok-w">  </span><span class="tok-kt">$t0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$t0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">1</span><span class="tok-w">          </span><span class="tok-c"># i++</span>
+<span class="tok-w">	</span><span class="tok-k">addi</span><span class="tok-w">  </span><span class="tok-kt">$t1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$t1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">4</span><span class="tok-w">          </span><span class="tok-c"># t1 = &amp;a[i]</span>
 <span class="tok-w">	</span><span class="tok-nv">blt</span><span class="tok-w">   </span><span class="tok-kt">$t0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$a1</span><span class="tok-nb">,</span><span class="tok-w"> </span>pfa_loop
 
 <span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">    </span><span class="tok-kt">$v0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">11</span>
-<span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">    </span><span class="tok-kt">$a0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">10</span><span class="tok-w">  </span><span class="tok-c"># &#39;\n&#39;</span>
+<span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">    </span><span class="tok-kt">$a0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">10</span><span class="tok-w">              </span><span class="tok-c"># &#39;\n&#39;</span>
 <span class="tok-w">	</span><span class="tok-k">syscall</span>
 
 <span class="tok-nf">exit_pfa:</span>
@@ -1568,7 +1568,7 @@ the arrays.</p>
 <span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">    </span><span class="tok-kt">$t0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">0</span>
 <span class="tok-w">	</span><span class="tok-nv">bge</span><span class="tok-w">   </span><span class="tok-kt">$t0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$a1</span><span class="tok-nb">,</span><span class="tok-w"> </span>exit_pda
 
-<span class="tok-w">	</span><span class="tok-nv">move</span><span class="tok-w">  </span><span class="tok-kt">$t1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$a0</span><span class="tok-w">  </span><span class="tok-c"># move since we need a0 for syscalls</span>
+<span class="tok-w">	</span><span class="tok-nv">move</span><span class="tok-w">  </span><span class="tok-kt">$t1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$a0</span><span class="tok-w">             </span><span class="tok-c"># move since we need a0 for syscalls</span>
 
 <span class="tok-nf">pda_loop:</span>
 <span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">    </span><span class="tok-kt">$v0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">3</span>
@@ -1576,15 +1576,15 @@ the arrays.</p>
 <span class="tok-w">	</span><span class="tok-k">syscall</span>
 
 <span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">    </span><span class="tok-kt">$v0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">11</span>
-<span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">    </span><span class="tok-kt">$a0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">32</span><span class="tok-w">  </span><span class="tok-c"># &#39; &#39;</span>
+<span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">    </span><span class="tok-kt">$a0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">32</span><span class="tok-w">              </span><span class="tok-c"># &#39; &#39;</span>
 <span class="tok-w">	</span><span class="tok-k">syscall</span>
 
-<span class="tok-w">	</span><span class="tok-k">addi</span><span class="tok-w">  </span><span class="tok-kt">$t0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$t0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">1</span><span class="tok-w">  </span><span class="tok-c"># i++</span>
-<span class="tok-w">	</span><span class="tok-k">addi</span><span class="tok-w">  </span><span class="tok-kt">$t1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$t1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">8</span><span class="tok-w">  </span><span class="tok-c"># t1 = &amp;a[i]</span>
+<span class="tok-w">	</span><span class="tok-k">addi</span><span class="tok-w">  </span><span class="tok-kt">$t0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$t0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">1</span><span class="tok-w">          </span><span class="tok-c"># i++</span>
+<span class="tok-w">	</span><span class="tok-k">addi</span><span class="tok-w">  </span><span class="tok-kt">$t1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$t1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">8</span><span class="tok-w">          </span><span class="tok-c"># t1 = &amp;a[i]</span>
 <span class="tok-w">	</span><span class="tok-nv">blt</span><span class="tok-w">   </span><span class="tok-kt">$t0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$a1</span><span class="tok-nb">,</span><span class="tok-w"> </span>pda_loop
 
 <span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">    </span><span class="tok-kt">$v0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">11</span>
-<span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">    </span><span class="tok-kt">$a0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">10</span><span class="tok-w">  </span><span class="tok-c"># &#39;\n&#39;</span>
+<span class="tok-w">	</span><span class="tok-nv">li</span><span class="tok-w">    </span><span class="tok-kt">$a0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">10</span><span class="tok-w">              </span><span class="tok-c"># &#39;\n&#39;</span>
 <span class="tok-w">	</span><span class="tok-k">syscall</span>
 
 <span class="tok-nf">exit_pda:</span>

@@ -51,7 +51,7 @@ print_int_array:
 	li    $t0, 0
 	bge   $t0, $a1, exit_pia
 
-	move  $t1, $a0  # move since we need a0 for syscalls
+	move  $t1, $a0             # move since we need a0 for syscalls
 
 pia_loop:
 	li    $v0, 1
@@ -59,15 +59,15 @@ pia_loop:
 	syscall
 
 	li    $v0, 11
-	li    $a0, 32  # ' '
+	li    $a0, 32              # ' '
 	syscall
 
-	addi  $t0, $t0, 1  # i++
-	addi  $t1, $t1, 4  # t1 = &a[i]
+	addi  $t0, $t0, 1          # i++
+	addi  $t1, $t1, 4          # t1 = &a[i]
 	blt   $t0, $a1, pia_loop
 
 	li    $v0, 11
-	li    $a0, 10  # '\n'
+	li    $a0, 10              # '\n'
 	syscall
 
 exit_pia:
@@ -79,7 +79,7 @@ print_char_array:
 	li    $t0, 0
 	bge   $t0, $a1, exit_pca
 
-	move  $t1, $a0  # move since we need a0 for syscalls
+	move  $t1, $a0             # move since we need a0 for syscalls
 
 pca_loop:
 	li    $v0, 11
@@ -87,15 +87,15 @@ pca_loop:
 	syscall
 
 	li    $v0, 11
-	li    $a0, 32  # ' '
+	li    $a0, 32              # ' '
 	syscall
 
-	addi  $t0, $t0, 1  # i++
-	addi  $t1, $t1, 1  # t1 = &a[i]
+	addi  $t0, $t0, 1          # i++
+	addi  $t1, $t1, 1          # t1 = &a[i]
 	blt   $t0, $a1, pca_loop
 
 	li    $v0, 11
-	li    $a0, 10  # '\n'
+	li    $a0, 10              # '\n'
 	syscall
 
 exit_pca:
@@ -106,7 +106,7 @@ print_float_array:
 	li    $t0, 0
 	bge   $t0, $a1, exit_pfa
 
-	move  $t1, $a0  # move since we need a0 for syscalls
+	move  $t1, $a0             # move since we need a0 for syscalls
 
 pfa_loop:
 	li    $v0, 2
@@ -114,15 +114,15 @@ pfa_loop:
 	syscall
 
 	li    $v0, 11
-	li    $a0, 32  # ' '
+	li    $a0, 32              # ' '
 	syscall
 
-	addi  $t0, $t0, 1  # i++
-	addi  $t1, $t1, 4  # t1 = &a[i]
+	addi  $t0, $t0, 1          # i++
+	addi  $t1, $t1, 4          # t1 = &a[i]
 	blt   $t0, $a1, pfa_loop
 
 	li    $v0, 11
-	li    $a0, 10  # '\n'
+	li    $a0, 10              # '\n'
 	syscall
 
 exit_pfa:
@@ -134,7 +134,7 @@ print_double_array:
 	li    $t0, 0
 	bge   $t0, $a1, exit_pda
 
-	move  $t1, $a0  # move since we need a0 for syscalls
+	move  $t1, $a0             # move since we need a0 for syscalls
 
 pda_loop:
 	li    $v0, 3
@@ -142,15 +142,15 @@ pda_loop:
 	syscall
 
 	li    $v0, 11
-	li    $a0, 32  # ' '
+	li    $a0, 32              # ' '
 	syscall
 
-	addi  $t0, $t0, 1  # i++
-	addi  $t1, $t1, 8  # t1 = &a[i]
+	addi  $t0, $t0, 1          # i++
+	addi  $t1, $t1, 8          # t1 = &a[i]
 	blt   $t0, $a1, pda_loop
 
 	li    $v0, 11
-	li    $a0, 10  # '\n'
+	li    $a0, 10              # '\n'
 	syscall
 
 exit_pda:
