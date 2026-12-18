@@ -1,7 +1,7 @@
 
 == References and Useful Links
 
-* https://inst.eecs.berkeley.edu/~cs61c/resources/MIPS_Green_Sheet.pdf[Greensheet]
+* https://github.com/rswinkle/mips_book/blob/main/references/MIPS_Green_Sheet.pdf[Greensheet]
 * https://dpetersanderson.github.io/Help/SyscallHelp.html[MARS syscall list]
 * https://learnxinyminutes.com/docs/mips/[learnxinyminutes page]
 * https://courses.necaise.org/MIPSReference/MIPSReference[Randolph-Macon College MIPS Reference]

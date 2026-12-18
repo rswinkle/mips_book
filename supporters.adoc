@@ -4,19 +4,19 @@
 === Corporate
 [%autowidth,cols="1a,1a,1a",frame=none,grid=none]
 |===
-|http://www.robertwinkler.com/projects/mips_book/[MIPS Assembly Programming]
-|http://www.robertwinkler.com/[Robert Winkler]
-|supporter3
+| http://www.robertwinkler.com/projects/mips_book/[MIPS Assembly Programming]
+| http://www.robertwinkler.com/[Robert Winkler]
+| {nbsp}
 |===
 
 ==== Platinum
 [%autowidth,cols="1a,1a,1a",frame=none,grid=none]
 |===
-|supporter4
-|supporter5
-|http://portablegl.com/[PortableGL]
+| http://portablegl.com/[PortableGL]
+| {nbsp}
+| {nbsp}
 
-|supporter7
+| {nbsp}
 | {nbsp}
 | {nbsp}
 |===
@@ -24,31 +24,31 @@
 ==== Gold
 [%autowidth,cols="1a,1a,1a",frame=none,grid=none]
 |===
-|http://www.robertwinkler.com/projects/sdl_img.html[sdl_img]
-|Nick, Columbia CS Student
-|Dr. Michael Rogers +
+| http://www.robertwinkler.com/projects/sdl_img.html[sdl_img]
+| Nick, Columbia CS Student
+| Dr. Michael Rogers +
 Assistant Professor +
 Computer Science +
 University of Wisconsin Oshkosh
 
-|supporter11
-|supporter12
-|supporter13
+| {nbsp}
+| {nbsp}
+| {nbsp}
 |===
 
 ===== Silver
 [%autowidth,cols="1a,1a,1a",frame=none,grid=none]
 |===
-|Atlas Gong +
+| Atlas Gong +
 https://cs.mcgill.ca/~agong2
-|supporter15
-|supporter16
+| {nbsp}
+| {nbsp}
 
-|supporter17
-|supporter18
-|supporter19
+| {nbsp}
+| {nbsp}
+| {nbsp}
 
-|supporter20
+| {nbsp}
 | {nbsp}
 | {nbsp}
 |===
@@ -56,19 +56,19 @@ https://cs.mcgill.ca/~agong2
 ===== Bronze
 [%autowidth,cols="1a,1a,1a",frame=none,grid=none]
 |===
-|https://www.ccsf.edu/academics/schools/stem/computer-science-department[CCSF cs student 0x01]
-|supporter22
-|supporter23
+| https://www.ccsf.edu/academics/schools/stem/computer-science-department[CCSF cs student 0x01]
+| {nbsp}
+| {nbsp}
 
-|supporter24
-|supporter25
-|supporter26
+| {nbsp}
+| {nbsp}
+| {nbsp}
 
-|supporter27
-|supporter28
-|supporter29
+| {nbsp}
+| {nbsp}
+| {nbsp}
 
-|supporter30
+| {nbsp}
 | {nbsp}
 | {nbsp}
 |===

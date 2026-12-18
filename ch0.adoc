@@ -87,7 +87,7 @@ download them, and MARS at these addresses
 
 There are a few references that you should bookmark (or download) before you get started.
 The first is the
-https://raw.githubusercontent.com/rswinkle/mips_book/master/references/MIPS_Green_Sheet.pdf[MIPS Greensheet].
+https://github.com/rswinkle/mips_book/blob/main/references/MIPS_Green_Sheet.pdf[MIPS Greensheet].
 It's possible you already have a physical copy of this as it's actually the tear-out from the Patterson
 and Hennessy textbook https://amzn.to/3zN71KP[_Computer Organization and Design MIPS Edition_]
 that is commonly used in college courses.
