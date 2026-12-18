@@ -27,7 +27,6 @@ main:
 	ori     $v0, $0, 4
 	lui     $a0, 0x1000
 	ori     $a0, $a0, 11   # 11 is length in bytes of "There are " 10 chars + '\0'
-	#la      $a0, arguments
 	syscall
 
 	ori     $t1, $0, 0     # i = 0

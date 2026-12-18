@@ -6420,8 +6420,7 @@ after any branches or loads.</p>
 <span class="normal">50</span>
 <span class="normal">51</span>
 <span class="normal">52</span>
-<span class="normal">53</span>
-<span class="normal">54</span></pre></div></td><td class="code"><div><pre><span></span><span class="tok-c"># In bare mode the .data section starts at 0x10000000</span>
+<span class="normal">53</span></pre></div></td><td class="code"><div><pre><span></span><span class="tok-c"># In bare mode the .data section starts at 0x10000000</span>
 <span class="tok-c"># Without -bare, spim puts it at 0x10010000, so your lui will change</span>
 <span class="tok-c"># but if you weren&#39;t doing bare you&#39;d probably just be using la</span>
 
@@ -6450,7 +6449,6 @@ after any branches or loads.</p>
 <span class="tok-w">	</span><span class="tok-k">ori</span><span class="tok-w">     </span><span class="tok-kt">$v0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">4</span>
 <span class="tok-w">	</span><span class="tok-k">lui</span><span class="tok-w">     </span><span class="tok-kt">$a0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">0</span>x1000
 <span class="tok-w">	</span><span class="tok-k">ori</span><span class="tok-w">     </span><span class="tok-kt">$a0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$a0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">11</span><span class="tok-w">   </span><span class="tok-c"># 11 is length in bytes of &quot;There are &quot; 10 chars + &#39;\0&#39;</span>
-<span class="tok-w">	</span><span class="tok-c">#la      $a0, arguments</span>
 <span class="tok-w">	</span><span class="tok-k">syscall</span>
 
 <span class="tok-w">	</span><span class="tok-k">ori</span><span class="tok-w">     </span><span class="tok-kt">$t1</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kt">$0</span><span class="tok-nb">,</span><span class="tok-w"> </span><span class="tok-kc">0</span><span class="tok-w">     </span><span class="tok-c"># i = 0</span>
